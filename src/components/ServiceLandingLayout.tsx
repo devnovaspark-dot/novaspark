@@ -100,22 +100,10 @@ export default function ServiceLandingLayout({ service }: Props) {
   return (
     <div className="min-h-screen bg-white text-[#111827] pb-16 overflow-x-hidden">
       {/* ─────────────────────────────────────────────────────────────
-          SECTION 1: BREADCRUMBS & SERVICE HERO (CRISP TOP SPACING)
+          SECTION 1: SERVICE HERO (CRISP TOP SPACING)
           ───────────────────────────────────────────────────────────── */}
       <section className="pt-8 pb-16 lg:pt-12 lg:pb-20 bg-gradient-to-b from-[#F7F9FC] to-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <nav className="flex items-center gap-2 text-xs font-mono-tag text-slate-500 mb-6" aria-label="Breadcrumb">
-            <Link href="/" className="hover:text-[#071B70] transition-colors">
-              Home
-            </Link>
-            <span className="text-slate-300">/</span>
-            <Link href="/services" className="hover:text-[#071B70] transition-colors">
-              Services
-            </Link>
-            <span className="text-slate-300">/</span>
-            <span className="text-[#071B70] font-semibold">{service.title}</span>
-          </nav>
-
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
             <div className="lg:col-span-6 space-y-6">
               <div className="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-xl bg-white border border-slate-200 shadow-xs">
