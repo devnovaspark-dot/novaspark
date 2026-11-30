@@ -2,6 +2,7 @@
 
 import { useState } from 'react';
 import Link from 'next/link';
+import Image from 'next/image';
 import {
   ArrowRight,
   Mail,
@@ -287,127 +288,134 @@ export default function ContactPage() {
             </div>
           </div>
 
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-start">
-            {/* Left: Dynamic Narrative & Direct Channels */}
-            <div className="lg:col-span-4 space-y-5">
-              {/* Dynamic Mode Header */}
-              <div className="space-y-2">
-                <div className="badge-tag">
-                  {activeTab === 'proposal' && (
-                    <>
-                      <Briefcase className="w-3.5 h-3.5 text-[#087CCB]" />
-                      <span>Full-Funnel Growth Architecture</span>
-                    </>
-                  )}
-                  {activeTab === 'audit' && (
-                    <>
-                      <Activity className="w-3.5 h-3.5 text-[#FF7900]" />
-                      <span>Whitespace &amp; Vulnerability Audit</span>
-                    </>
-                  )}
-                  {activeTab === 'fastcall' && (
-                    <>
-                      <Calendar className="w-3.5 h-3.5 text-emerald-600" />
-                      <span>1-on-1 Senior Discovery Sprint</span>
-                    </>
-                  )}
-                </div>
-
-                <h2 className="font-display font-extrabold text-xl sm:text-2xl text-[#071B70] leading-snug">
-                  {activeTab === 'proposal' && 'Design Your Custom 90-Day Performance Blueprint'}
-                  {activeTab === 'audit' && 'Expose Where Competitors Are Stealing Market Share'}
-                  {activeTab === 'fastcall' && 'Reserve a Confidential 1-on-1 Roadmap Workshop'}
-                </h2>
-
-                <p className="text-xs sm:text-sm text-slate-600 leading-relaxed font-normal">
-                  {activeTab === 'proposal' &&
-                    'Share your current benchmarks to receive our audited revenue model and 90-day growth plan.'}
-                  {activeTab === 'audit' &&
-                    'Enter your brand URL and top competitor for a private screen-share detailing keyword gaps and ad fatigue.'}
-                  {activeTab === 'fastcall' &&
-                    'A candid 30-minute strategic briefing with our agency founders to review your live funnel and growth levers.'}
-                </p>
-              </div>
-
-              {/* Unified Contact Directory & Live Scope Panel */}
-              <div className="card-tactile p-5 space-y-4">
-                <div className="flex items-center justify-between pb-2.5 border-b border-slate-100">
-                  <span className="font-mono-tag text-[11px] uppercase tracking-wider text-[#087CCB] font-bold">
-                    Consultation Scope
-                  </span>
-                  <span className="text-[11px] font-semibold text-emerald-700 bg-emerald-50 px-2.5 py-0.5 rounded-full">
-                    Response &lt; 2 hrs
-                  </span>
-                </div>
-
-                <div className="space-y-2 text-xs">
-                  <div className="flex items-center justify-between gap-2">
-                    <span className="text-slate-500">Practice:</span>
-                    <strong className="text-[#071B70] font-semibold truncate max-w-[190px]">{formData.service}</strong>
-                  </div>
-                  <div className="flex items-center justify-between gap-2">
-                    <span className="text-slate-500">Budget Tier:</span>
-                    <strong className="text-[#071B70] font-bold">{formData.budget.split('/')[0]}</strong>
-                  </div>
-                  <div className="flex items-center justify-between gap-2">
-                    <span className="text-slate-500">Timeline:</span>
-                    <strong className="text-[#071B70] font-semibold">{formData.timeline.split('(')[0]}</strong>
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+            {/* Left: Unified Architecture Card with Happy Client Photo & Direct Channels */}
+            <div className="lg:col-span-5 flex">
+              <div className="card-tactile w-full h-full flex flex-col overflow-hidden bg-white">
+                {/* Happy Client Visual Header */}
+                <div className="relative h-44 sm:h-48 w-full shrink-0 overflow-hidden bg-slate-100">
+                  <Image
+                    src="/images/contact_happy_client.jpg"
+                    alt="Happy client reviewing growth blueprint with NovaSpark strategist"
+                    fill
+                    className="object-cover object-center"
+                    sizes="(max-width: 1024px) 100vw, 42vw"
+                    priority
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-[#071B70]/90 via-[#071B70]/35 to-transparent" />
+                  <div className="absolute inset-x-0 bottom-0 p-4 sm:p-5 text-white">
+                    <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-white/15 backdrop-blur-md border border-white/25 text-[10px] font-semibold uppercase tracking-wider text-white mb-1.5">
+                      {activeTab === 'proposal' && (
+                        <>
+                          <Briefcase className="w-3 h-3 text-[#FFC400]" />
+                          <span>Full-Funnel Growth Architecture</span>
+                        </>
+                      )}
+                      {activeTab === 'audit' && (
+                        <>
+                          <Activity className="w-3 h-3 text-[#FFC400]" />
+                          <span>Whitespace &amp; Vulnerability Audit</span>
+                        </>
+                      )}
+                      {activeTab === 'fastcall' && (
+                        <>
+                          <Calendar className="w-3 h-3 text-[#00BCEB]" />
+                          <span>1-on-1 Senior Discovery Sprint</span>
+                        </>
+                      )}
+                    </span>
+                    <h2 className="font-display font-bold text-lg sm:text-xl leading-snug text-white">
+                      {activeTab === 'proposal' && 'Design Your Custom 90-Day Blueprint'}
+                      {activeTab === 'audit' && 'Expose Where Competitors Steal Share'}
+                      {activeTab === 'fastcall' && 'Private 1-on-1 Roadmap Workshop'}
+                    </h2>
                   </div>
                 </div>
 
-                <div className="divide-y divide-slate-100 border-t border-slate-100 pt-1">
-                  <a href="mailto:novasparkdmagency@gmail.com" className="py-2.5 flex items-center gap-3 group">
-                    <div className="w-8 h-8 rounded-lg bg-[#EDF5FD] text-[#087CCB] flex items-center justify-center shrink-0 group-hover:bg-[#071B70] group-hover:text-white transition-colors">
-                      <Mail className="w-3.5 h-3.5" />
+                {/* Card Body */}
+                <div className="p-5 flex-1 flex flex-col justify-between gap-4">
+                  {/* Compact Live Scope Summary */}
+                  <div className="rounded-xl bg-[#F7F9FC] border border-slate-200/70 p-3.5 space-y-2">
+                    <div className="flex items-center justify-between pb-1.5 border-b border-slate-200/70">
+                      <span className="font-mono-tag text-[10px] uppercase tracking-wider text-[#087CCB] font-bold">
+                        Live Consultation Scope
+                      </span>
+                      <span className="text-[10px] font-semibold text-emerald-700 bg-emerald-50 border border-emerald-200/70 px-2 py-0.5 rounded-full">
+                        Response &lt; 2 hrs
+                      </span>
                     </div>
-                    <div className="min-w-0">
-                      <div className="text-[10px] font-mono-tag uppercase tracking-wider text-slate-400">Email</div>
-                      <div className="font-semibold text-xs text-[#071B70] group-hover:text-[#087CCB] truncate">
-                        novasparkdmagency@gmail.com
+                    <div className="space-y-1.5 text-xs">
+                      <div className="flex items-center justify-between gap-2">
+                        <span className="text-slate-500">Practice:</span>
+                        <strong className="text-[#071B70] font-semibold truncate max-w-[200px]">{formData.service}</strong>
+                      </div>
+                      <div className="flex items-center justify-between gap-2">
+                        <span className="text-slate-500">Budget Tier:</span>
+                        <strong className="text-[#071B70] font-bold">{formData.budget.split('/')[0]}</strong>
+                      </div>
+                      <div className="flex items-center justify-between gap-2">
+                        <span className="text-slate-500">Timeline:</span>
+                        <strong className="text-[#071B70] font-semibold">{formData.timeline.split('(')[0]}</strong>
                       </div>
                     </div>
+                  </div>
+
+                  {/* Direct Contact Channels */}
+                  <div className="divide-y divide-slate-100">
+                    <a href="mailto:novasparkdmagency@gmail.com" className="py-2 flex items-center gap-3 group">
+                      <div className="w-8 h-8 rounded-lg bg-[#EDF5FD] text-[#087CCB] flex items-center justify-center shrink-0 group-hover:bg-[#071B70] group-hover:text-white transition-colors">
+                        <Mail className="w-3.5 h-3.5" />
+                      </div>
+                      <div className="min-w-0">
+                        <div className="text-[10px] font-mono-tag uppercase tracking-wider text-slate-400">Email</div>
+                        <div className="font-semibold text-xs text-[#071B70] group-hover:text-[#087CCB] truncate">
+                          novasparkdmagency@gmail.com
+                        </div>
+                      </div>
+                    </a>
+
+                    <a href="tel:+918280788689" className="py-2 flex items-center gap-3 group">
+                      <div className="w-8 h-8 rounded-lg bg-[#EDF5FD] text-[#087CCB] flex items-center justify-center shrink-0 group-hover:bg-[#071B70] group-hover:text-white transition-colors">
+                        <Phone className="w-3.5 h-3.5" />
+                      </div>
+                      <div>
+                        <div className="text-[10px] font-mono-tag uppercase tracking-wider text-slate-400">Phone</div>
+                        <div className="font-semibold text-xs text-[#071B70] group-hover:text-[#087CCB]">
+                          +91 8280788689
+                        </div>
+                      </div>
+                    </a>
+
+                    <div className="py-2 flex items-center gap-3">
+                      <div className="w-8 h-8 rounded-lg bg-[#FFF8E1] text-[#FF7900] flex items-center justify-center shrink-0">
+                        <MapPin className="w-3.5 h-3.5" />
+                      </div>
+                      <div>
+                        <div className="text-[10px] font-mono-tag uppercase tracking-wider text-slate-400">Studio</div>
+                        <div className="font-semibold text-xs text-[#071B70]">
+                          Bhubaneswar, 751015, Odisha, India
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  {/* Bottom WhatsApp Action */}
+                  <a
+                    href={`https://wa.me/918280788689?text=${whatsappMessage}`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="w-full flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold tracking-wide transition-all shadow-sm mt-auto"
+                  >
+                    <MessageSquare className="w-3.5 h-3.5" />
+                    <span>Chat Directly on WhatsApp</span>
                   </a>
-
-                  <a href="tel:+918280788689" className="py-2.5 flex items-center gap-3 group">
-                    <div className="w-8 h-8 rounded-lg bg-[#EDF5FD] text-[#087CCB] flex items-center justify-center shrink-0 group-hover:bg-[#071B70] group-hover:text-white transition-colors">
-                      <Phone className="w-3.5 h-3.5" />
-                    </div>
-                    <div>
-                      <div className="text-[10px] font-mono-tag uppercase tracking-wider text-slate-400">Phone</div>
-                      <div className="font-semibold text-xs text-[#071B70] group-hover:text-[#087CCB]">
-                        +91 8280788689
-                      </div>
-                    </div>
-                  </a>
-
-                  <div className="py-2.5 flex items-center gap-3">
-                    <div className="w-8 h-8 rounded-lg bg-[#FFF8E1] text-[#FF7900] flex items-center justify-center shrink-0">
-                      <MapPin className="w-3.5 h-3.5" />
-                    </div>
-                    <div>
-                      <div className="text-[10px] font-mono-tag uppercase tracking-wider text-slate-400">Studio</div>
-                      <div className="font-semibold text-xs text-[#071B70]">
-                        Bhubaneswar, 751015, Odisha, India
-                      </div>
-                    </div>
-                  </div>
                 </div>
-
-                <a
-                  href={`https://wa.me/918280788689?text=${whatsappMessage}`}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="w-full flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold tracking-wide transition-all shadow-sm"
-                >
-                  <MessageSquare className="w-3.5 h-3.5" />
-                  <span>Chat Directly on WhatsApp</span>
-                </a>
               </div>
             </div>
 
             {/* Right: Compact Single-Window Interactive Form */}
-            <div className="lg:col-span-8">
-              <div className="card-tactile p-5 sm:p-6 relative overflow-hidden bg-white">
+            <div className="lg:col-span-7 flex">
+              <div className="card-tactile w-full h-full flex flex-col justify-between p-5 sm:p-6 relative overflow-hidden bg-white">
                 <div className="mb-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1 border-b border-slate-100 pb-3.5">
                   <div>
                     <span className="font-mono-tag text-[10px] font-semibold uppercase tracking-widest text-[#087CCB] block">
