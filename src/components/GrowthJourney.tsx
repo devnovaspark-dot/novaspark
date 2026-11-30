@@ -195,10 +195,10 @@ export default function GrowthJourney() {
   const progressPercent = ((activeIndex + 1) / JOURNEY_STAGES.length) * 100;
 
   return (
-    <section className="py-24 lg:py-32 bg-white border-y border-slate-200/80 relative" id="growth-journey">
+    <section className="py-12 lg:py-16 bg-white border-y border-slate-200/80 relative overflow-x-hidden" id="growth-journey">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Editorial Header */}
-        <div className="max-w-3xl mb-16 lg:mb-20 space-y-4">
+        <div className="max-w-3xl mb-10 lg:mb-12 space-y-4">
           <div className="flex items-center gap-3">
             <span className="w-8 h-[2px] bg-[#087CCB]" />
             <span className="font-mono-tag text-xs font-semibold uppercase tracking-widest text-[#087CCB]">

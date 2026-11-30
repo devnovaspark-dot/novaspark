@@ -317,11 +317,11 @@ export default function HomePage() {
   const activeTestimonial = TESTIMONIALS[activeTestimonialIdx];
 
   return (
-    <div className="flex flex-col w-full overflow-x-hidden bg-white text-[#111827]">
+    <div className="flex flex-col w-full overflow-x-hidden bg-white text-[#111827] max-w-full">
       {/* ═══════════════════════════════════════════════════════════
           SECTION 1 — HERO (STUDIO EDITORIAL + TACTILE FRAMING)
          ═══════════════════════════════════════════════════════════ */}
-      <section className="pt-8 pb-16 lg:pt-12 lg:pb-24 bg-gradient-to-b from-[#F7F9FC] to-white border-b border-slate-200/80">
+      <section className="pt-6 pb-10 lg:pt-10 lg:pb-16 bg-gradient-to-b from-[#F7F9FC] to-white border-b border-slate-200/80">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
             <div className="lg:col-span-6 space-y-6">
@@ -446,7 +446,7 @@ export default function HomePage() {
       {/* ═══════════════════════════════════════════════════════════
           SECTION 3 — AGENCY THESIS (CLEAN 2-COLUMN VISUAL EDITORIAL)
          ═══════════════════════════════════════════════════════════ */}
-      <section className="py-20 lg:py-24 bg-white border-b border-slate-200">
+      <section className="py-12 lg:py-16 bg-white border-b border-slate-200">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
             <div className="lg:col-span-5">
@@ -506,19 +506,19 @@ export default function HomePage() {
       {/* ═══════════════════════════════════════════════════════════
           SECTION 4 — CONNECTED ECOSYSTEM (2x3 TACTILE BENTO GRID)
          ═══════════════════════════════════════════════════════════ */}
-      <section className="py-20 lg:py-28 bg-[#F7F9FC] border-b border-slate-200" id="services">
+      <section className="py-12 lg:py-16 bg-[#F7F9FC] border-b border-slate-200" id="services">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-14">
-            <div className="space-y-2">
-              <h2 className="font-display font-extrabold text-3xl sm:text-5xl text-[#071B70] tracking-tight">
+          <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4 mb-8">
+            <div className="space-y-1.5">
+              <h2 className="font-display font-extrabold text-2xl sm:text-4xl text-[#071B70] tracking-tight">
                 One Connected Ecosystem.
               </h2>
-              <p className="text-slate-600 text-base sm:text-lg max-w-xl">
+              <p className="text-slate-600 text-sm sm:text-base max-w-xl">
                 Six integrated disciplines engineered to capture demand, convert traffic, and compound revenue.
               </p>
             </div>
 
-            <div className="inline-flex items-center gap-4 px-4 py-2.5 rounded-xl bg-white border border-slate-200 shadow-xs text-xs font-mono-tag">
+            <div className="inline-flex flex-wrap items-center gap-2 sm:gap-4 px-3 py-2 rounded-xl bg-white border border-slate-200 shadow-xs text-xs font-mono-tag">
               <span className="text-[#071B70] font-bold">01 Attract</span>
               <span className="text-slate-300">→</span>
               <span className="text-[#087CCB] font-bold">02 Convert</span>
@@ -527,44 +527,44 @@ export default function HomePage() {
             </div>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-7">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
             {CORE_SERVICES_ECOSYSTEM.map((service) => {
               const IconComp = service.icon;
               return (
                 <Link
                   key={service.id}
                   href={service.href}
-                  className="card-tactile p-7 flex flex-col justify-between gap-6 group relative overflow-hidden"
+                  className="card-tactile p-4 sm:p-5 flex flex-col justify-between gap-4 group relative overflow-hidden"
                 >
-                  <span className="font-display font-black text-5xl text-slate-100 group-hover:text-slate-200/80 transition-colors absolute top-4 right-6 select-none pointer-events-none">
+                  <span className="font-display font-black text-4xl text-slate-100 group-hover:text-slate-200/80 transition-colors absolute top-3 right-4 select-none pointer-events-none">
                     {service.num}
                   </span>
 
-                  <div className="space-y-4 relative z-10">
-                    <div className="w-12 h-12 rounded-2xl bg-[#F7F9FC] border border-slate-200/90 shadow-2xs flex items-center justify-center group-hover:bg-[#071B70] group-hover:border-[#071B70] transition-colors">
+                  <div className="space-y-3 relative z-10">
+                    <div className="w-9 h-9 rounded-xl bg-[#F7F9FC] border border-slate-200/90 shadow-2xs flex items-center justify-center group-hover:bg-[#071B70] group-hover:border-[#071B70] transition-colors">
                       <IconComp
-                        className="w-5 h-5 transition-colors group-hover:text-[#FFC400]"
+                        className="w-4 h-4 transition-colors group-hover:text-[#FFC400]"
                         style={{ color: service.accent }}
                       />
                     </div>
 
                     <div>
-                      <span className="font-mono-tag text-[11px] text-[#087CCB] font-bold uppercase tracking-wider block">
+                      <span className="font-mono-tag text-[10px] text-[#087CCB] font-bold uppercase tracking-wider block">
                         {service.metric}
                       </span>
-                      <h3 className="font-display font-extrabold text-xl text-[#071B70] group-hover:text-[#087CCB] transition-colors mt-1">
+                      <h3 className="font-display font-extrabold text-base text-[#071B70] group-hover:text-[#087CCB] transition-colors mt-0.5">
                         {service.title}
                       </h3>
-                      <p className="text-sm text-slate-600 leading-relaxed mt-2">
+                      <p className="text-xs text-slate-600 leading-relaxed mt-1 line-clamp-3">
                         {service.description}
                       </p>
                     </div>
                   </div>
 
-                  <div className="pt-4 border-t border-slate-100 flex items-center justify-between text-xs font-bold text-[#071B70] group-hover:text-[#087CCB] relative z-10">
-                    <span>Explore {service.title}</span>
-                    <span className="w-7 h-7 rounded-full bg-slate-100 group-hover:bg-[#071B70] group-hover:text-white flex items-center justify-center transition-colors">
-                      <ArrowUpRight className="w-3.5 h-3.5" />
+                  <div className="pt-3 border-t border-slate-100 flex items-center justify-between text-xs font-bold text-[#071B70] group-hover:text-[#087CCB] relative z-10">
+                    <span className="truncate pr-2">Explore {service.title}</span>
+                    <span className="w-6 h-6 rounded-full bg-slate-100 group-hover:bg-[#071B70] group-hover:text-white flex items-center justify-center transition-colors shrink-0">
+                      <ArrowUpRight className="w-3 h-3" />
                     </span>
                   </div>
                 </Link>
@@ -584,9 +584,9 @@ export default function HomePage() {
       {/* ═══════════════════════════════════════════════════════════
           SECTION 6 — WHY NOVASPARK (INTERACTIVE COMPARISON APPROACH)
          ═══════════════════════════════════════════════════════════ */}
-      <section className="py-20 lg:py-24 bg-[#F7F9FC] border-b border-slate-200">
+      <section className="py-12 lg:py-16 bg-[#F7F9FC] border-b border-slate-200">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-12">
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
             <div>
               <span className="font-mono-tag text-xs font-semibold uppercase tracking-widest text-[#087CCB] block mb-1">
                 The NovaSpark Difference
@@ -688,7 +688,7 @@ export default function HomePage() {
       {/* ═══════════════════════════════════════════════════════════
           SECTION 7 — CASE STUDIES (TACTILE EDITORIAL PORTFOLIO)
          ═══════════════════════════════════════════════════════════ */}
-      <section className="py-20 lg:py-28 bg-white">
+      <section className="py-12 lg:py-16 bg-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-4">
             <div>
@@ -814,10 +814,10 @@ export default function HomePage() {
       {/* ═══════════════════════════════════════════════════════════
           SECTION 8 — INDUSTRIES (TACTILE SECTOR DIRECTORY)
          ═══════════════════════════════════════════════════════════ */}
-      <section className="py-20 lg:py-24 bg-[#F7F9FC] border-t border-slate-200">
+      <section className="py-10 lg:py-14 bg-[#F7F9FC] border-t border-slate-200">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-4">
-            <h2 className="font-display font-extrabold text-3xl sm:text-5xl text-[#071B70] tracking-tight">
+          <div className="flex flex-col md:flex-row md:items-end justify-between mb-8 gap-4">
+            <h2 className="font-display font-extrabold text-2xl sm:text-4xl text-[#071B70] tracking-tight">
               Industries We Specialize In.
             </h2>
             <p className="text-slate-600 text-sm sm:text-base max-w-md">
@@ -825,7 +825,7 @@ export default function HomePage() {
             </p>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
             {INDUSTRIES.map((ind) => (
               <div key={ind.title} className="card-tactile overflow-hidden group flex flex-col justify-between">
                 <div>
@@ -869,7 +869,7 @@ export default function HomePage() {
       {/* ═══════════════════════════════════════════════════════════
           SECTION 9 — LEADERSHIP (COHESIVE TACTILE PORTRAIT CARDS)
          ═══════════════════════════════════════════════════════════ */}
-      <section className="py-20 lg:py-24 bg-white border-t border-slate-200" id="team">
+      <section className="py-10 lg:py-14 bg-white border-t border-slate-200" id="team">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-4">
             <div>
@@ -935,7 +935,7 @@ export default function HomePage() {
       {/* ═══════════════════════════════════════════════════════════
           SECTION 10 — CLIENT TESTIMONIALS (COMPACT & VISUAL)
          ═══════════════════════════════════════════════════════════ */}
-      <section className="py-16 lg:py-20 bg-[#F7F9FC] border-t border-slate-200">
+      <section className="py-10 lg:py-14 bg-[#F7F9FC] border-t border-slate-200">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
             <h2 className="font-display font-extrabold text-3xl sm:text-4xl text-[#071B70] tracking-tight">
@@ -1036,7 +1036,7 @@ export default function HomePage() {
       {/* ═══════════════════════════════════════════════════════════
           SECTION 11 — INSIGHTS & PERSPECTIVES (TACTILE PUBLICATION)
          ═══════════════════════════════════════════════════════════ */}
-      <section className="py-20 lg:py-24 bg-white border-t border-slate-200">
+      <section className="py-10 lg:py-14 bg-white border-t border-slate-200">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-4">
             <div>
@@ -1135,7 +1135,7 @@ export default function HomePage() {
       {/* ═══════════════════════════════════════════════════════════
           SECTION 12 — FAQ (TACTILE ACCORDION — COLLAPSED BY DEFAULT)
          ═══════════════════════════════════════════════════════════ */}
-      <section className="py-20 lg:py-24 bg-[#F7F9FC] border-t border-slate-200">
+      <section className="py-10 lg:py-14 bg-[#F7F9FC] border-t border-slate-200">
         <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="mb-10">
             <h2 className="font-display font-extrabold text-3xl sm:text-4xl text-[#071B70] tracking-tight">

@@ -339,111 +339,174 @@ export default function Header() {
 
       {/* Mobile Drawer Menu */}
       {mobileMenuOpen && (
-        <div className="fixed inset-0 z-50 md:hidden bg-slate-900/50 backdrop-blur-sm animate-in fade-in duration-200">
-          <div className="fixed inset-y-0 right-0 max-w-sm w-full bg-white shadow-2xl p-6 flex flex-col justify-between overflow-y-auto">
-            <div>
-              <div className="flex items-center justify-between pb-6 border-b border-slate-100">
-                <div className="relative h-10 w-36">
-                  <Image
-                    src="/images/logo.png"
-                    alt="NovaSpark Digital Marketing Agency"
-                    fill
-                    className="object-contain object-left"
-                  />
-                </div>
-                <button
-                  onClick={() => setMobileMenuOpen(false)}
-                  className="p-2 rounded-lg text-slate-400 hover:text-slate-700"
-                  aria-label="Close menu"
-                >
-                  <X className="w-5 h-5" />
-                </button>
+        <div
+          className="fixed inset-0 z-50 md:hidden bg-slate-900/60 backdrop-blur-sm"
+          onClick={(e) => {
+            if (e.target === e.currentTarget) setMobileMenuOpen(false);
+          }}
+        >
+          <div className="fixed inset-y-0 right-0 w-[88%] max-w-xs bg-white shadow-2xl flex flex-col overflow-hidden">
+
+            {/* ── Drawer Header ── */}
+            <div className="flex items-center justify-between px-5 py-4 border-b border-slate-100 shrink-0">
+              <div className="relative h-9 w-32">
+                <Image
+                  src="/images/logo.png"
+                  alt="NovaSpark Digital Marketing Agency"
+                  fill
+                  className="object-contain object-left"
+                />
               </div>
-
-              {/* Mobile Links */}
-              <div className="py-6 space-y-1">
-                <Link
-                  href="/"
-                  className="block px-4 py-3 rounded-xl text-base font-semibold text-slate-800 hover:bg-slate-50 hover:text-[#087CCB]"
-                >
-                  Home
-                </Link>
-                <Link
-                  href="/about"
-                  className="block px-4 py-3 rounded-xl text-base font-semibold text-slate-800 hover:bg-slate-50 hover:text-[#087CCB]"
-                >
-                  About Us
-                </Link>
-
-                {/* Mobile Services Accordion */}
-                <div>
-                  <button
-                    onClick={() => setMobileServicesOpen(!mobileServicesOpen)}
-                    className="w-full flex items-center justify-between px-4 py-3 rounded-xl text-base font-semibold text-slate-800 hover:bg-slate-50"
-                  >
-                    <span>Services</span>
-                    <ChevronDown
-                      className={`w-4 h-4 transition-transform duration-200 ${
-                        mobileServicesOpen ? 'rotate-180 text-[#087CCB]' : 'text-slate-400'
-                      }`}
-                    />
-                  </button>
-                  {mobileServicesOpen && (
-                    <div className="pl-3 pr-2 py-2 space-y-1 bg-slate-50 rounded-2xl mt-1">
-                      {SIX_CORE_SERVICES.map((s) => (
-                        <Link
-                          key={s.id}
-                          href={s.href}
-                          className="flex flex-col py-2 px-2.5 rounded-lg hover:bg-slate-100 transition-colors"
-                        >
-                          <div className="flex items-center justify-between">
-                            <span className="text-xs font-bold text-slate-800">{s.name}</span>
-                            <span className="text-[10px] font-bold text-emerald-600">{s.metric}</span>
-                          </div>
-                          <span className="text-[10px] text-slate-500 font-medium truncate mt-0.5">
-                            {s.subItems.join(' • ')}
-                          </span>
-                        </Link>
-                      ))}
-                      <Link
-                        href="/services"
-                        className="block px-3 py-2 text-xs font-bold text-[#087CCB] mt-1 border-t border-slate-200"
-                      >
-                        View Full Services Overview →
-                      </Link>
-                    </div>
-                  )}
-                </div>
-
-                <Link
-                  href="/case-studies"
-                  className="block px-4 py-3 rounded-xl text-base font-semibold text-slate-800 hover:bg-slate-50 hover:text-[#087CCB]"
-                >
-                  Case Studies
-                </Link>
-                <Link
-                  href="/contact"
-                  className="block px-4 py-3 rounded-xl text-base font-semibold text-slate-800 hover:bg-slate-50 hover:text-[#087CCB]"
-                >
-                  Contact
-                </Link>
-              </div>
+              <button
+                onClick={() => setMobileMenuOpen(false)}
+                className="w-8 h-8 rounded-full bg-slate-100 flex items-center justify-center text-slate-500 hover:bg-slate-200 transition-colors"
+                aria-label="Close menu"
+              >
+                <X className="w-4 h-4" />
+              </button>
             </div>
 
-            {/* Mobile Footer CTAs */}
-            <div className="pt-6 border-t border-slate-100 space-y-3">
+            {/* ── Scrollable Nav Body ── */}
+            <div className="flex-1 overflow-y-auto px-4 py-4 space-y-1">
+
+              {/* Nav links */}
+              {[
+                { label: 'Home', href: '/' },
+                { label: 'About Us', href: '/about' },
+              ].map((item) => (
+                <Link
+                  key={item.href}
+                  href={item.href}
+                  className={`flex items-center px-3 py-2.5 rounded-xl text-sm font-semibold transition-all ${
+                    pathname === item.href
+                      ? 'bg-[#071B70] text-white'
+                      : 'text-slate-700 hover:bg-slate-50 hover:text-[#071B70]'
+                  }`}
+                >
+                  {item.label}
+                </Link>
+              ))}
+
+              {/* ── Services Accordion ── */}
+              <div>
+                <button
+                  type="button"
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    setMobileServicesOpen((prev) => !prev);
+                  }}
+                  className={`w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-sm font-semibold transition-all ${
+                    mobileServicesOpen
+                      ? 'bg-[#F0F7FF] text-[#071B70]'
+                      : 'text-slate-700 hover:bg-slate-50 hover:text-[#071B70]'
+                  }`}
+                >
+                  <span>Services</span>
+                  <div className={`w-6 h-6 rounded-full flex items-center justify-center transition-all ${
+                    mobileServicesOpen ? 'bg-[#071B70] text-white' : 'bg-slate-100 text-slate-400'
+                  }`}>
+                    <ChevronDown className={`w-3.5 h-3.5 transition-transform duration-200 ${mobileServicesOpen ? 'rotate-180' : ''}`} />
+                  </div>
+                </button>
+
+                {mobileServicesOpen && (
+                  <div className="mt-1.5 rounded-2xl overflow-hidden border border-slate-100 bg-[#F7F9FC]">
+                    {/* Services header bar */}
+                    <div className="px-3 py-2 bg-gradient-to-r from-[#071B70] to-[#087CCB] flex items-center justify-between">
+                      <span className="text-[10px] font-bold uppercase tracking-widest text-white/70">
+                        Our Services
+                      </span>
+                      <span className="text-[10px] font-bold text-[#FFC400]">6 Capabilities</span>
+                    </div>
+
+                    <div className="p-1.5 space-y-0.5">
+                      {SIX_CORE_SERVICES.map((s) => {
+                        const IconComp = s.icon;
+                        const isActive = pathname === s.href;
+                        return (
+                          <Link
+                            key={s.id}
+                            href={s.href}
+                            className={`flex items-center gap-3 px-2.5 py-2 rounded-xl transition-all ${
+                              isActive
+                                ? 'bg-[#071B70] text-white'
+                                : 'hover:bg-white active:bg-slate-100'
+                            }`}
+                          >
+                            {/* Icon */}
+                            <div className={`w-8 h-8 rounded-lg flex items-center justify-center shrink-0 ${
+                              isActive ? 'bg-white/20' : 'bg-white border border-slate-200'
+                            }`}>
+                              <IconComp className={`w-3.5 h-3.5 ${isActive ? 'text-[#FFC400]' : 'text-[#087CCB]'}`} />
+                            </div>
+                            {/* Text */}
+                            <div className="flex-1 min-w-0">
+                              <div className={`text-xs font-bold leading-tight ${isActive ? 'text-white' : 'text-slate-800'}`}>
+                                {s.name}
+                              </div>
+                              <div className={`text-[10px] mt-0.5 ${isActive ? 'text-white/70' : 'text-slate-500'}`}>
+                                {s.badge}
+                              </div>
+                            </div>
+                            {/* Metric */}
+                            <span className={`text-[9px] font-bold shrink-0 px-1.5 py-0.5 rounded-full ${
+                              isActive
+                                ? 'bg-[#FFC400] text-[#071B70]'
+                                : 'bg-emerald-50 text-emerald-700 border border-emerald-200'
+                            }`}>
+                              {s.metric}
+                            </span>
+                          </Link>
+                        );
+                      })}
+                    </div>
+
+                    {/* Footer link */}
+                    <Link
+                      href="/services"
+                      className="flex items-center justify-between px-4 py-2.5 border-t border-slate-200 bg-white text-xs font-bold text-[#087CCB] hover:text-[#071B70] transition-colors"
+                    >
+                      <span>View All Services</span>
+                      <ArrowRight className="w-3.5 h-3.5" />
+                    </Link>
+                  </div>
+                )}
+              </div>
+
+              {/* Remaining nav links */}
+              {[
+                { label: 'Case Studies', href: '/case-studies' },
+                { label: 'Contact', href: '/contact' },
+              ].map((item) => (
+                <Link
+                  key={item.href}
+                  href={item.href}
+                  className={`flex items-center px-3 py-2.5 rounded-xl text-sm font-semibold transition-all ${
+                    pathname.startsWith(item.href)
+                      ? 'bg-[#071B70] text-white'
+                      : 'text-slate-700 hover:bg-slate-50 hover:text-[#071B70]'
+                  }`}
+                >
+                  {item.label}
+                </Link>
+              ))}
+            </div>
+
+            {/* ── Drawer Footer ── */}
+            <div className="px-4 py-4 border-t border-slate-100 space-y-2.5 shrink-0 bg-white">
               <a
                 href="tel:+918280788689"
-                className="flex items-center justify-center gap-2 w-full py-3 rounded-xl border border-slate-200 text-xs font-bold text-slate-700"
+                className="flex items-center justify-center gap-2 w-full py-2.5 rounded-xl border border-slate-200 bg-slate-50 text-xs font-bold text-slate-700 hover:border-[#087CCB] hover:text-[#087CCB] transition-colors"
               >
-                <Phone className="w-4 h-4 text-[#087CCB]" />
-                <span>+91 8280788689</span>
+                <Phone className="w-3.5 h-3.5 text-[#087CCB]" />
+                <span>+91 82807 88689</span>
               </a>
               <Link
                 href="/contact"
-                className="btn-primary w-full text-center text-sm py-3"
+                className="flex items-center justify-center gap-2 w-full py-2.5 rounded-xl bg-gradient-to-r from-[#071B70] to-[#087CCB] text-white text-xs font-bold shadow-lg hover:opacity-90 transition-opacity"
               >
-                Let&apos;s Grow Together
+                <span>Let&apos;s Grow Together</span>
+                <ArrowRight className="w-3.5 h-3.5" />
               </Link>
             </div>
           </div>
