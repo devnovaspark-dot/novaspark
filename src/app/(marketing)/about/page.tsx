@@ -144,12 +144,16 @@ export default function AboutPage() {
       {/* ═══════════════════════════════════════════════════════════
           SECTION 1 — ABOUT HERO (ASYMMETRIC EDITORIAL + STUDIO PHOTO)
          ═══════════════════════════════════════════════════════════ */}
-      <section className="pt-8 pb-16 lg:pt-12 lg:pb-24 bg-gradient-to-b from-[#F7F9FC] to-white border-b border-slate-200/80">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <section className="relative pt-8 pb-16 lg:pt-12 lg:pb-24 bg-gradient-to-b from-[#F7F9FC] to-white border-b border-slate-200/80 overflow-hidden">
+        <div className="absolute inset-0 bg-[radial-gradient(#CBD5E1_1px,transparent_1px)] [background-size:24px_24px] opacity-35 pointer-events-none" />
+        <div className="absolute -top-24 right-1/4 w-96 h-96 bg-[#00BCEB]/10 rounded-full blur-3xl pointer-events-none" />
+
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
             <div className="lg:col-span-6 space-y-6">
               <ScrollReveal>
-                <span className="font-mono-tag text-xs font-semibold uppercase tracking-widest text-[#087CCB] block">
+                <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white border border-slate-200/90 shadow-2xs font-mono-tag text-[11px] font-semibold uppercase tracking-widest text-[#087CCB]">
+                  <span className="w-1.5 h-1.5 rounded-full bg-[#087CCB]" />
                   Inside NovaSpark
                 </span>
               </ScrollReveal>
@@ -187,7 +191,7 @@ export default function AboutPage() {
 
             <div className="lg:col-span-6">
               <ScrollReveal delay={160} direction="left" className="w-full">
-                <div className="relative w-full aspect-4/3 card-tactile p-2 bg-white overflow-hidden">
+                <div className="relative w-full aspect-4/3 card-tactile p-2.5 bg-white">
                   <div className="relative w-full h-full rounded-xl overflow-hidden">
                     <Image
                       src="/images/hero_studio.jpg"
@@ -197,6 +201,17 @@ export default function AboutPage() {
                       className="object-cover"
                       sizes="(max-width: 1024px) 100vw, 620px"
                     />
+                    <div className="absolute inset-0 bg-gradient-to-t from-[#071B70]/45 via-transparent to-transparent" />
+                  </div>
+                  {/* Floating Glass Studio Pill */}
+                  <div className="absolute -bottom-4 left-6 right-6 sm:right-auto sm:w-auto bg-white/95 backdrop-blur-md border border-slate-200/90 rounded-2xl px-4 py-3 shadow-lg flex items-center gap-3.5">
+                    <div className="w-9 h-9 rounded-xl bg-[#EDF5FD] text-[#087CCB] flex items-center justify-center shrink-0">
+                      <Sparkles className="w-4 h-4" />
+                    </div>
+                    <div>
+                      <div className="text-xs font-bold text-[#071B70]">100+ Brands Scaled Since 2021</div>
+                      <div className="text-[11px] text-slate-500">Senior-led strategy, creative &amp; engineering</div>
+                    </div>
                   </div>
                 </div>
               </ScrollReveal>
@@ -206,11 +221,11 @@ export default function AboutPage() {
       </section>
 
       {/* ═══════════════════════════════════════════════════════════
-          SECTION 2 — THE ORIGIN STORY & PULL-QUOTE
+          SECTION 2 — THE ORIGIN STORY & VISUAL SYSTEM COMPARISON
          ═══════════════════════════════════════════════════════════ */}
       <section className="py-20 bg-white border-b border-slate-200/80">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-14 items-center">
             <div className="lg:col-span-5 space-y-6">
               <span className="font-mono-tag text-xs font-semibold uppercase tracking-widest text-[#087CCB] block">
                 The Origin Story
@@ -230,23 +245,60 @@ export default function AboutPage() {
               </div>
             </div>
 
-            <div className="lg:col-span-7 space-y-5 text-slate-600 leading-relaxed text-base sm:text-lg">
-              <p>
-                <strong className="text-[#071B70]">&ldquo;Your Business, Our Strategy&rdquo;</strong> is not a slogan—it is the operating philosophy governing every campaign we run. Traditional agencies are broken: designers work in isolation without understanding CAC, while media buyers run ads without understanding conversion architecture.
-              </p>
-              <p>
-                At NovaSpark, we united these disciplines into one accountable system. Before deploying a single rupee, we audit unit economics, customer lifetime value, and competitor whitespace.
-              </p>
-              <p>
-                From scaling regional luxury lifestyle brands like <em>Medallion House</em> into nationwide multi-crore enterprises to helping multi-store retailers capture local Google 3-Pack dominance, our mission is clear: turn marketing into your most dependable growth asset.
-              </p>
+            <div className="lg:col-span-7 space-y-6">
+              <div className="space-y-4 text-slate-600 leading-relaxed text-base">
+                <p>
+                  <strong className="text-[#071B70]">&ldquo;Your Business, Our Strategy&rdquo;</strong> is not a slogan—it is the operating philosophy governing every campaign we run. Traditional agencies are broken: designers work in isolation without understanding CAC, while media buyers run ads without understanding conversion architecture.
+                </p>
+                <p>
+                  At NovaSpark, we united these disciplines into one accountable system. From scaling regional luxury lifestyle brands like <em>Medallion House</em> into nationwide multi-crore enterprises to helping multi-store retailers capture local Google 3-Pack dominance, we turn marketing into your most dependable growth asset.
+                </p>
+              </div>
+
+              {/* Visual Agency Architecture Graphic */}
+              <div className="card-tactile p-5 sm:p-6 bg-gradient-to-br from-[#F7F9FC] to-white">
+                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-4 border-b border-slate-200/80 mb-4">
+                  <span className="font-mono-tag text-[11px] font-bold uppercase tracking-wider text-[#071B70]">
+                    The Unified Revenue System
+                  </span>
+                  <span className="text-[11px] font-semibold text-emerald-700 bg-emerald-50 px-2.5 py-0.5 rounded-full w-fit">
+                    Zero Silos • Full Attribution
+                  </span>
+                </div>
+
+                <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 items-center">
+                  <div className="rounded-xl bg-white border border-slate-200/80 p-3.5 text-center space-y-1 shadow-2xs">
+                    <div className="w-8 h-8 rounded-lg bg-[#FFF8E1] text-[#FF7900] flex items-center justify-center mx-auto">
+                      <Sparkles className="w-4 h-4" />
+                    </div>
+                    <div className="text-xs font-bold text-[#071B70]">Creative &amp; Hooks</div>
+                    <div className="text-[11px] text-slate-500">Scroll-stopping intent</div>
+                  </div>
+
+                  <div className="rounded-xl bg-[#071B70] text-white p-3.5 text-center space-y-1 shadow-md relative">
+                    <div className="w-8 h-8 rounded-lg bg-white/15 text-[#00BCEB] flex items-center justify-center mx-auto">
+                      <Cpu className="w-4 h-4" />
+                    </div>
+                    <div className="text-xs font-bold">Strategy + Tech Core</div>
+                    <div className="text-[11px] text-slate-300">CAPI, CRO &amp; Unit Economics</div>
+                  </div>
+
+                  <div className="rounded-xl bg-white border border-slate-200/80 p-3.5 text-center space-y-1 shadow-2xs">
+                    <div className="w-8 h-8 rounded-lg bg-emerald-50 text-emerald-600 flex items-center justify-center mx-auto">
+                      <Target className="w-4 h-4" />
+                    </div>
+                    <div className="text-xs font-bold text-[#071B70]">Audited Revenue</div>
+                    <div className="text-[11px] text-slate-500">3.8X Average ROAS</div>
+                  </div>
+                </div>
+              </div>
             </div>
           </div>
         </div>
       </section>
 
       {/* ═══════════════════════════════════════════════════════════
-          SECTION 3 — MISSION & STRATEGIC VISION (CLEAN LIGHT CARDS)
+          SECTION 3 — MISSION & STRATEGIC VISION (WITH BESPOKE GRAPHICS)
          ═══════════════════════════════════════════════════════════ */}
       <section className="py-20 bg-[#F7F9FC] border-b border-slate-200">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -260,8 +312,21 @@ export default function AboutPage() {
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-            <div className="card-tactile p-8 sm:p-10 flex flex-col justify-between space-y-6">
-              <div className="space-y-4">
+            <div className="card-tactile p-8 sm:p-10 flex flex-col justify-between space-y-6 relative overflow-hidden">
+              <div className="absolute top-0 inset-x-0 h-1 bg-gradient-to-r from-[#071B70] via-[#087CCB] to-[#00BCEB]" />
+              {/* Decorative Target Orbit Graphic */}
+              <svg
+                className="pointer-events-none absolute -top-8 -right-8 w-44 h-44 text-[#087CCB]/10"
+                viewBox="0 0 160 160"
+                fill="none"
+                aria-hidden="true"
+              >
+                <circle cx="80" cy="80" r="70" stroke="currentColor" strokeWidth="1.5" strokeDasharray="4 4" />
+                <circle cx="80" cy="80" r="48" stroke="currentColor" strokeWidth="1.5" />
+                <circle cx="80" cy="80" r="24" fill="currentColor" fillOpacity="0.25" />
+              </svg>
+
+              <div className="space-y-4 relative z-10">
                 <div className="w-12 h-12 rounded-xl bg-[#EDF5FD] border border-[#087CCB]/20 flex items-center justify-center text-[#071B70]">
                   <Target className="w-6 h-6 text-[#087CCB]" />
                 </div>
@@ -275,14 +340,27 @@ export default function AboutPage() {
                   We demystify digital marketing through technical engineering precision, transparent first-party attribution, and bold creative storytelling that consistently drives net top-line revenue.
                 </p>
               </div>
-              <div className="pt-4 border-t border-slate-100 flex items-center gap-2 text-xs font-semibold text-[#071B70]">
+              <div className="pt-4 border-t border-slate-100 flex items-center gap-2 text-xs font-semibold text-[#071B70] relative z-10">
                 <CheckCircle className="w-4 h-4 text-[#087CCB]" />
                 <span>Disciplined Execution Across Every Campaign</span>
               </div>
             </div>
 
-            <div className="card-tactile p-8 sm:p-10 flex flex-col justify-between space-y-6">
-              <div className="space-y-4">
+            <div className="card-tactile p-8 sm:p-10 flex flex-col justify-between space-y-6 relative overflow-hidden">
+              <div className="absolute top-0 inset-x-0 h-1 bg-gradient-to-r from-[#FFC400] via-[#FF7900] to-[#087CCB]" />
+              {/* Decorative Horizon Trajectory Graphic */}
+              <svg
+                className="pointer-events-none absolute -top-4 -right-4 w-48 h-44 text-[#FF7900]/15"
+                viewBox="0 0 180 140"
+                fill="none"
+                aria-hidden="true"
+              >
+                <path d="M10 120 Q 70 110, 110 65 T 170 20" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" />
+                <path d="M10 132 Q 80 125, 125 85 T 175 45" stroke="currentColor" strokeWidth="1.5" strokeDasharray="4 4" />
+                <circle cx="170" cy="20" r="5" fill="currentColor" />
+              </svg>
+
+              <div className="space-y-4 relative z-10">
                 <div className="w-12 h-12 rounded-xl bg-[#FFF8E1] border border-[#FFC400]/40 flex items-center justify-center text-[#071B70]">
                   <Eye className="w-6 h-6 text-[#FF7900]" />
                 </div>
@@ -296,7 +374,7 @@ export default function AboutPage() {
                   Where engineering, human psychology, and artistic excellence merge into future-proof growth systems that thrive through algorithm shifts and rising ad costs.
                 </p>
               </div>
-              <div className="pt-4 border-t border-slate-100 flex items-center gap-2 text-xs font-semibold text-[#071B70]">
+              <div className="pt-4 border-t border-slate-100 flex items-center gap-2 text-xs font-semibold text-[#071B70] relative z-10">
                 <CheckCircle className="w-4 h-4 text-[#FF7900]" />
                 <span>Future-Proof Marketing Intelligence Systems</span>
               </div>
@@ -306,7 +384,7 @@ export default function AboutPage() {
       </section>
 
       {/* ═══════════════════════════════════════════════════════════
-          SECTION 4 — THE GROWTH EQUATION
+          SECTION 4 — THE GROWTH EQUATION (WITH MICRO-GRAPHICS)
          ═══════════════════════════════════════════════════════════ */}
       <section className="py-20 bg-white border-b border-slate-200">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -327,7 +405,15 @@ export default function AboutPage() {
                 tag: 'The Hook',
                 desc: 'Captivating visual storytelling, emotional resonance, and bold messaging that breaks through ad fatigue.',
                 color: 'text-[#FF7900]',
+                bgTint: 'bg-[#FFF8E1]',
                 details: 'High-velocity video hooks, scroll-stopping UGC assets, and editorial brand design.',
+                graphic: (
+                  <svg className="w-full h-14 text-[#FF7900]" viewBox="0 0 200 50" fill="none" aria-hidden="true">
+                    <path d="M5 35 C 35 10, 55 45, 90 20 S 145 5, 195 25" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" />
+                    <circle cx="90" cy="20" r="3.5" fill="currentColor" />
+                    <circle cx="195" cy="25" r="3.5" fill="currentColor" />
+                  </svg>
+                ),
               },
               {
                 id: 'technology',
@@ -335,7 +421,16 @@ export default function AboutPage() {
                 tag: 'The Engine',
                 desc: 'Ultra-fast Next.js web platforms, server-side tracking, and automated CRM funnels that never leak leads.',
                 color: 'text-[#087CCB]',
+                bgTint: 'bg-[#EDF5FD]',
                 details: 'Sub-second page speeds (99+ PageSpeed), Meta CAPI pipelines, and automated lead routing.',
+                graphic: (
+                  <svg className="w-full h-14 text-[#087CCB]" viewBox="0 0 200 50" fill="none" aria-hidden="true">
+                    <line x1="20" y1="25" x2="180" y2="25" stroke="currentColor" strokeWidth="1.5" strokeDasharray="3 3" />
+                    <rect x="20" y="15" width="24" height="20" rx="5" fill="currentColor" fillOpacity="0.15" stroke="currentColor" strokeWidth="1.5" />
+                    <rect x="88" y="12" width="24" height="26" rx="5" fill="currentColor" fillOpacity="0.25" stroke="currentColor" strokeWidth="1.5" />
+                    <rect x="156" y="15" width="24" height="20" rx="5" fill="currentColor" fillOpacity="0.15" stroke="currentColor" strokeWidth="1.5" />
+                  </svg>
+                ),
               },
               {
                 id: 'strategy',
@@ -343,7 +438,16 @@ export default function AboutPage() {
                 tag: 'The Blueprint',
                 desc: 'In-depth market research, customer journey mapping, and conversion optimization backed by unit economics.',
                 color: 'text-[#071B70]',
+                bgTint: 'bg-slate-100',
                 details: 'Competitor whitespace teardowns, unit economics audits, and CAC reduction roadmaps.',
+                graphic: (
+                  <svg className="w-full h-14 text-[#071B70]" viewBox="0 0 200 50" fill="none" aria-hidden="true">
+                    <circle cx="40" cy="25" r="14" stroke="currentColor" strokeWidth="1.5" strokeOpacity="0.4" />
+                    <circle cx="40" cy="25" r="6" fill="currentColor" />
+                    <path d="M58 25 H 130 L 145 14 H 180" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
+                    <circle cx="180" cy="14" r="3.5" fill="#087CCB" />
+                  </svg>
+                ),
               },
               {
                 id: 'performance',
@@ -351,15 +455,29 @@ export default function AboutPage() {
                 tag: 'The Proof',
                 desc: 'Relentless experimentation, data-driven decisions, and measurable revenue growth tracked to the rupee.',
                 color: 'text-emerald-600',
+                bgTint: 'bg-emerald-50',
                 details: '3.8X average client ROAS, ₹25Cr+ revenue lift, and live attribution dashboards.',
+                graphic: (
+                  <svg className="w-full h-14 text-emerald-600" viewBox="0 0 200 50" fill="none" aria-hidden="true">
+                    <rect x="20" y="32" width="16" height="12" rx="3" fill="currentColor" fillOpacity="0.25" />
+                    <rect x="48" y="26" width="16" height="18" rx="3" fill="currentColor" fillOpacity="0.4" />
+                    <rect x="76" y="20" width="16" height="24" rx="3" fill="currentColor" fillOpacity="0.55" />
+                    <rect x="104" y="12" width="16" height="32" rx="3" fill="currentColor" fillOpacity="0.75" />
+                    <rect x="132" y="6" width="16" height="38" rx="3" fill="currentColor" />
+                    <path d="M16 30 L 148 5" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
+                  </svg>
+                ),
               },
             ].map((pillar) => (
               <div
                 key={pillar.id}
                 className="card-tactile p-6 space-y-4 flex flex-col justify-between"
               >
-                <div className="space-y-2.5">
-                  <span className="font-mono-tag text-[11px] font-bold uppercase tracking-wider text-slate-400">
+                <div className="space-y-3">
+                  <div className={`rounded-xl ${pillar.bgTint} px-3 py-2 border border-slate-200/50`}>
+                    {pillar.graphic}
+                  </div>
+                  <span className="font-mono-tag text-[11px] font-bold uppercase tracking-wider text-slate-400 block">
                     {pillar.tag}
                   </span>
                   <h3 className={`font-display font-black text-2xl ${pillar.color}`}>{pillar.title}</h3>
@@ -380,7 +498,7 @@ export default function AboutPage() {
       <section className="py-20 lg:py-28 bg-[#F7F9FC] border-b border-slate-200">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
-            {/* Left Sticky Progress & Active Year Summary */}
+            {/* Left Sticky Progress & Compounding Chart */}
             <div className="lg:col-span-5 lg:sticky lg:top-28 space-y-6">
               <div className="space-y-3">
                 <span className="font-mono-tag text-xs font-semibold uppercase tracking-widest text-[#087CCB] block">
@@ -406,7 +524,29 @@ export default function AboutPage() {
                 <div className="font-display font-black text-5xl text-[#071B70]">
                   {TIMELINE[activeTimelineIdx].year}
                 </div>
-                <div className="space-y-2 pt-2">
+
+                {/* Compounding Growth Curve Graphic */}
+                <div className="rounded-xl bg-[#F7F9FC] border border-slate-200/80 p-3">
+                  <svg className="w-full h-16" viewBox="0 0 260 60" fill="none" aria-hidden="true">
+                    <path
+                      d="M10 52 C 70 50, 120 42, 175 26 C 210 16, 235 10, 250 6"
+                      stroke="#CBD5E1"
+                      strokeWidth="2.5"
+                      strokeLinecap="round"
+                    />
+                    <path
+                      d="M10 52 C 70 50, 120 42, 175 26 C 210 16, 235 10, 250 6"
+                      stroke="#087CCB"
+                      strokeWidth="3"
+                      strokeLinecap="round"
+                      strokeDasharray="280"
+                      strokeDashoffset={280 - (280 * progressPercent) / 100}
+                      className="transition-all duration-500 ease-out"
+                    />
+                  </svg>
+                </div>
+
+                <div className="space-y-2 pt-1">
                   <div className="flex justify-between text-xs font-mono-tag text-slate-500">
                     <span>Timeline Progress</span>
                     <span className="font-bold text-[#071B70]">{activeTimelineIdx + 1} / {TIMELINE.length}</span>
@@ -577,6 +717,9 @@ export default function AboutPage() {
       <section className="py-16 lg:py-20 bg-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="relative rounded-3xl bg-gradient-to-br from-white via-[#F7F9FC] to-[#EDF4FC] p-8 sm:p-12 lg:p-16 border border-slate-200/90 shadow-[inset_0_1px_0_rgba(255,255,255,1),0_24px_54px_-16px_rgba(7,27,112,0.14)] overflow-hidden">
+            {/* Subtle architectural graphics */}
+            <div className="absolute inset-0 bg-[radial-gradient(#CBD5E1_1px,transparent_1px)] [background-size:20px_20px] opacity-30 pointer-events-none" />
+            <div className="absolute -right-20 -top-20 w-72 h-72 rounded-full bg-[#00BCEB]/10 blur-3xl pointer-events-none" />
             <div className="relative z-10 flex flex-col lg:flex-row lg:items-center justify-between gap-8">
               <div className="space-y-4 max-w-2xl">
                 <span className="font-mono-tag text-xs font-semibold uppercase tracking-widest text-[#087CCB] block">
