@@ -380,18 +380,18 @@ export default function HomePage() {
       </section>
 
       {/* ═══════════════════════════════════════════════════════════
-          SECTION 2 — PERFORMANCE BAR & SEAMLESS CLIENT MARQUEE
+          SECTION 2 — PERFORMANCE BAR & FULL-COLOR CLIENT MARQUEE
          ═══════════════════════════════════════════════════════════ */}
-      <section className="bg-[#071B70] text-white py-11">
+      <section className="bg-white py-11 border-b border-slate-200/80">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-6 lg:divide-x divide-white/15">
+          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-6 lg:divide-x divide-slate-200">
             {AGENCY_METRICS_HIGHLIGHTS.map((metric, idx) => (
               <div key={metric.label} className={`${idx > 0 ? 'lg:pl-6' : ''}`}>
-                <div className="font-display font-black text-2xl sm:text-3xl text-white tracking-tight">
+                <div className="font-display font-black text-2xl sm:text-3xl text-[#071B70] tracking-tight">
                   {metric.value}
                 </div>
-                <div className="text-xs font-semibold text-slate-200 mt-1">{metric.label}</div>
-                <div className="text-[11px] text-[#00BCEB] mt-0.5 font-mono-tag">{metric.sub}</div>
+                <div className="text-xs font-semibold text-slate-700 mt-1">{metric.label}</div>
+                <div className="text-[11px] text-[#087CCB] mt-0.5 font-mono-tag">{metric.sub}</div>
               </div>
             ))}
           </div>
@@ -407,9 +407,9 @@ export default function HomePage() {
             {[...AGENCY_CLIENT_LOGOS, ...AGENCY_CLIENT_LOGOS].map((client, idx) => (
               <div
                 key={`${client.name}-${idx}`}
-                className="flex items-center justify-center mx-8 sm:mx-12 grayscale opacity-70 hover:grayscale-0 hover:opacity-100 transition-all duration-300 shrink-0"
+                className="flex items-center justify-center mx-8 sm:mx-12 opacity-95 hover:opacity-100 hover:scale-105 transition-all duration-300 shrink-0"
               >
-                <div className="relative h-8 w-28 sm:w-32">
+                <div className="relative h-9 w-28 sm:w-32">
                   <Image
                     src={client.src}
                     alt={client.name}
@@ -424,25 +424,45 @@ export default function HomePage() {
       </section>
 
       {/* ═══════════════════════════════════════════════════════════
-          SECTION 3 — AGENCY THESIS (EDITORIAL SPLIT)
+          SECTION 3 — AGENCY THESIS (EDITORIAL SPLIT WITH SUBTLE BG IMAGE)
          ═══════════════════════════════════════════════════════════ */}
-      <section className="py-20 lg:py-24 bg-white border-b border-slate-200">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-start">
-            <div className="lg:col-span-5">
+      <section className="relative py-20 lg:py-28 border-b border-slate-200 overflow-hidden">
+        <Image
+          src="/images/team_office.jpg"
+          alt="NovaSpark Agency Collaboration"
+          fill
+          className="object-cover object-center"
+          sizes="100vw"
+        />
+        <div className="absolute inset-0 bg-gradient-to-r from-white/95 via-white/92 to-[#F7F9FC]/90 backdrop-blur-[2px]" />
+
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-center">
+            <div className="lg:col-span-5 space-y-5">
+              <span className="font-mono-tag text-xs font-semibold uppercase tracking-widest text-[#087CCB] block">
+                Agency Philosophy
+              </span>
               <h2 className="font-display font-extrabold text-3xl sm:text-4xl lg:text-[2.75rem] text-[#071B70] tracking-tight leading-[1.1]">
                 More Than Marketing.{' '}
                 <span className="text-[#087CCB]">A Smarter Way to Grow.</span>
               </h2>
+              <div className="pl-4 border-l-2 border-[#FFC400]">
+                <p className="font-display font-bold text-sm text-[#071B70]">
+                  &ldquo;Your Business, Our Strategy&rdquo;
+                </p>
+                <p className="text-xs text-slate-600 mt-1">
+                  One accountable senior growth team instead of fragmented silos.
+                </p>
+              </div>
             </div>
 
             <div className="lg:col-span-7 space-y-6">
-              <p className="text-slate-600 text-base sm:text-lg leading-relaxed">
+              <p className="text-slate-700 text-base sm:text-lg leading-relaxed">
                 Most agencies operate in disconnected silos: creative teams design visuals without understanding unit economics, while media buyers run ads without understanding brand positioning. At <strong className="text-[#071B70] font-semibold">NovaSpark</strong>, we unify strategy, creativity, technology, and performance into one accountable system.
               </p>
 
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 pt-4">
-                <div className="card-tactile p-5 space-y-1.5">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 pt-2">
+                <div className="card-tactile p-6 space-y-2">
                   <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#071B70]">
                     <CheckCircle2 className="w-4 h-4 text-[#087CCB]" />
                     <span>Full-Funnel Ownership</span>
@@ -451,7 +471,7 @@ export default function HomePage() {
                     From high-intent search capture and brand storytelling to landing UX and customer retention.
                   </p>
                 </div>
-                <div className="card-tactile p-5 space-y-1.5">
+                <div className="card-tactile p-6 space-y-2">
                   <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#071B70]">
                     <CheckCircle2 className="w-4 h-4 text-[#087CCB]" />
                     <span>Audited Performance</span>
@@ -548,22 +568,19 @@ export default function HomePage() {
       <GrowthJourney />
 
       {/* ═══════════════════════════════════════════════════════════
-          SECTION 6 — WHY NOVASPARK (CONTRASTING DEEP NAVY GLASS BAND)
+          SECTION 6 — WHY NOVASPARK (CLEAN LIGHT TACTILE SECTION)
          ═══════════════════════════════════════════════════════════ */}
-      <section className="py-20 lg:py-24 bg-[#061244] text-white relative overflow-hidden">
-        <div className="absolute inset-0 bg-grid-dark opacity-35 pointer-events-none" />
-        <div className="absolute -top-24 right-1/4 w-96 h-96 bg-[#00BCEB]/15 rounded-full blur-3xl pointer-events-none" />
-
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+      <section className="py-20 lg:py-24 bg-[#F7F9FC] border-b border-slate-200">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12">
             <div className="lg:col-span-4 space-y-4 lg:sticky lg:top-28 lg:self-start">
-              <span className="font-mono-tag text-xs font-semibold uppercase tracking-widest text-[#00BCEB]">
+              <span className="font-mono-tag text-xs font-semibold uppercase tracking-widest text-[#087CCB]">
                 The NovaSpark Difference
               </span>
-              <h2 className="font-display font-extrabold text-3xl sm:text-4xl text-white tracking-tight">
+              <h2 className="font-display font-extrabold text-3xl sm:text-4xl text-[#071B70] tracking-tight">
                 Why Ambitious Brands Choose Us.
               </h2>
-              <p className="text-slate-300 text-sm sm:text-base leading-relaxed">
+              <p className="text-slate-600 text-sm sm:text-base leading-relaxed">
                 Senior operators, transparent reporting, and systems engineered for measurable commercial outcomes.
               </p>
             </div>
@@ -574,16 +591,19 @@ export default function HomePage() {
                 return (
                   <div
                     key={item.step}
-                    className="p-6 rounded-2xl bg-white/[0.06] backdrop-blur-md border border-white/10 hover:border-[#00BCEB]/50 hover:-translate-y-1 transition-all duration-300 space-y-3"
+                    className="card-tactile overflow-hidden flex flex-col justify-between group"
                   >
-                    <div className="flex items-center justify-between">
-                      <div className="w-10 h-10 rounded-xl bg-white/10 border border-white/15 flex items-center justify-center">
-                        <IconComp className="w-5 h-5 text-[#FFC400]" />
+                    <div className="h-1 w-full bg-gradient-to-r from-[#071B70] via-[#087CCB] to-[#00BCEB]" />
+                    <div className="p-6 space-y-3">
+                      <div className="flex items-center justify-between">
+                        <div className="w-10 h-10 rounded-xl bg-[#F7F9FC] border border-slate-200 flex items-center justify-center group-hover:bg-[#071B70] transition-colors">
+                          <IconComp className="w-5 h-5 text-[#087CCB] group-hover:text-[#FFC400] transition-colors" />
+                        </div>
+                        <span className="font-mono-tag text-xs font-bold text-slate-400">/{item.step}</span>
                       </div>
-                      <span className="font-mono-tag text-xs text-[#00BCEB]">/{item.step}</span>
+                      <h3 className="font-display font-bold text-lg text-[#071B70]">{item.title}</h3>
+                      <p className="text-sm text-slate-600 leading-relaxed">{item.desc}</p>
                     </div>
-                    <h3 className="font-display font-bold text-lg text-white">{item.title}</h3>
-                    <p className="text-sm text-slate-300 leading-relaxed">{item.desc}</p>
                   </div>
                 );
               })}
@@ -1089,19 +1109,19 @@ export default function HomePage() {
       </section>
 
       {/* ═══════════════════════════════════════════════════════════
-          SECTION 13 — PRE-FOOTER PREMIUM FEATURE CTA CARD
+          SECTION 13 — PRE-FOOTER PREMIUM FEATURE CTA CARD (LIGHT PORCELAIN)
          ═══════════════════════════════════════════════════════════ */}
       <section className="py-16 lg:py-20 bg-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="relative rounded-2xl bg-gradient-to-br from-[#0B2285] via-[#071B70] to-[#041046] text-white p-8 sm:p-12 lg:p-16 overflow-hidden border border-white/15 shadow-[inset_0_1px_0_rgba(255,255,255,0.25),0_28px_60px_-15px_rgba(7,27,112,0.42)]">
-            <div className="absolute inset-0 bg-grid-dark opacity-35 pointer-events-none" />
-            <div className="absolute -top-24 right-1/4 w-[420px] h-[420px] bg-[#00BCEB]/20 rounded-full blur-3xl pointer-events-none" />
-            <div className="absolute -bottom-24 left-10 w-[320px] h-[320px] bg-[#087CCB]/20 rounded-full blur-3xl pointer-events-none" />
+          <div className="relative rounded-3xl bg-gradient-to-br from-white via-[#F7F9FC] to-[#EDF4FC] p-8 sm:p-12 lg:p-16 overflow-hidden border border-slate-200/90 shadow-[inset_0_1px_0_rgba(255,255,255,1),0_24px_54px_-16px_rgba(7,27,112,0.14)]">
+            <div className="absolute inset-0 bg-grid-subtle opacity-60 pointer-events-none" />
+            <div className="absolute -top-24 right-1/4 w-[380px] h-[380px] bg-[#087CCB]/10 rounded-full blur-3xl pointer-events-none" />
+            <div className="absolute -bottom-24 left-10 w-[300px] h-[300px] bg-[#FFC400]/12 rounded-full blur-3xl pointer-events-none" />
 
             {/* Subtle Decorative Brand Geometric Rings */}
-            <div className="hidden lg:flex items-center justify-center absolute -right-12 top-1/2 -translate-y-1/2 w-80 h-80 pointer-events-none opacity-35">
-              <div className="w-72 h-72 rounded-full border border-[#00BCEB]/40 flex items-center justify-center">
-                <div className="w-52 h-52 rounded-full border border-white/25 flex items-center justify-center">
+            <div className="hidden lg:flex items-center justify-center absolute -right-12 top-1/2 -translate-y-1/2 w-80 h-80 pointer-events-none opacity-60">
+              <div className="w-72 h-72 rounded-full border border-[#087CCB]/20 flex items-center justify-center">
+                <div className="w-52 h-52 rounded-full border border-[#071B70]/15 flex items-center justify-center">
                   <div className="relative w-16 h-16 animate-logo-float">
                     <Image src="/images/logo.png" alt="" fill className="object-contain" />
                   </div>
@@ -1111,29 +1131,26 @@ export default function HomePage() {
 
             <div className="relative z-10 flex flex-col lg:flex-row lg:items-center justify-between gap-8 lg:pr-44">
               <div className="space-y-4 max-w-2xl">
-                <div className="inline-flex items-center gap-2 font-mono-tag text-xs uppercase tracking-widest text-[#00BCEB]">
+                <div className="inline-flex items-center gap-2 font-mono-tag text-xs uppercase tracking-widest text-[#087CCB] bg-white px-3.5 py-1.5 rounded-full border border-slate-200 shadow-2xs">
                   <span className="w-2 h-2 rounded-full bg-[#FFC400]" />
                   <span>Ready to grow your business online?</span>
                 </div>
 
-                <h2 className="font-display font-black text-3xl sm:text-5xl text-white tracking-tight leading-[1.08]">
+                <h2 className="font-display font-black text-3xl sm:text-5xl text-[#071B70] tracking-tight leading-[1.08]">
                   Ready to Turn Your Ambition Into Growth?
                 </h2>
 
-                <p className="text-base sm:text-lg text-slate-300 leading-relaxed">
+                <p className="text-base sm:text-lg text-slate-600 leading-relaxed">
                   Let&apos;s build a smarter digital strategy that moves your business forward.
                 </p>
               </div>
 
               <div className="flex flex-col sm:flex-row lg:flex-col gap-3 shrink-0">
-                <Link href="/contact" className="btn-gold group">
+                <Link href="/contact" className="btn-primary group">
                   <span>Start a Conversation</span>
                   <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
                 </Link>
-                <Link
-                  href="/services"
-                  className="inline-flex items-center justify-center gap-2 min-h-12 px-6 py-3 rounded-xl font-display text-sm font-semibold border border-white/25 bg-white/5 text-white hover:bg-white/15 transition-all"
-                >
+                <Link href="/services" className="btn-secondary">
                   <span>Explore Our Services</span>
                 </Link>
               </div>
