@@ -498,6 +498,24 @@
   }
 }
 
+/* 3D Glass WhatsApp Floating Animation */
+@keyframes whatsappFloat {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-5px);
+  }
+}
+
+.whatsapp-glass-float {
+  animation: whatsappFloat 3.8s ease-in-out infinite;
+}
+
+.whatsapp-glass-float:hover {
+  animation-play-state: paused;
+}
+
 /* Custom scrollbars */
 ::-webkit-scrollbar {
   width: 8px;
