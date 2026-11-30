@@ -14,7 +14,7 @@ export default function WhatsAppButton() {
       rel="noopener noreferrer"
       aria-label="Chat on WhatsApp with NovaSpark"
       title="Chat on WhatsApp"
-      className="whatsapp-glass-float fixed bottom-6 right-6 z-40 group relative flex items-center justify-center w-14 h-14 rounded-full p-1 bg-white/25 backdrop-blur-xl border border-white/50 shadow-[0_14px_34px_-6px_rgba(18,140,126,0.55),0_6px_16px_-4px_rgba(0,0,0,0.28),inset_0_1px_1px_rgba(255,255,255,0.7)] hover:-translate-y-1.5 hover:scale-110 active:scale-95 transition-all duration-300 ease-out focus:outline-none"
+      className="whatsapp-glass-float fixed bottom-6 right-6 z-40 group flex items-center justify-center w-14 h-14 rounded-full p-1 bg-white/25 backdrop-blur-xl border border-white/50 shadow-[0_14px_34px_-6px_rgba(18,140,126,0.55),0_6px_16px_-4px_rgba(0,0,0,0.28),inset_0_1px_1px_rgba(255,255,255,0.7)] hover:-translate-y-1.5 hover:scale-110 active:scale-95 transition-all duration-300 ease-out focus:outline-none"
     >
       {/* Ambient pulse halo */}
       <span className="pointer-events-none absolute -inset-1 rounded-full bg-[#25D366]/25 blur-md opacity-70 group-hover:opacity-100 transition-opacity duration-300" />
