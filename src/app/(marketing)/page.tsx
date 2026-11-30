@@ -113,36 +113,54 @@ const DIFFERENTIATORS = [
     icon: Compass,
     title: 'Strategy Before Execution',
     desc: 'We never spend a rupee on media or publish content without first validating customer intent, unit economics, and competitive whitespace.',
+    traditional: 'Jumps straight into running generic ads or posting templates without unit-economic modeling.',
+    novaspark: 'Forensic audience, margin, and competitor whitespace validation before launching a single campaign.',
+    guarantee: '90-Day Strategic Blueprint',
   },
   {
     step: '02',
     icon: Sparkles,
     title: 'Creativity With Purpose',
     desc: 'Design is never decorative indulgence. Every visual asset is engineered to communicate authority, build trust, and convert buyers.',
+    traditional: 'Designs pretty graphics in isolation with zero connection to conversion rate or CAC.',
+    novaspark: 'Direct-response art direction and high-converting UX built around buyer psychology.',
+    guarantee: 'Conversion-Tested Creative',
   },
   {
     step: '03',
     icon: BarChart3,
     title: 'Data-Driven Decisions',
     desc: 'We replace subjective opinions with statistical rigor—structured experimentation, cohort tracking, and revenue attribution.',
+    traditional: 'Optimizes for vanity clicks, impressions, and surface-level reach reports.',
+    novaspark: 'First-party CAPI attribution, cohort LTV tracking, and structured A/B experimentation.',
+    guarantee: 'Server-Side Attribution',
   },
   {
     step: '04',
     icon: Shield,
     title: 'Transparent Performance',
     desc: 'Direct dashboard access, zero hidden media markups, and unvarnished reporting on exactly what was invested and returned.',
+    traditional: 'Hides behind monthly PDF summaries and bundles agency fees inside ad spend.',
+    novaspark: '100% client-owned ad accounts, live Looker dashboards, and zero hidden media markups.',
+    guarantee: '100% Asset Ownership',
   },
   {
     step: '05',
     icon: RefreshCw,
     title: 'Continuous Optimization',
     desc: 'Campaigns are never set and forgotten. We iterate creative hooks, landing UX, and bidding models every single week.',
+    traditional: 'Launches campaigns once at month start and rarely refreshes creative until ROAS collapses.',
+    novaspark: 'Weekly optimization sprints cutting wasted spend and scaling winning creative angles.',
+    guarantee: 'Weekly Growth Sprints',
   },
   {
     step: '06',
     icon: Award,
     title: 'Senior Operator Led',
     desc: 'Your growth strategy is directed by seasoned practitioners with over a decade of hands-on experience, never junior coordinators.',
+    traditional: 'Pitches you with senior partners, then hands your account to junior interns after signing.',
+    novaspark: 'Hands-on senior strategists and engineers directly managing your growth roadmap.',
+    guarantee: 'Dedicated Practice Leads',
   },
 ];
 
@@ -289,11 +307,13 @@ const FAQS = [
 ];
 
 export default function HomePage() {
+  const [activeDiffIdx, setActiveDiffIdx] = useState(0);
   const [activeTestimonialIdx, setActiveTestimonialIdx] = useState(0);
   const [openFaq, setOpenFaq] = useState<number | null>(null);
 
   const featuredStudy = AGENCY_CASE_STUDIES.find((p) => p.featured) || AGENCY_CASE_STUDIES[0];
   const supportingStudies = AGENCY_CASE_STUDIES.filter((p) => p.slug !== featuredStudy.slug).slice(0, 2);
+  const activeDiff = DIFFERENTIATORS[activeDiffIdx];
   const activeTestimonial = TESTIMONIALS[activeTestimonialIdx];
 
   return (
@@ -562,42 +582,104 @@ export default function HomePage() {
       <GrowthJourney />
 
       {/* ═══════════════════════════════════════════════════════════
-          SECTION 6 — WHY NOVASPARK (CLEAN LIGHT TACTILE SECTION)
+          SECTION 6 — WHY NOVASPARK (INTERACTIVE COMPARISON APPROACH)
          ═══════════════════════════════════════════════════════════ */}
       <section className="py-20 lg:py-24 bg-[#F7F9FC] border-b border-slate-200">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12">
-            <div className="lg:col-span-4 space-y-4 lg:sticky lg:top-28 lg:self-start">
-              <span className="font-mono-tag text-xs font-semibold uppercase tracking-widest text-[#087CCB]">
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-12">
+            <div>
+              <span className="font-mono-tag text-xs font-semibold uppercase tracking-widest text-[#087CCB] block mb-1">
                 The NovaSpark Difference
               </span>
-              <h2 className="font-display font-extrabold text-3xl sm:text-4xl text-[#071B70] tracking-tight">
+              <h2 className="font-display font-extrabold text-3xl sm:text-5xl text-[#071B70] tracking-tight">
                 Why Ambitious Brands Choose Us.
               </h2>
-              <p className="text-slate-600 text-sm sm:text-base leading-relaxed">
-                Senior operators, transparent reporting, and systems engineered for measurable commercial outcomes.
-              </p>
             </div>
+            <p className="text-slate-600 text-sm sm:text-base max-w-md">
+              Select a principle to compare standard agency execution against the NovaSpark operating standard.
+            </p>
+          </div>
 
-            <div className="lg:col-span-8 grid grid-cols-1 sm:grid-cols-2 gap-6">
-              {DIFFERENTIATORS.map((item) => {
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+            {/* Left: Interactive 01-06 Principle Selector */}
+            <div className="lg:col-span-5 divide-y divide-slate-200 border-y border-slate-200 bg-white rounded-2xl overflow-hidden shadow-xs">
+              {DIFFERENTIATORS.map((item, idx) => {
                 const IconComp = item.icon;
+                const isActive = idx === activeDiffIdx;
                 return (
-                  <div
+                  <button
                     key={item.step}
-                    className="card-tactile p-6 flex flex-col justify-between space-y-3 group"
+                    type="button"
+                    onClick={() => setActiveDiffIdx(idx)}
+                    onMouseEnter={() => setActiveDiffIdx(idx)}
+                    className={`w-full text-left px-6 py-4 flex items-center justify-between gap-4 transition-all cursor-pointer ${
+                      isActive
+                        ? 'bg-[#071B70] text-white'
+                        : 'bg-white text-[#071B70] hover:bg-slate-50'
+                    }`}
                   >
-                    <div className="flex items-center justify-between">
-                      <div className="w-10 h-10 rounded-xl bg-[#F7F9FC] border border-slate-200 flex items-center justify-center group-hover:bg-[#071B70] transition-colors">
-                        <IconComp className="w-5 h-5 text-[#087CCB] group-hover:text-[#FFC400] transition-colors" />
-                      </div>
-                      <span className="font-mono-tag text-xs font-bold text-slate-400">/{item.step}</span>
+                    <div className="flex items-center gap-3.5 min-w-0">
+                      <span
+                        className={`font-mono-tag text-xs font-bold ${
+                          isActive ? 'text-[#FFC400]' : 'text-[#087CCB]'
+                        }`}
+                      >
+                        {item.step}
+                      </span>
+                      <span className="font-display font-bold text-sm sm:text-base truncate">
+                        {item.title}
+                      </span>
                     </div>
-                    <h3 className="font-display font-bold text-lg text-[#071B70]">{item.title}</h3>
-                    <p className="text-sm text-slate-600 leading-relaxed">{item.desc}</p>
-                  </div>
+                    <IconComp
+                      className={`w-4 h-4 shrink-0 ${
+                        isActive ? 'text-[#00BCEB]' : 'text-slate-400'
+                      }`}
+                    />
+                  </button>
                 );
               })}
+            </div>
+
+            {/* Right: Rich Comparison & Standard Detail Panel */}
+            <div className="lg:col-span-7">
+              <div className="card-tactile p-7 sm:p-10 space-y-6">
+                <div className="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-slate-100">
+                  <span className="font-mono-tag text-xs font-bold uppercase tracking-wider text-[#087CCB]">
+                    Principle {activeDiff.step} / 06
+                  </span>
+                  <span className="font-mono-tag text-xs font-bold text-[#071B70] bg-[#FFC400]/25 px-3 py-1 rounded-full">
+                    {activeDiff.guarantee}
+                  </span>
+                </div>
+
+                <div className="space-y-2">
+                  <h3 className="font-display font-extrabold text-2xl sm:text-3xl text-[#071B70]">
+                    {activeDiff.title}
+                  </h3>
+                  <p className="text-slate-600 text-base leading-relaxed">
+                    {activeDiff.desc}
+                  </p>
+                </div>
+
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
+                  <div className="p-4 rounded-xl bg-slate-50 border border-slate-200/80 space-y-1.5">
+                    <span className="font-mono-tag text-[10px] font-bold uppercase tracking-wider text-slate-400 block">
+                      Typical Agency
+                    </span>
+                    <p className="text-xs sm:text-sm text-slate-500 leading-relaxed">
+                      {activeDiff.traditional}
+                    </p>
+                  </div>
+                  <div className="p-4 rounded-xl bg-[#EDF5FD] border border-[#087CCB]/25 space-y-1.5">
+                    <span className="font-mono-tag text-[10px] font-bold uppercase tracking-wider text-[#087CCB] block">
+                      NovaSpark Standard
+                    </span>
+                    <p className="text-xs sm:text-sm text-[#071B70] font-medium leading-relaxed">
+                      {activeDiff.novaspark}
+                    </p>
+                  </div>
+                </div>
+              </div>
             </div>
           </div>
         </div>
@@ -745,32 +827,34 @@ export default function HomePage() {
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7">
             {INDUSTRIES.map((ind) => (
-              <div
-                key={ind.title}
-                className="relative rounded-2xl overflow-hidden min-h-[360px] flex flex-col justify-end group shadow-[0_14px_34px_-10px_rgba(7,27,112,0.16)] border border-slate-200/80"
-              >
-                <Image
-                  src={ind.image}
-                  alt={ind.title}
-                  fill
-                  className="object-cover transition-transform duration-700 group-hover:scale-105"
-                  sizes="(max-width: 768px) 100vw, 33vw"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-[#071B70]/60 via-transparent to-transparent" />
-
-                <div className="relative z-10 m-3.5 p-5 rounded-xl bg-white/95 backdrop-blur-md border border-white/80 shadow-lg space-y-2 transition-transform duration-300 group-hover:-translate-y-1">
-                  <div className="flex items-center justify-between gap-2 text-[11px] font-mono-tag">
-                    <span className="text-slate-500 truncate">{ind.challenge}</span>
-                    <span className="font-bold text-[#071B70] bg-[#FFC400]/30 px-2.5 py-0.5 rounded-full shrink-0">
-                      {ind.metric}
-                    </span>
+              <div key={ind.title} className="card-tactile overflow-hidden group flex flex-col justify-between">
+                <div>
+                  <div className="relative aspect-16/10 w-full bg-slate-200 overflow-hidden">
+                    <Image
+                      src={ind.image}
+                      alt={ind.title}
+                      fill
+                      className="object-cover transition-transform duration-700 group-hover:scale-105"
+                      sizes="(max-width: 768px) 100vw, 33vw"
+                    />
                   </div>
-                  <h3 className="font-display font-bold text-lg text-[#071B70]">
-                    {ind.title}
-                  </h3>
+
+                  <div className="p-6 space-y-2.5">
+                    <div className="flex items-center justify-between gap-2 text-xs font-mono-tag">
+                      <span className="text-slate-500 truncate">{ind.challenge}</span>
+                      <span className="font-bold text-[#071B70] bg-[#FFC400]/25 px-2.5 py-0.5 rounded-full shrink-0">
+                        {ind.metric}
+                      </span>
+                    </div>
+                    <h3 className="font-display font-bold text-xl text-[#071B70]">{ind.title}</h3>
+                    <p className="text-sm text-slate-600 leading-relaxed">{ind.desc}</p>
+                  </div>
+                </div>
+
+                <div className="px-6 pb-6 pt-3 border-t border-slate-100">
                   <Link
                     href={`/contact?service=${encodeURIComponent(ind.title)}`}
-                    className="inline-flex items-center gap-1.5 text-xs font-bold text-[#087CCB] hover:text-[#071B70] pt-0.5"
+                    className="inline-flex items-center gap-1.5 text-xs font-bold text-[#087CCB] hover:text-[#071B70]"
                   >
                     <span>Explore Solutions</span>
                     <ArrowRight className="w-3.5 h-3.5" />
@@ -803,40 +887,44 @@ export default function HomePage() {
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
             {AGENCY_TEAM.map((member) => (
-              <div
-                key={member.name}
-                className="relative rounded-2xl overflow-hidden aspect-4/5 flex flex-col justify-end group shadow-[0_16px_38px_-12px_rgba(7,27,112,0.18)] border border-slate-200/80 bg-slate-100"
-              >
-                <Image
-                  src={member.image}
-                  alt={member.name}
-                  fill
-                  className="object-cover object-top transition-transform duration-700 group-hover:scale-[1.04]"
-                  sizes="(max-width: 768px) 100vw, 33vw"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-[#071B70]/70 via-transparent to-transparent pointer-events-none" />
+              <div key={member.name} className="card-tactile overflow-hidden group flex flex-col h-full">
+                <div className="relative aspect-4/3 w-full bg-slate-100 overflow-hidden">
+                  <Image
+                    src={member.image}
+                    alt={member.name}
+                    fill
+                    className="object-cover object-top transition-transform duration-700 group-hover:scale-[1.03]"
+                    sizes="(max-width: 768px) 100vw, 33vw"
+                  />
+                </div>
 
-                <div className="relative z-10 m-3.5 p-5 rounded-xl bg-white/95 backdrop-blur-md border border-white/80 shadow-lg space-y-2">
-                  <div className="flex items-start justify-between gap-3">
-                    <div>
-                      <h3 className="font-display font-bold text-lg text-[#071B70]">
-                        {member.name}
-                      </h3>
-                      <p className="text-[11px] font-semibold uppercase tracking-wider text-[#087CCB]">
-                        {member.role}
-                      </p>
+                <div className="p-6 flex flex-col justify-between flex-1 space-y-4">
+                  <div className="space-y-2">
+                    <div className="flex items-start justify-between gap-3">
+                      <div>
+                        <h3 className="font-display font-bold text-xl text-[#071B70]">
+                          {member.name}
+                        </h3>
+                        <p className="text-xs font-semibold uppercase tracking-wider text-[#087CCB] mt-0.5">
+                          {member.role}
+                        </p>
+                      </div>
+                      <a
+                        href={member.linkedin}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="text-xs font-mono-tag text-slate-600 hover:text-[#071B70] bg-slate-100 px-2.5 py-1 rounded-full transition-colors shrink-0"
+                        aria-label={`${member.name} LinkedIn Profile`}
+                      >
+                        in ↗
+                      </a>
                     </div>
-                    <a
-                      href={member.linkedin}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="text-xs font-mono-tag text-slate-600 hover:text-[#071B70] bg-slate-100 px-2.5 py-1 rounded-full transition-colors shrink-0"
-                      aria-label={`${member.name} LinkedIn Profile`}
-                    >
-                      in ↗
-                    </a>
+                    <p className="text-sm text-slate-600 leading-relaxed pt-1">{member.bio}</p>
                   </div>
-                  <p className="text-xs text-slate-600 leading-relaxed line-clamp-3">{member.bio}</p>
+
+                  <div className="pt-3 border-t border-slate-100 text-xs text-slate-500 font-medium">
+                    {member.dept}
+                  </div>
                 </div>
               </div>
             ))}
@@ -879,27 +967,27 @@ export default function HomePage() {
               </div>
             </div>
 
-            <div className="lg:col-span-7 bg-[#071B70] text-white p-6 sm:p-8 lg:p-10 flex flex-col justify-between gap-5">
+            <div className="lg:col-span-7 bg-white p-6 sm:p-8 lg:p-10 flex flex-col justify-between gap-5">
               <div className="space-y-3">
                 <div className="flex items-center justify-between gap-4">
-                  <Quote className="w-5 h-5 text-[#00BCEB]/70" />
-                  <span className="font-mono-tag text-xs font-bold text-[#071B70] bg-[#FFC400] px-3 py-1 rounded-full">
+                  <Quote className="w-5 h-5 text-[#087CCB]/60" />
+                  <span className="font-mono-tag text-xs font-bold text-[#071B70] bg-[#FFC400]/25 px-3 py-1 rounded-full">
                     {activeTestimonial.metric}
                   </span>
                 </div>
 
-                <blockquote className="font-display font-semibold text-lg sm:text-xl text-white leading-relaxed">
+                <blockquote className="font-display font-semibold text-lg sm:text-xl text-[#071B70] leading-relaxed">
                   &ldquo;{activeTestimonial.quote}&rdquo;
                 </blockquote>
               </div>
 
-              <div className="pt-4 border-t border-white/15">
-                <div className="font-display font-bold text-base text-white">
+              <div className="pt-4 border-t border-slate-100">
+                <div className="font-display font-bold text-base text-[#071B70]">
                   {activeTestimonial.author}
                 </div>
-                <div className="text-xs sm:text-sm text-slate-300">
+                <div className="text-xs sm:text-sm text-slate-600">
                   {activeTestimonial.role},{' '}
-                  <span className="font-semibold text-[#00BCEB]">{activeTestimonial.company}</span>
+                  <span className="font-semibold text-[#087CCB]">{activeTestimonial.company}</span>
                 </div>
               </div>
             </div>
