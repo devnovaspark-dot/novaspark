@@ -150,25 +150,16 @@ export default function Header() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex items-center justify-between">
             {/* Brand Logo */}
-            <Link href="/" className="flex items-center gap-3 group focus:outline-none">
-              <div className="relative w-9 h-9 sm:w-10 sm:h-10 animate-logo-float transition-transform duration-300 group-hover:scale-105">
-                <div className="absolute -inset-1 rounded-full bg-[#00BCEB]/15 blur-sm animate-pulse-glow pointer-events-none" />
+            <Link href="/" className="flex items-center group focus:outline-none">
+              <div className="relative h-10 sm:h-12 w-36 sm:w-44 animate-logo-float transition-transform duration-300 group-hover:scale-[1.03]">
                 <Image
                   src="/images/logo.png"
                   alt="NovaSpark Digital Marketing Agency"
                   fill
                   priority
-                  className="object-contain relative z-10"
-                  sizes="40px"
+                  className="object-contain object-left"
+                  sizes="176px"
                 />
-              </div>
-              <div className="flex flex-col">
-                <span className="font-display font-extrabold text-xl sm:text-2xl tracking-tight text-[#071B70] leading-none group-hover:text-[#087CCB] transition-colors">
-                  Nova<span className="text-[#087CCB]">Spark</span>
-                </span>
-                <span className="text-[9px] sm:text-[10px] uppercase tracking-widest text-[#64748B] font-semibold mt-0.5">
-                  Digital Marketing Agency
-                </span>
               </div>
             </Link>
 
@@ -380,18 +371,13 @@ export default function Header() {
           <div className="fixed inset-y-0 right-0 max-w-sm w-full bg-white shadow-2xl p-6 flex flex-col justify-between overflow-y-auto">
             <div>
               <div className="flex items-center justify-between pb-6 border-b border-slate-100">
-                <div className="flex items-center gap-2.5">
-                  <div className="relative w-8 h-8">
-                    <Image
-                      src="/images/logo.png"
-                      alt="NovaSpark"
-                      fill
-                      className="object-contain"
-                    />
-                  </div>
-                  <span className="font-display font-extrabold text-lg text-[#071B70]">
-                    Nova<span className="text-[#087CCB]">Spark</span>
-                  </span>
+                <div className="relative h-10 w-36">
+                  <Image
+                    src="/images/logo.png"
+                    alt="NovaSpark Digital Marketing Agency"
+                    fill
+                    className="object-contain object-left"
+                  />
                 </div>
                 <button
                   onClick={() => setMobileMenuOpen(false)}

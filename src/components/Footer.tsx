@@ -13,22 +13,14 @@ export default function Footer() {
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-12 pb-16 border-b border-white/10">
           {/* Brand Info */}
           <div className="lg:col-span-4 space-y-6">
-            <Link href="/" className="flex items-center gap-3">
-              <div className="relative w-10 h-10 bg-white rounded-xl p-1 shadow-md">
+            <Link href="/" className="inline-block bg-white rounded-xl px-3.5 py-2 shadow-md">
+              <div className="relative h-11 w-40">
                 <Image
                   src="/images/logo.png"
-                  alt="NovaSpark"
+                  alt="NovaSpark Digital Marketing Agency"
                   fill
-                  className="object-contain p-0.5"
+                  className="object-contain"
                 />
-              </div>
-              <div>
-                <span className="font-display font-black text-2xl tracking-tight text-white">
-                  Nova<span className="text-[#00BCEB]">Spark</span>
-                </span>
-                <p className="text-[10px] uppercase tracking-widest text-[#00BCEB] font-semibold">
-                  Digital Marketing Agency
-                </p>
               </div>
             </Link>
 
