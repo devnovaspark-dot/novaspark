@@ -841,40 +841,42 @@ export default function ServicesPage() {
       </section>
 
       {/* ═══════════════════════════════════════════════════════════
-          FINAL CONSULTATION CTA (SKEUOMORPHIC TITANIUM DECK)
+          FINAL CONSULTATION CTA (LIGHT PORCELAIN FEATURE CARD)
          ═══════════════════════════════════════════════════════════ */}
-      <section className="py-24 bg-gradient-to-b from-[#0F172A] via-[#0B0F19] to-[#040711] text-white relative overflow-hidden border-t border-white/10 shadow-2xl">
-        <div className="absolute top-0 right-1/4 w-[500px] h-[500px] bg-[#00BCEB]/10 rounded-full blur-3xl pointer-events-none" />
-        <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative z-10 space-y-8">
-          <ScrollReveal>
-            <div className="badge-tag mx-auto bg-white/10 text-white border-white/20">
-              <span className="w-2 h-2 rounded-full bg-[#00BCEB] animate-ping" />
-              <span>Ready for Measurable Growth?</span>
-            </div>
-            <h2 className="font-display font-black text-3xl sm:text-5xl text-white tracking-tight mt-4 leading-tight">
-              Let&apos;s Build Your Marketing Engine.
-            </h2>
-            <p className="text-base sm:text-lg text-slate-300 max-w-2xl mx-auto leading-relaxed font-normal mt-4">
-              Book a confidential 30-minute growth consultation with our leadership team. We will review your current ad performance, SEO whitespace, and growth bottlenecks.
-            </p>
-          </ScrollReveal>
+      <section className="py-16 lg:py-20 bg-white">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="relative rounded-3xl bg-gradient-to-br from-white via-[#F7F9FC] to-[#EDF4FC] p-8 sm:p-12 lg:p-16 border border-slate-200/90 shadow-[inset_0_1px_0_rgba(255,255,255,1),0_24px_54px_-16px_rgba(7,27,112,0.14)] overflow-hidden">
+            <div className="absolute inset-0 bg-[radial-gradient(#CBD5E1_1px,transparent_1px)] [background-size:20px_20px] opacity-30 pointer-events-none" />
+            <div className="relative z-10 flex flex-col lg:flex-row lg:items-center justify-between gap-8">
+              <div className="space-y-4 max-w-2xl">
+                <span className="font-mono-tag text-xs font-semibold uppercase tracking-widest text-[#087CCB] inline-flex items-center gap-2">
+                  <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
+                  <span>Ready for Measurable Growth?</span>
+                </span>
+                <h2 className="font-display font-black text-3xl sm:text-5xl text-[#071B70] tracking-tight leading-tight">
+                  Let&apos;s Build Your <span className="text-[#087CCB]">Marketing Engine.</span>
+                </h2>
+                <p className="text-base sm:text-lg text-slate-600 leading-relaxed">
+                  Book a confidential 30-minute growth consultation with our leadership team. We will review your current ad performance, SEO whitespace, and growth bottlenecks.
+                </p>
+              </div>
 
-          <ScrollReveal delay={150}>
-            <div className="flex flex-wrap items-center justify-center gap-4 pt-2">
-              <Link href="/contact" className="btn-skeuo-gold text-base px-8 py-4 group">
-                <span>Request Growth Consultation</span>
-                <ArrowRight className="w-5 h-5 ml-1 transition-transform group-hover:translate-x-1" />
-              </Link>
-              <a
-                href="https://wa.me/918280788689"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="btn-secondary text-base px-8 py-4 text-[#071B70] hover:text-[#071B70]"
-              >
-                <span>Direct WhatsApp Chat</span>
-              </a>
+              <div className="flex flex-col sm:flex-row lg:flex-col gap-3 shrink-0">
+                <Link href="/contact" className="btn-primary group">
+                  <span>Request Growth Consultation</span>
+                  <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
+                </Link>
+                <a
+                  href="https://wa.me/918280788689"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="btn-secondary"
+                >
+                  <span>Direct WhatsApp Chat</span>
+                </a>
+              </div>
             </div>
-          </ScrollReveal>
+          </div>
         </div>
       </section>
     </div>

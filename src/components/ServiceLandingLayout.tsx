@@ -43,35 +43,41 @@ function DisciplineGraphic({ index }: { index: number }) {
   if (index === 0) {
     return (
       <svg viewBox="0 0 260 110" className="w-full h-28" fill="none">
-        <path d="M16 92 Q78 86, 130 52 T244 16" stroke="#FFC400" strokeWidth="3" strokeLinecap="round" />
-        <path d="M16 92 Q78 86, 130 52 T244 16 L244 98 L16 98 Z" fill="rgba(0,188,235,0.16)" />
-        <circle cx="130" cy="52" r="5" fill="#00BCEB" />
-        <circle cx="244" cy="16" r="6" fill="#FFC400" />
-        <line x1="16" y1="98" x2="244" y2="98" stroke="rgba(255,255,255,0.2)" strokeWidth="1" />
+        <defs>
+          <linearGradient id="srvArea0" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stopColor="#087CCB" stopOpacity="0.22" />
+            <stop offset="100%" stopColor="#087CCB" stopOpacity="0.0" />
+          </linearGradient>
+        </defs>
+        <path d="M16 92 Q78 84, 130 50 T244 16 L244 98 L16 98 Z" fill="url(#srvArea0)" />
+        <path d="M16 92 Q78 84, 130 50 T244 16" stroke="#087CCB" strokeWidth="3" strokeLinecap="round" />
+        <circle cx="130" cy="50" r="5" fill="#071B70" />
+        <circle cx="244" cy="16" r="6" fill="#FF7900" />
+        <line x1="16" y1="98" x2="244" y2="98" stroke="#CBD5E1" strokeWidth="1" />
       </svg>
     );
   }
   if (index === 1) {
     return (
       <svg viewBox="0 0 260 110" className="w-full h-28" fill="none">
-        <rect x="20" y="38" width="54" height="34" rx="6" stroke="#00BCEB" strokeWidth="1.5" fill="rgba(0,188,235,0.12)" />
-        <rect x="103" y="20" width="54" height="34" rx="6" stroke="#FFC400" strokeWidth="1.5" fill="rgba(255,196,0,0.14)" />
-        <rect x="103" y="64" width="54" height="34" rx="6" stroke="rgba(255,255,255,0.5)" strokeWidth="1.5" fill="rgba(255,255,255,0.06)" />
-        <rect x="186" y="38" width="54" height="34" rx="6" stroke="#00BCEB" strokeWidth="1.5" fill="rgba(0,188,235,0.18)" />
-        <path d="M74 55 H88 V37 H103" stroke="rgba(255,255,255,0.45)" strokeWidth="1.5" />
-        <path d="M88 55 V81 H103" stroke="rgba(255,255,255,0.45)" strokeWidth="1.5" />
-        <path d="M157 37 H172 V55 H186" stroke="rgba(255,255,255,0.45)" strokeWidth="1.5" />
-        <path d="M157 81 H172 V55" stroke="rgba(255,255,255,0.45)" strokeWidth="1.5" />
+        <rect x="20" y="38" width="54" height="34" rx="8" stroke="#087CCB" strokeWidth="1.5" fill="#EDF5FD" />
+        <rect x="103" y="18" width="54" height="34" rx="8" stroke="#FF7900" strokeWidth="1.5" fill="#FFF8E1" />
+        <rect x="103" y="62" width="54" height="34" rx="8" stroke="#071B70" strokeWidth="1.5" fill="#F8FAFC" />
+        <rect x="186" y="38" width="54" height="34" rx="8" stroke="#087CCB" strokeWidth="1.5" fill="#071B70" />
+        <path d="M74 55 H88 V35 H103" stroke="#94A3B8" strokeWidth="1.5" />
+        <path d="M88 55 V79 H103" stroke="#94A3B8" strokeWidth="1.5" />
+        <path d="M157 35 H172 V55 H186" stroke="#94A3B8" strokeWidth="1.5" />
+        <path d="M157 79 H172 V55" stroke="#94A3B8" strokeWidth="1.5" />
       </svg>
     );
   }
   return (
     <svg viewBox="0 0 260 110" className="w-full h-28" fill="none">
-      <circle cx="130" cy="55" r="42" stroke="rgba(0,188,235,0.3)" strokeWidth="1.5" strokeDasharray="4 4" />
-      <circle cx="130" cy="55" r="26" stroke="rgba(255,255,255,0.35)" strokeWidth="1.5" />
-      <circle cx="130" cy="55" r="10" fill="#FFC400" />
-      <circle cx="164" cy="30" r="5" fill="#00BCEB" />
-      <circle cx="94" cy="78" r="4" fill="#FF7900" />
+      <circle cx="130" cy="55" r="42" stroke="#087CCB" strokeOpacity="0.35" strokeWidth="1.5" strokeDasharray="4 4" />
+      <circle cx="130" cy="55" r="26" stroke="#071B70" strokeOpacity="0.3" strokeWidth="1.5" />
+      <circle cx="130" cy="55" r="10" fill="#071B70" />
+      <circle cx="164" cy="30" r="5" fill="#087CCB" />
+      <circle cx="94" cy="78" r="4.5" fill="#FF7900" />
     </svg>
   );
 }
@@ -175,27 +181,26 @@ export default function ServiceLandingLayout({ service }: Props) {
         </div>
       </section>
 
-      {/* Deep Royal Blue Outcome & Benchmark Bar */}
-      <section className="bg-[#071B70] text-white py-10 border-y border-white/10 relative overflow-hidden">
-        <div className="absolute inset-0 bg-grid-dark opacity-30 pointer-events-none" />
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-          <div className="grid grid-cols-2 lg:grid-cols-5 gap-6 lg:divide-x divide-white/15 items-center">
-            <div>
-              <span className="font-mono-tag text-[10px] uppercase tracking-widest text-[#00BCEB] block">
+      {/* Floating Light-Tactile Outcome & Benchmark Bar */}
+      <section className="relative z-20 -mt-4 pb-8 bg-white">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="card-tactile p-5 sm:p-6 bg-white grid grid-cols-2 lg:grid-cols-5 gap-5 lg:divide-x divide-slate-200/80 items-center">
+            <div className="rounded-xl bg-[#F0F7FF] border border-[#BAE6FD]/60 p-3.5">
+              <span className="font-mono-tag text-[10px] uppercase tracking-widest text-[#087CCB] font-bold block">
                 {service.primaryMetric.label}
               </span>
-              <div className="font-display font-black text-3xl sm:text-4xl text-[#FFC400] mt-1">
+              <div className="font-display font-black text-2xl sm:text-3xl text-[#071B70] mt-0.5">
                 {service.primaryMetric.value}
               </div>
             </div>
 
             {service.telemetryMetrics.map((tel, idx) => (
-              <div key={idx} className="lg:pl-6">
-                <span className="text-xs text-slate-300 block">{tel.label}</span>
-                <div className="font-display font-extrabold text-2xl text-white mt-0.5">
+              <div key={idx} className="lg:pl-5">
+                <span className="text-xs text-slate-500 block">{tel.label}</span>
+                <div className="font-display font-extrabold text-xl sm:text-2xl text-[#071B70] mt-0.5">
                   {tel.value}
                 </div>
-                <span className="font-mono-tag text-[11px] text-[#00BCEB] block mt-0.5">
+                <span className="font-mono-tag text-[11px] font-semibold text-emerald-700 block mt-0.5">
                   {tel.change}
                 </span>
               </div>
@@ -321,29 +326,29 @@ export default function ServiceLandingLayout({ service }: Props) {
               </div>
             </div>
 
-            <div className="lg:col-span-5 rounded-2xl bg-gradient-to-br from-[#0B2285] via-[#071B70] to-[#041046] text-white p-7 space-y-6 border border-white/15 shadow-xl relative overflow-hidden">
-              <div className="absolute inset-0 bg-grid-dark opacity-35 pointer-events-none" />
-
+            <div className="lg:col-span-5 rounded-2xl bg-gradient-to-br from-[#F7F9FC] via-white to-[#EDF5FD] text-[#071B70] p-6 sm:p-7 space-y-5 border border-slate-200/90 shadow-[inset_0_1px_0_rgba(255,255,255,1),0_14px_34px_-12px_rgba(7,27,112,0.12)] relative overflow-hidden">
               <div className="relative z-10 space-y-4">
-                <div className="flex items-center justify-between border-b border-white/15 pb-3">
-                  <span className="font-mono-tag text-[11px] uppercase tracking-widest text-[#00BCEB]">
+                <div className="flex items-center justify-between border-b border-slate-200/80 pb-3">
+                  <span className="font-mono-tag text-[11px] font-bold uppercase tracking-widest text-[#087CCB]">
                     System Architecture
                   </span>
-                  <TrendingUp className="w-4 h-4 text-[#FFC400]" />
+                  <TrendingUp className="w-4 h-4 text-[#FF7900]" />
                 </div>
 
-                <DisciplineGraphic index={activeSubDiscipline} />
+                <div className="rounded-xl bg-white border border-slate-200/70 p-3">
+                  <DisciplineGraphic index={activeSubDiscipline} />
+                </div>
 
                 <div>
-                  <span className="font-mono-tag text-[11px] uppercase tracking-widest text-slate-300">
+                  <span className="font-mono-tag text-[11px] uppercase tracking-widest text-slate-500">
                     Performance Benchmark
                   </span>
-                  <div className="font-display font-black text-3xl sm:text-4xl text-[#FFC400] mt-1">
+                  <div className="font-display font-black text-3xl sm:text-4xl text-[#071B70] mt-0.5">
                     {activeSub.metrics}
                   </div>
                 </div>
 
-                <a href="#consultation-form" className="btn-gold w-full group">
+                <a href="#consultation-form" className="btn-primary w-full group">
                   <span>Consult on {activeSub.name.split('(')[0].trim()}</span>
                   <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
                 </a>
@@ -601,28 +606,40 @@ export default function ServiceLandingLayout({ service }: Props) {
           serviceTitle={service.title}
         />
 
-        <div className="mt-10 grid grid-cols-1 sm:grid-cols-3 gap-4 text-center">
-          <a href="tel:+918280788689" className="card-tactile p-5 group">
-            <Phone className="w-5 h-5 text-[#087CCB] mx-auto mb-2" />
-            <span className="text-xs font-bold text-[#071B70] block">Call Directly</span>
-            <span className="text-xs text-slate-500">+91 8280788689</span>
+        <div className="mt-8 card-tactile bg-white grid grid-cols-1 sm:grid-cols-3 divide-y sm:divide-y-0 sm:divide-x divide-slate-200/80 overflow-hidden">
+          <a href="tel:+918280788689" className="p-5 flex items-center gap-3.5 hover:bg-[#F7F9FC] transition-colors group">
+            <div className="w-10 h-10 rounded-xl bg-[#EDF5FD] text-[#087CCB] flex items-center justify-center shrink-0 group-hover:bg-[#071B70] group-hover:text-white transition-colors">
+              <Phone className="w-4 h-4" />
+            </div>
+            <div>
+              <span className="text-xs font-bold text-[#071B70] block">Call Directly</span>
+              <span className="text-xs text-slate-500">+91 8280788689</span>
+            </div>
           </a>
 
-          <a href="mailto:novasparkdmagency@gmail.com" className="card-tactile p-5 group">
-            <Briefcase className="w-5 h-5 text-[#FF7900] mx-auto mb-2" />
-            <span className="text-xs font-bold text-[#071B70] block">Email Leadership</span>
-            <span className="text-xs text-slate-500 truncate block">novasparkdmagency@gmail.com</span>
+          <a href="mailto:novasparkdmagency@gmail.com" className="p-5 flex items-center gap-3.5 hover:bg-[#F7F9FC] transition-colors group min-w-0">
+            <div className="w-10 h-10 rounded-xl bg-[#FFF8E1] text-[#FF7900] flex items-center justify-center shrink-0 group-hover:bg-[#071B70] group-hover:text-white transition-colors">
+              <Briefcase className="w-4 h-4" />
+            </div>
+            <div className="min-w-0">
+              <span className="text-xs font-bold text-[#071B70] block">Email Leadership</span>
+              <span className="text-xs text-slate-500 truncate block">novasparkdmagency@gmail.com</span>
+            </div>
           </a>
 
           <a
             href="https://wa.me/918280788689"
             target="_blank"
             rel="noopener noreferrer"
-            className="card-tactile p-5 group"
+            className="p-5 flex items-center gap-3.5 hover:bg-[#F7F9FC] transition-colors group"
           >
-            <MessageSquare className="w-5 h-5 text-emerald-600 mx-auto mb-2" />
-            <span className="text-xs font-bold text-[#071B70] block">Instant WhatsApp</span>
-            <span className="text-xs text-slate-500">Start Chat in Seconds</span>
+            <div className="w-10 h-10 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center shrink-0 group-hover:bg-emerald-600 group-hover:text-white transition-colors">
+              <MessageSquare className="w-4 h-4" />
+            </div>
+            <div>
+              <span className="text-xs font-bold text-[#071B70] block">Instant WhatsApp</span>
+              <span className="text-xs text-slate-500">Start Chat in Seconds</span>
+            </div>
           </a>
         </div>
       </section>
