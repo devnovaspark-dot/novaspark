@@ -82,48 +82,46 @@ export default function CaseStudiesPage() {
       {/* ═══════════════════════════════════════════════════════════
           HERO SECTION
          ═══════════════════════════════════════════════════════════ */}
-      <section className="relative pt-12 pb-16 lg:pt-20 lg:pb-24 bg-gradient-to-b from-slate-50/70 via-white to-white overflow-hidden">
-        <div className="absolute inset-0 bg-grid-subtle opacity-50 pointer-events-none" />
+      <section className="relative pt-8 pb-16 lg:pt-12 lg:pb-20 bg-gradient-to-b from-[#F7F9FC] via-white to-white overflow-hidden">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-          <div className="text-center max-w-3xl mx-auto space-y-6">
+          <div className="text-center max-w-3xl mx-auto space-y-5">
             <ScrollReveal>
-              <div className="badge-tag mx-auto">
-                <span className="w-2 h-2 rounded-full bg-[#087CCB] animate-ping" />
-                <span>Chapter 04 // The Evidence of Impact</span>
-              </div>
+              <span className="font-mono-tag text-xs font-semibold uppercase tracking-widest text-[#087CCB]">
+                Verified Client Portfolio
+              </span>
             </ScrollReveal>
 
             <ScrollReveal delay={100}>
-              <h1 className="font-display font-extrabold text-4xl sm:text-6xl text-[#071B70] tracking-tight leading-[1.1]">
+              <h1 className="font-display font-black text-4xl sm:text-6xl text-[#071B70] tracking-tight leading-[1.06]">
                 Real Work. <br />
                 <span className="text-[#087CCB]">Meaningful Growth.</span>
               </h1>
             </ScrollReveal>
 
             <ScrollReveal delay={200}>
-              <p className="text-lg sm:text-xl text-slate-600 leading-relaxed font-normal">
-                Explore how strategy, creativity and performance come together to create measurable digital impact across Indian and international brands. Zero vanity metrics — only audited commercial growth.
+              <p className="text-base sm:text-lg text-slate-600 leading-relaxed">
+                Explore how strategy, creativity and performance come together to create measurable digital impact across Indian and international brands.
               </p>
             </ScrollReveal>
 
             {/* Audited Scoreboard Ribbon */}
             <ScrollReveal delay={300}>
               <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 max-w-3xl mx-auto pt-4 text-center">
-                <div className="card-skeuomorphic p-5 text-center group hover:scale-105">
+                <div className="card-tactile p-5 text-center">
                   <div className="font-display font-black text-2xl sm:text-3xl text-[#071B70]">+240%</div>
-                  <div className="text-xs text-slate-500 font-bold mt-1">Average Revenue Lift</div>
+                  <div className="text-xs text-slate-500 font-semibold mt-1">Average Revenue Lift</div>
                 </div>
-                <div className="card-skeuomorphic p-5 text-center group hover:scale-105">
+                <div className="card-tactile p-5 text-center">
                   <div className="font-display font-black text-2xl sm:text-3xl text-[#087CCB]">3.8X</div>
-                  <div className="text-xs text-slate-500 font-bold mt-1">Average Client ROAS</div>
+                  <div className="text-xs text-slate-500 font-semibold mt-1">Average Client ROAS</div>
                 </div>
-                <div className="card-skeuomorphic p-5 text-center group hover:scale-105">
+                <div className="card-tactile p-5 text-center">
                   <div className="font-display font-black text-2xl sm:text-3xl text-[#071B70]">180+</div>
-                  <div className="text-xs text-slate-500 font-bold mt-1">#1 Google Rankings</div>
+                  <div className="text-xs text-slate-500 font-semibold mt-1">#1 Google Rankings</div>
                 </div>
-                <div className="card-skeuomorphic p-5 text-center group hover:scale-105">
+                <div className="card-tactile p-5 text-center">
                   <div className="font-display font-black text-2xl sm:text-3xl text-emerald-600 font-mono-tag">100%</div>
-                  <div className="text-xs text-slate-500 font-bold mt-1">Verified Real Data</div>
+                  <div className="text-xs text-slate-500 font-semibold mt-1">Verified Real Data</div>
                 </div>
               </div>
             </ScrollReveal>
@@ -167,11 +165,10 @@ export default function CaseStudiesPage() {
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-8">
             <div>
-              <span className="badge-tag">
-                <TrendingUp className="w-3.5 h-3.5 text-[#087CCB]" />
-                <span>Transformation Dossier // Before vs After</span>
+              <span className="font-mono-tag text-xs font-semibold uppercase tracking-widest text-[#087CCB] block">
+                Before vs. After
               </span>
-              <h2 className="font-display font-black text-2xl sm:text-3xl text-[#071B70] tracking-tight mt-2">
+              <h2 className="font-display font-black text-2xl sm:text-3xl text-[#071B70] tracking-tight mt-1">
                 Transformation Spotlight: The Mechanics of Scale
               </h2>
             </div>
@@ -380,39 +377,38 @@ export default function CaseStudiesPage() {
       </section>
 
       {/* ═══════════════════════════════════════════════════════════
-          BOTTOM CTA (OBSIDIAN TITANIUM / SKEUOMORPHIC)
+          BOTTOM CTA (LIGHT PORCELAIN FEATURE CARD)
          ═══════════════════════════════════════════════════════════ */}
-      <section className="py-24 bg-gradient-to-b from-[#0F172A] via-[#0B0F19] to-[#05070B] border-t border-slate-800 text-white relative overflow-hidden">
-        <div className="absolute top-0 right-0 w-[500px] h-[500px] bg-[#087CCB]/20 rounded-full blur-3xl pointer-events-none" />
-        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center space-y-6 relative z-10">
-          <ScrollReveal>
-            <div className="badge-tag-dark mx-auto">
-              <span>Your Turn to Scale</span>
+      <section className="py-16 lg:py-20 bg-white border-t border-slate-200">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="rounded-3xl bg-gradient-to-br from-white via-[#F7F9FC] to-[#EDF4FC] p-8 sm:p-12 lg:p-16 border border-slate-200/90 shadow-[inset_0_1px_0_rgba(255,255,255,1),0_24px_54px_-16px_rgba(7,27,112,0.14)] flex flex-col lg:flex-row lg:items-center justify-between gap-8">
+            <div className="space-y-3 max-w-2xl">
+              <span className="font-mono-tag text-xs font-semibold uppercase tracking-widest text-[#087CCB] block">
+                Your Turn to Scale
+              </span>
+              <h2 className="font-display font-extrabold text-3xl sm:text-5xl text-[#071B70] tracking-tight">
+                Ready to Achieve Similar Results?
+              </h2>
+              <p className="text-base sm:text-lg text-slate-600 leading-relaxed">
+                Tell us your current bottlenecks. We will conduct an audit of your marketing channels and share a custom roadmap with zero obligations.
+              </p>
             </div>
-            <h2 className="font-display font-extrabold text-3xl sm:text-5xl text-white tracking-tight mt-4">
-              Ready to Achieve Similar Results?
-            </h2>
-            <p className="text-base sm:text-lg text-slate-300 max-w-xl mx-auto leading-relaxed mt-2 font-normal">
-              Tell us your current bottlenecks. We will conduct an audit of your marketing channels and share a custom roadmap with zero obligations.
-            </p>
-          </ScrollReveal>
 
-          <ScrollReveal delay={150}>
-            <div className="pt-2 flex flex-wrap items-center justify-center gap-4">
-              <Link href="/contact" className="btn-skeuo-gold text-base px-8 py-4">
+            <div className="flex flex-col sm:flex-row lg:flex-col gap-3 shrink-0">
+              <Link href="/contact" className="btn-primary group">
                 <span>Start a Conversation</span>
-                <ArrowRight className="w-5 h-5" />
+                <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
               </Link>
               <a
                 href="https://wa.me/918280788689"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="btn-skeuo-pearl text-base px-8 py-4"
+                className="btn-secondary"
               >
                 <span>Direct WhatsApp Chat</span>
               </a>
             </div>
-          </ScrollReveal>
+          </div>
         </div>
       </section>
     </div>

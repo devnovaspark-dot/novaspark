@@ -197,49 +197,41 @@ export default function ContactPage() {
       {/* ═══════════════════════════════════════════════════════════
           HERO NARRATIVE: THE TURNING POINT
          ═══════════════════════════════════════════════════════════ */}
-      <section className="relative pt-14 pb-20 lg:pt-24 lg:pb-32 bg-gradient-to-b from-slate-50 via-white to-white overflow-hidden border-b border-slate-100">
-        <div className="absolute inset-0 bg-grid-subtle opacity-40 pointer-events-none" />
-        <div className="absolute top-1/4 right-1/4 w-96 h-96 bg-[#087CCB]/5 rounded-full blur-3xl pointer-events-none" />
-        <div className="absolute top-1/2 left-1/4 w-96 h-96 bg-[#FFC400]/5 rounded-full blur-3xl pointer-events-none" />
-
+      <section className="relative pt-8 pb-16 lg:pt-12 lg:pb-20 bg-gradient-to-b from-[#F7F9FC] via-white to-white overflow-hidden border-b border-slate-200/80">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-          <div className="max-w-4xl mx-auto text-center space-y-6">
+          <div className="max-w-3xl mx-auto text-center space-y-5">
             <ScrollReveal>
-              <div className="badge-tag mx-auto">
-                <span className="w-2 h-2 rounded-full bg-emerald-500 animate-ping" />
-                <span>Chapter 05 // Initiation &amp; Partnership</span>
-              </div>
+              <span className="font-mono-tag text-xs font-semibold uppercase tracking-widest text-[#087CCB]">
+                Start a Conversation
+              </span>
             </ScrollReveal>
 
             <ScrollReveal delay={100}>
-              <h1 className="font-display font-black text-4xl sm:text-6xl lg:text-7xl text-[#071B70] tracking-tight leading-[1.08]">
+              <h1 className="font-display font-black text-4xl sm:text-6xl text-[#071B70] tracking-tight leading-[1.06]">
                 Let&apos;s Talk About <br />
-                <span className="bg-gradient-to-r from-[#087CCB] via-[#00BCEB] to-[#FF7900] bg-clip-text text-transparent">
-                  Your Next Big Move.
-                </span>
+                <span className="text-[#087CCB]">Your Next Big Move.</span>
               </h1>
             </ScrollReveal>
 
             <ScrollReveal delay={200}>
-              <p className="text-lg sm:text-xl text-slate-600 leading-relaxed font-normal max-w-2xl mx-auto">
-                No junior account managers. No generic cookie-cutter pitch decks. Tell us your revenue ambitions, your operational hurdles, and where you want your brand to be in 90 days.
+              <p className="text-base sm:text-lg text-slate-600 leading-relaxed max-w-2xl mx-auto">
+                No junior account managers. No generic pitch decks. Tell us your revenue ambitions and where you want your brand to be in 90 days.
               </p>
             </ScrollReveal>
 
-            {/* Live Studio Pulse Ribbon */}
-            <ScrollReveal delay={300} className="pt-2">
-              <div className="inline-flex flex-wrap items-center justify-center gap-3 px-5 py-2.5 rounded-full bg-white border border-slate-200/90 shadow-sm text-xs text-slate-700">
+            <ScrollReveal delay={260} className="pt-2">
+              <div className="inline-flex flex-wrap items-center justify-center gap-4 px-5 py-2.5 rounded-full bg-white border border-slate-200 shadow-xs text-xs text-slate-700">
                 <span className="flex items-center gap-2">
-                  <span className="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse" />
-                  <strong className="text-slate-900 font-semibold">Bhubaneswar Growth Lab (IST):</strong> 09:30 AM – 07:00 PM
+                  <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
+                  <strong className="text-[#071B70]">IST Hours:</strong> 09:30 AM – 07:00 PM
                 </span>
                 <span className="text-slate-300 hidden sm:inline">•</span>
-                <span className="text-[#087CCB] font-medium flex items-center gap-1">
+                <span className="text-[#087CCB] font-semibold flex items-center gap-1">
                   <Clock className="w-3.5 h-3.5" />
-                  Average Response: &lt; 2 Hours
+                  Response &lt; 2 Hours
                 </span>
                 <span className="text-slate-300 hidden sm:inline">•</span>
-                <span className="text-slate-600 font-medium">100% Mutual NDA</span>
+                <span className="font-medium">100% Mutual NDA</span>
               </div>
             </ScrollReveal>
           </div>
@@ -337,125 +329,92 @@ export default function ContactPage() {
                 </p>
               </div>
 
-              {/* Dynamic Live Scope Preview Box */}
-              <div className="card-luxury p-6 bg-gradient-to-br from-slate-50/80 via-white to-white space-y-4 border border-slate-200">
+              {/* Unified Contact Directory & Live Scope Panel */}
+              <div className="card-tactile p-6 sm:p-7 space-y-6">
                 <div className="flex items-center justify-between pb-3 border-b border-slate-100">
-                  <span className="text-xs font-mono-tag uppercase tracking-wider text-slate-400 font-semibold">
-                    Strategic Scope Parameters
+                  <span className="font-mono-tag text-xs uppercase tracking-wider text-[#087CCB] font-bold">
+                    Consultation Scope
                   </span>
-                  <span className="text-[11px] font-bold text-[#087CCB] bg-blue-50 px-2.5 py-0.5 rounded-full border border-blue-100">
-                    Live Diagnostics
+                  <span className="text-[11px] font-semibold text-emerald-700 bg-emerald-50 px-2.5 py-0.5 rounded-full">
+                    Response &lt; 2 hrs
                   </span>
                 </div>
 
-                <div className="space-y-3 text-xs">
+                <div className="space-y-2.5 text-xs">
                   <div className="flex items-center justify-between">
                     <span className="text-slate-500">Selected Practice:</span>
-                    <strong className="text-slate-800 font-semibold truncate max-w-[200px]">{formData.service}</strong>
+                    <strong className="text-[#071B70] font-semibold truncate max-w-[200px]">{formData.service}</strong>
                   </div>
                   <div className="flex items-center justify-between">
                     <span className="text-slate-500">Target Budget Tier:</span>
                     <strong className="text-[#071B70] font-bold">{formData.budget.split('/')[0]}</strong>
                   </div>
                   <div className="flex items-center justify-between">
-                    <span className="text-slate-500">Implementation Timeline:</span>
-                    <strong className="text-slate-800 font-semibold">{formData.timeline.split('(')[0]}</strong>
-                  </div>
-                  <div className="flex items-center justify-between">
-                    <span className="text-slate-500">Practice Leadership:</span>
-                    <strong className="text-emerald-700 font-semibold">Senior Director Level Only</strong>
+                    <span className="text-slate-500">Timeline:</span>
+                    <strong className="text-[#071B70] font-semibold">{formData.timeline.split('(')[0]}</strong>
                   </div>
                 </div>
 
-                <div className="pt-3 border-t border-slate-100 flex items-center justify-between text-[11px] text-slate-500">
-                  <span className="flex items-center gap-1.5 text-emerald-600 font-medium">
-                    <CheckCircle className="w-3.5 h-3.5" />
-                    Guaranteed Response &lt; 2 hrs
-                  </span>
-                  <span>Mutual NDA Active</span>
-                </div>
-              </div>
-
-              {/* Direct Channels */}
-              <div className="space-y-3 pt-1">
-                <div className="card-luxury p-4.5 flex items-start gap-4 group">
-                  <div className="w-11 h-11 rounded-2xl bg-gradient-to-br from-[#071B70] to-[#087CCB] text-white flex items-center justify-center shrink-0 shadow-md group-hover:scale-105 transition-transform">
-                    <Mail className="w-5 h-5 text-white" />
-                  </div>
-                  <div>
-                    <div className="text-[11px] font-mono-tag uppercase tracking-wider text-slate-400">Direct Business Email</div>
-                    <a href="mailto:novasparkdmagency@gmail.com" className="font-semibold text-slate-900 hover:text-[#087CCB] text-sm block mt-0.5 transition-colors">
-                      novasparkdmagency@gmail.com
-                    </a>
-                    <div className="text-[11px] text-slate-500 mt-0.5">Direct to Senior Leadership Inbox</div>
-                  </div>
-                </div>
-
-                <div className="card-luxury p-4.5 flex items-start gap-4 group">
-                  <div className="w-11 h-11 rounded-2xl bg-gradient-to-br from-[#071B70] to-[#087CCB] text-white flex items-center justify-center shrink-0 shadow-md group-hover:scale-105 transition-transform">
-                    <Phone className="w-5 h-5 text-white" />
-                  </div>
-                  <div>
-                    <div className="text-[11px] font-mono-tag uppercase tracking-wider text-slate-400">Headquarters Phone</div>
-                    <a href="tel:+918280788689" className="font-semibold text-slate-900 hover:text-[#087CCB] text-sm block mt-0.5 transition-colors">
-                      +91 8280788689
-                    </a>
-                    <div className="text-[11px] text-slate-500 mt-0.5">Mon – Sat, 9:30 AM to 7:00 PM IST</div>
-                  </div>
-                </div>
-
-                <div className="card-luxury p-4.5 flex items-start gap-4 group">
-                  <div className="w-11 h-11 rounded-2xl bg-gradient-to-br from-[#FFC400] to-[#FF7900] text-[#071B70] flex items-center justify-center shrink-0 shadow-md group-hover:scale-105 transition-transform">
-                    <MapPin className="w-5 h-5 text-[#071B70]" />
-                  </div>
-                  <div>
-                    <div className="text-[11px] font-mono-tag uppercase tracking-wider text-slate-400">Studio &amp; Growth Lab</div>
-                    <div className="font-semibold text-slate-900 text-sm mt-0.5 leading-relaxed">
-                      Bhubaneswar, 751015, Odisha, India
+                <div className="divide-y divide-slate-100 border-t border-slate-100 pt-2">
+                  <a href="mailto:novasparkdmagency@gmail.com" className="py-3.5 flex items-center gap-3.5 group">
+                    <div className="w-9 h-9 rounded-lg bg-[#EDF5FD] text-[#087CCB] flex items-center justify-center shrink-0 group-hover:bg-[#071B70] group-hover:text-white transition-colors">
+                      <Mail className="w-4 h-4" />
                     </div>
-                    <div className="text-[11px] text-slate-500 mt-0.5">Serving clients across India, UAE, UK &amp; US</div>
-                  </div>
-                </div>
-              </div>
+                    <div className="min-w-0">
+                      <div className="text-[10px] font-mono-tag uppercase tracking-wider text-slate-400">Email</div>
+                      <div className="font-semibold text-sm text-[#071B70] group-hover:text-[#087CCB] truncate">
+                        novasparkdmagency@gmail.com
+                      </div>
+                    </div>
+                  </a>
 
-              {/* VIP WhatsApp Card */}
-              <div className="p-6 rounded-3xl bg-gradient-to-r from-emerald-500/10 via-emerald-500/5 to-transparent border border-emerald-400/30 flex flex-col sm:flex-row items-center justify-between gap-4 shadow-sm backdrop-blur-sm">
-                <div className="flex items-center gap-3">
-                  <div className="w-11 h-11 rounded-2xl bg-emerald-600 text-white flex items-center justify-center shrink-0 shadow-md">
-                    <MessageSquare className="w-5 h-5" />
-                  </div>
-                  <div>
-                    <h4 className="font-bold text-sm text-emerald-950">Need Immediate Advice?</h4>
-                    <p className="text-xs text-emerald-800">Chat directly with our founding strategist on WhatsApp.</p>
+                  <a href="tel:+918280788689" className="py-3.5 flex items-center gap-3.5 group">
+                    <div className="w-9 h-9 rounded-lg bg-[#EDF5FD] text-[#087CCB] flex items-center justify-center shrink-0 group-hover:bg-[#071B70] group-hover:text-white transition-colors">
+                      <Phone className="w-4 h-4" />
+                    </div>
+                    <div>
+                      <div className="text-[10px] font-mono-tag uppercase tracking-wider text-slate-400">Phone</div>
+                      <div className="font-semibold text-sm text-[#071B70] group-hover:text-[#087CCB]">
+                        +91 8280788689
+                      </div>
+                    </div>
+                  </a>
+
+                  <div className="py-3.5 flex items-center gap-3.5">
+                    <div className="w-9 h-9 rounded-lg bg-[#FFF8E1] text-[#FF7900] flex items-center justify-center shrink-0">
+                      <MapPin className="w-4 h-4" />
+                    </div>
+                    <div>
+                      <div className="text-[10px] font-mono-tag uppercase tracking-wider text-slate-400">Studio</div>
+                      <div className="font-semibold text-sm text-[#071B70]">
+                        Bhubaneswar, 751015, Odisha, India
+                      </div>
+                    </div>
                   </div>
                 </div>
+
                 <a
                   href={`https://wa.me/918280788689?text=${whatsappMessage}`}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold tracking-wide transition-all shrink-0 shadow-md hover:scale-105 cursor-pointer whitespace-nowrap"
+                  className="w-full flex items-center justify-center gap-2 py-3 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold tracking-wide transition-all shadow-sm"
                 >
-                  Open WhatsApp
+                  <MessageSquare className="w-4 h-4" />
+                  <span>Chat Directly on WhatsApp</span>
                 </a>
               </div>
             </div>
 
             {/* Right: The High-Converting Interactive Form */}
             <div className="lg:col-span-7">
-              <div className="card-luxury p-8 sm:p-12 relative overflow-hidden bg-white/95">
-                {/* Accent top gradient stripe */}
-                <div className="absolute top-0 left-0 right-0 h-1.5 bg-gradient-to-r from-[#071B70] via-[#087CCB] to-[#FFC400]" />
-
-                <div className="mb-8 space-y-2">
-                  <div className="badge-tag">
-                    <Sparkles className="w-3.5 h-3.5 text-[#087CCB]" />
-                    <span>
-                      {activeTab === 'proposal' && 'Step 01 // Growth Scope Definition'}
-                      {activeTab === 'audit' && 'Step 01 // Competitor Intelligence Input'}
-                      {activeTab === 'fastcall' && 'Step 01 // Discovery Sprint Scheduling'}
-                    </span>
-                  </div>
-                  <h3 className="font-display font-black text-2xl sm:text-3xl text-[#071B70] mt-2">
+              <div className="card-tactile p-7 sm:p-10 relative overflow-hidden bg-white">
+                <div className="mb-8 space-y-1.5">
+                  <span className="font-mono-tag text-xs font-semibold uppercase tracking-widest text-[#087CCB] block">
+                    {activeTab === 'proposal' && 'Growth Scope Definition'}
+                    {activeTab === 'audit' && 'Competitor Intelligence Input'}
+                    {activeTab === 'fastcall' && 'Discovery Sprint Scheduling'}
+                  </span>
+                  <h3 className="font-display font-black text-2xl sm:text-3xl text-[#071B70]">
                     {activeTab === 'proposal' && 'Initiate Your Strategic Growth Consultation'}
                     {activeTab === 'audit' && 'Request Your Free Competitor Teardown'}
                     {activeTab === 'fastcall' && 'Book a Private 1-on-1 Roadmap Briefing'}
