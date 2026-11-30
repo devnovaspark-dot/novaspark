@@ -212,54 +212,70 @@ export default function Header() {
                 {/* Sleek Compact Services Dropdown */}
                 {servicesDropdownOpen && (
                   <div
-                    className="absolute top-full left-1/2 -translate-x-1/2 pt-3 w-[640px] lg:w-[680px] z-50 animate-in fade-in zoom-in-95 duration-200"
+                    className="absolute top-full left-1/2 -translate-x-1/2 pt-3 w-[580px] z-50 animate-in fade-in zoom-in-95 duration-150"
                     onMouseEnter={handleMouseEnter}
                     onMouseLeave={handleMouseLeave}
                   >
-                    <div className="bg-white/98 backdrop-blur-2xl rounded-2xl shadow-2xl border border-slate-200/90 p-5 overflow-hidden">
-                      <div className="grid grid-cols-2 gap-1.5">
+                    <div className="bg-white rounded-2xl shadow-[0_24px_48px_-12px_rgba(7,27,112,0.16),0_0_0_1px_rgba(226,232,240,0.95)] overflow-hidden">
+                      <div className="px-4 pt-3.5 pb-2.5 flex items-center justify-between border-b border-slate-100">
+                        <span className="text-[11px] font-semibold tracking-[0.12em] uppercase text-slate-400">
+                          Growth Capabilities
+                        </span>
+                        <Link
+                          href="/services"
+                          className="inline-flex items-center gap-1 text-xs font-semibold text-[#087CCB] hover:text-[#071B70] transition-colors"
+                        >
+                          <span>View All Services</span>
+                          <ArrowRight className="w-3 h-3" />
+                        </Link>
+                      </div>
+
+                      <div className="p-2.5 grid grid-cols-2 gap-1">
                         {SIX_CORE_SERVICES.map((service) => {
                           const IconComp = service.icon;
+                          const isActive = pathname === service.href;
                           return (
                             <Link
                               key={service.id}
                               href={service.href}
-                              className="group flex items-start gap-3 p-3 rounded-xl hover:bg-[#F7F9FC] transition-colors"
+                              className={`group flex items-center gap-3 px-3 py-2.5 rounded-xl transition-all duration-150 ${
+                                isActive
+                                  ? 'bg-[#F0F7FF] ring-1 ring-[#BAE6FD]/80'
+                                  : 'hover:bg-[#F7F9FC]'
+                              }`}
                             >
-                              <div className="w-9 h-9 rounded-lg bg-[#F7F9FC] border border-slate-200/80 text-[#087CCB] flex items-center justify-center shrink-0 group-hover:bg-[#071B70] group-hover:text-[#FFC400] group-hover:border-[#071B70] transition-colors">
+                              <div
+                                className={`w-9 h-9 rounded-xl flex items-center justify-center shrink-0 transition-all duration-150 ${
+                                  isActive
+                                    ? 'bg-[#071B70] text-white'
+                                    : 'bg-[#F0F7FF] text-[#087CCB] group-hover:bg-[#071B70] group-hover:text-white'
+                                }`}
+                              >
                                 <IconComp className="w-4 h-4" />
                               </div>
                               <div className="min-w-0 flex-1">
-                                <div className="flex items-center justify-between gap-2">
-                                  <span className="font-display font-bold text-sm text-[#071B70] group-hover:text-[#087CCB] transition-colors leading-tight">
-                                    {service.name}
-                                  </span>
-                                  <span className="font-mono-tag text-[10px] text-emerald-700 font-semibold shrink-0">
-                                    {service.metric}
-                                  </span>
+                                <div className="font-display font-semibold text-[13px] text-[#071B70] group-hover:text-[#087CCB] transition-colors leading-snug whitespace-nowrap">
+                                  {service.name}
                                 </div>
-                                <p className="text-[11px] text-slate-500 mt-0.5 truncate">
-                                  {service.subItems.join(' • ')}
+                                <p className="text-[11px] text-slate-500 mt-0.5 leading-tight whitespace-nowrap">
+                                  {service.badge}
                                 </p>
                               </div>
+                              <ArrowRight className="w-3.5 h-3.5 text-[#087CCB] opacity-0 -translate-x-1 group-hover:opacity-100 group-hover:translate-x-0 transition-all shrink-0" />
                             </Link>
                           );
                         })}
                       </div>
 
-                      <div className="mt-4 pt-3.5 border-t border-slate-100 flex items-center justify-between px-2">
-                        <Link
-                          href="/services"
-                          className="inline-flex items-center gap-1.5 text-xs font-bold text-[#071B70] hover:text-[#087CCB] transition-colors"
-                        >
-                          <span>Explore All Services</span>
-                          <ArrowRight className="w-3.5 h-3.5" />
-                        </Link>
+                      <div className="bg-[#F7F9FC] border-t border-slate-200/70 px-4 py-2.5 flex items-center justify-between">
+                        <span className="text-xs text-slate-500">
+                          Not sure which growth lever to prioritize?
+                        </span>
                         <Link
                           href="/contact"
-                          className="inline-flex items-center gap-1.5 text-xs font-bold text-[#087CCB] hover:text-[#071B70] bg-[#EDF5FD] px-3.5 py-1.5 rounded-full transition-colors"
+                          className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#071B70] hover:text-[#087CCB] transition-colors"
                         >
-                          <span>Claim Free Strategy Audit</span>
+                          <span>Book Free Strategy Audit</span>
                           <ArrowRight className="w-3.5 h-3.5" />
                         </Link>
                       </div>
