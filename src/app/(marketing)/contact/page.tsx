@@ -241,57 +241,57 @@ export default function ContactPage() {
       {/* ═══════════════════════════════════════════════════════════
           MAIN INTERACTIVE CONSULTATION ENGINE
          ═══════════════════════════════════════════════════════════ */}
-      <section className="py-16 lg:py-24 bg-white relative">
+      <section className="py-8 lg:py-12 bg-white relative">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           {/* Consultation Mode Switcher */}
-          <div className="max-w-2xl mx-auto mb-12">
-            <div className="p-1.5 rounded-2xl skeuo-well border border-slate-200/90 flex items-center justify-between gap-1 shadow-inner">
+          <div className="max-w-xl mx-auto mb-6">
+            <div className="p-1 rounded-2xl bg-[#F7F9FC] border border-slate-200/90 flex items-center justify-between gap-1 shadow-2xs">
               <button
                 type="button"
                 onClick={() => setActiveTab('proposal')}
-                className={`flex-1 py-3 px-3 rounded-xl text-xs sm:text-sm font-bold transition-all flex items-center justify-center gap-2 cursor-pointer ${
+                className={`flex-1 py-2 px-3 rounded-xl text-xs font-semibold transition-all flex items-center justify-center gap-1.5 cursor-pointer ${
                   activeTab === 'proposal'
-                    ? 'bg-[#0F172A] text-[#FFC400] shadow-md border border-[#0F172A] scale-[1.01]'
-                    : 'text-slate-600 hover:text-slate-900 hover:bg-white/60'
+                    ? 'bg-[#071B70] text-white shadow-sm'
+                    : 'text-slate-600 hover:text-[#071B70] hover:bg-white/80'
                 }`}
               >
-                <Sliders className="w-4 h-4" />
+                <Sliders className="w-3.5 h-3.5" />
                 <span>Custom Proposal</span>
               </button>
 
               <button
                 type="button"
                 onClick={() => setActiveTab('audit')}
-                className={`flex-1 py-3 px-3 rounded-xl text-xs sm:text-sm font-bold transition-all flex items-center justify-center gap-2 cursor-pointer ${
+                className={`flex-1 py-2 px-3 rounded-xl text-xs font-semibold transition-all flex items-center justify-center gap-1.5 cursor-pointer ${
                   activeTab === 'audit'
-                    ? 'bg-[#0F172A] text-[#FFC400] shadow-md border border-[#0F172A] scale-[1.01]'
-                    : 'text-slate-600 hover:text-slate-900 hover:bg-white/60'
+                    ? 'bg-[#071B70] text-white shadow-sm'
+                    : 'text-slate-600 hover:text-[#071B70] hover:bg-white/80'
                 }`}
               >
-                <Activity className="w-4 h-4" />
+                <Activity className="w-3.5 h-3.5" />
                 <span>Competitor Audit</span>
               </button>
 
               <button
                 type="button"
                 onClick={() => setActiveTab('fastcall')}
-                className={`flex-1 py-3 px-3 rounded-xl text-xs sm:text-sm font-bold transition-all flex items-center justify-center gap-2 cursor-pointer ${
+                className={`flex-1 py-2 px-3 rounded-xl text-xs font-semibold transition-all flex items-center justify-center gap-1.5 cursor-pointer ${
                   activeTab === 'fastcall'
-                    ? 'bg-[#0F172A] text-[#FFC400] shadow-md border border-[#0F172A] scale-[1.01]'
-                    : 'text-slate-600 hover:text-slate-900 hover:bg-white/60'
+                    ? 'bg-[#071B70] text-white shadow-sm'
+                    : 'text-slate-600 hover:text-[#071B70] hover:bg-white/80'
                 }`}
               >
-                <Calendar className="w-4 h-4" />
+                <Calendar className="w-3.5 h-3.5" />
                 <span>Fast Discovery Call</span>
               </button>
             </div>
           </div>
 
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-start">
             {/* Left: Dynamic Narrative & Direct Channels */}
-            <div className="lg:col-span-5 space-y-8">
+            <div className="lg:col-span-4 space-y-5">
               {/* Dynamic Mode Header */}
-              <div className="space-y-3">
+              <div className="space-y-2">
                 <div className="badge-tag">
                   {activeTab === 'proposal' && (
                     <>
@@ -313,26 +313,26 @@ export default function ContactPage() {
                   )}
                 </div>
 
-                <h2 className="font-display font-extrabold text-2xl sm:text-3xl text-[#071B70] leading-tight">
+                <h2 className="font-display font-extrabold text-xl sm:text-2xl text-[#071B70] leading-snug">
                   {activeTab === 'proposal' && 'Design Your Custom 90-Day Performance Blueprint'}
-                  {activeTab === 'audit' && 'Expose Where Competitors Are Stealing Your Market Share'}
+                  {activeTab === 'audit' && 'Expose Where Competitors Are Stealing Market Share'}
                   {activeTab === 'fastcall' && 'Reserve a Confidential 1-on-1 Roadmap Workshop'}
                 </h2>
 
-                <p className="text-sm text-slate-600 leading-relaxed font-normal">
+                <p className="text-xs sm:text-sm text-slate-600 leading-relaxed font-normal">
                   {activeTab === 'proposal' &&
-                    'Every high-growth business requires a synchronized ecosystem. Share your current benchmarks below to receive our audited revenue model.'}
+                    'Share your current benchmarks to receive our audited revenue model and 90-day growth plan.'}
                   {activeTab === 'audit' &&
-                    'Enter your brand URL and top competitor. Our forensic team will record a private screen-share detailing their ad fatigue, keyword gaps, and missed conversions.'}
+                    'Enter your brand URL and top competitor for a private screen-share detailing keyword gaps and ad fatigue.'}
                   {activeTab === 'fastcall' &&
-                    'A candid 30-minute strategic briefing with our agency founders. We review your live funnel, answer pressing growth questions, and provide candid feasibility analysis.'}
+                    'A candid 30-minute strategic briefing with our agency founders to review your live funnel and growth levers.'}
                 </p>
               </div>
 
               {/* Unified Contact Directory & Live Scope Panel */}
-              <div className="card-tactile p-6 sm:p-7 space-y-6">
-                <div className="flex items-center justify-between pb-3 border-b border-slate-100">
-                  <span className="font-mono-tag text-xs uppercase tracking-wider text-[#087CCB] font-bold">
+              <div className="card-tactile p-5 space-y-4">
+                <div className="flex items-center justify-between pb-2.5 border-b border-slate-100">
+                  <span className="font-mono-tag text-[11px] uppercase tracking-wider text-[#087CCB] font-bold">
                     Consultation Scope
                   </span>
                   <span className="text-[11px] font-semibold text-emerald-700 bg-emerald-50 px-2.5 py-0.5 rounded-full">
@@ -340,53 +340,53 @@ export default function ContactPage() {
                   </span>
                 </div>
 
-                <div className="space-y-2.5 text-xs">
-                  <div className="flex items-center justify-between">
-                    <span className="text-slate-500">Selected Practice:</span>
-                    <strong className="text-[#071B70] font-semibold truncate max-w-[200px]">{formData.service}</strong>
+                <div className="space-y-2 text-xs">
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="text-slate-500">Practice:</span>
+                    <strong className="text-[#071B70] font-semibold truncate max-w-[190px]">{formData.service}</strong>
                   </div>
-                  <div className="flex items-center justify-between">
-                    <span className="text-slate-500">Target Budget Tier:</span>
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="text-slate-500">Budget Tier:</span>
                     <strong className="text-[#071B70] font-bold">{formData.budget.split('/')[0]}</strong>
                   </div>
-                  <div className="flex items-center justify-between">
+                  <div className="flex items-center justify-between gap-2">
                     <span className="text-slate-500">Timeline:</span>
                     <strong className="text-[#071B70] font-semibold">{formData.timeline.split('(')[0]}</strong>
                   </div>
                 </div>
 
-                <div className="divide-y divide-slate-100 border-t border-slate-100 pt-2">
-                  <a href="mailto:novasparkdmagency@gmail.com" className="py-3.5 flex items-center gap-3.5 group">
-                    <div className="w-9 h-9 rounded-lg bg-[#EDF5FD] text-[#087CCB] flex items-center justify-center shrink-0 group-hover:bg-[#071B70] group-hover:text-white transition-colors">
-                      <Mail className="w-4 h-4" />
+                <div className="divide-y divide-slate-100 border-t border-slate-100 pt-1">
+                  <a href="mailto:novasparkdmagency@gmail.com" className="py-2.5 flex items-center gap-3 group">
+                    <div className="w-8 h-8 rounded-lg bg-[#EDF5FD] text-[#087CCB] flex items-center justify-center shrink-0 group-hover:bg-[#071B70] group-hover:text-white transition-colors">
+                      <Mail className="w-3.5 h-3.5" />
                     </div>
                     <div className="min-w-0">
                       <div className="text-[10px] font-mono-tag uppercase tracking-wider text-slate-400">Email</div>
-                      <div className="font-semibold text-sm text-[#071B70] group-hover:text-[#087CCB] truncate">
+                      <div className="font-semibold text-xs text-[#071B70] group-hover:text-[#087CCB] truncate">
                         novasparkdmagency@gmail.com
                       </div>
                     </div>
                   </a>
 
-                  <a href="tel:+918280788689" className="py-3.5 flex items-center gap-3.5 group">
-                    <div className="w-9 h-9 rounded-lg bg-[#EDF5FD] text-[#087CCB] flex items-center justify-center shrink-0 group-hover:bg-[#071B70] group-hover:text-white transition-colors">
-                      <Phone className="w-4 h-4" />
+                  <a href="tel:+918280788689" className="py-2.5 flex items-center gap-3 group">
+                    <div className="w-8 h-8 rounded-lg bg-[#EDF5FD] text-[#087CCB] flex items-center justify-center shrink-0 group-hover:bg-[#071B70] group-hover:text-white transition-colors">
+                      <Phone className="w-3.5 h-3.5" />
                     </div>
                     <div>
                       <div className="text-[10px] font-mono-tag uppercase tracking-wider text-slate-400">Phone</div>
-                      <div className="font-semibold text-sm text-[#071B70] group-hover:text-[#087CCB]">
+                      <div className="font-semibold text-xs text-[#071B70] group-hover:text-[#087CCB]">
                         +91 8280788689
                       </div>
                     </div>
                   </a>
 
-                  <div className="py-3.5 flex items-center gap-3.5">
-                    <div className="w-9 h-9 rounded-lg bg-[#FFF8E1] text-[#FF7900] flex items-center justify-center shrink-0">
-                      <MapPin className="w-4 h-4" />
+                  <div className="py-2.5 flex items-center gap-3">
+                    <div className="w-8 h-8 rounded-lg bg-[#FFF8E1] text-[#FF7900] flex items-center justify-center shrink-0">
+                      <MapPin className="w-3.5 h-3.5" />
                     </div>
                     <div>
                       <div className="text-[10px] font-mono-tag uppercase tracking-wider text-slate-400">Studio</div>
-                      <div className="font-semibold text-sm text-[#071B70]">
+                      <div className="font-semibold text-xs text-[#071B70]">
                         Bhubaneswar, 751015, Odisha, India
                       </div>
                     </div>
@@ -397,64 +397,61 @@ export default function ContactPage() {
                   href={`https://wa.me/918280788689?text=${whatsappMessage}`}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="w-full flex items-center justify-center gap-2 py-3 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold tracking-wide transition-all shadow-sm"
+                  className="w-full flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold tracking-wide transition-all shadow-sm"
                 >
-                  <MessageSquare className="w-4 h-4" />
+                  <MessageSquare className="w-3.5 h-3.5" />
                   <span>Chat Directly on WhatsApp</span>
                 </a>
               </div>
             </div>
 
-            {/* Right: The High-Converting Interactive Form */}
-            <div className="lg:col-span-7">
-              <div className="card-tactile p-7 sm:p-10 relative overflow-hidden bg-white">
-                <div className="mb-8 space-y-1.5">
-                  <span className="font-mono-tag text-xs font-semibold uppercase tracking-widest text-[#087CCB] block">
-                    {activeTab === 'proposal' && 'Growth Scope Definition'}
-                    {activeTab === 'audit' && 'Competitor Intelligence Input'}
-                    {activeTab === 'fastcall' && 'Discovery Sprint Scheduling'}
+            {/* Right: Compact Single-Window Interactive Form */}
+            <div className="lg:col-span-8">
+              <div className="card-tactile p-5 sm:p-6 relative overflow-hidden bg-white">
+                <div className="mb-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1 border-b border-slate-100 pb-3.5">
+                  <div>
+                    <span className="font-mono-tag text-[10px] font-semibold uppercase tracking-widest text-[#087CCB] block">
+                      {activeTab === 'proposal' && 'Growth Scope Definition'}
+                      {activeTab === 'audit' && 'Competitor Intelligence Input'}
+                      {activeTab === 'fastcall' && 'Discovery Sprint Scheduling'}
+                    </span>
+                    <h3 className="font-display font-extrabold text-xl sm:text-2xl text-[#071B70]">
+                      {activeTab === 'proposal' && 'Initiate Your Strategic Growth Consultation'}
+                      {activeTab === 'audit' && 'Request Your Free Competitor Teardown'}
+                      {activeTab === 'fastcall' && 'Book a Private 1-on-1 Roadmap Briefing'}
+                    </h3>
+                  </div>
+                  <span className="text-[11px] font-medium text-slate-400 shrink-0">
+                    48h Audited Turnaround
                   </span>
-                  <h3 className="font-display font-black text-2xl sm:text-3xl text-[#071B70]">
-                    {activeTab === 'proposal' && 'Initiate Your Strategic Growth Consultation'}
-                    {activeTab === 'audit' && 'Request Your Free Competitor Teardown'}
-                    {activeTab === 'fastcall' && 'Book a Private 1-on-1 Roadmap Briefing'}
-                  </h3>
-                  <p className="text-xs sm:text-sm text-slate-500 leading-relaxed font-normal">
-                    {activeTab === 'proposal' &&
-                      'Complete your parameters below. Our founding directors will deliver a custom performance forecast and whitespace breakdown.'}
-                    {activeTab === 'audit' &&
-                      'Provide your website and main competitor. You will receive an audited teardown report within 48 hours.'}
-                    {activeTab === 'fastcall' &&
-                      'Select your preferred timeline and discussion focus. We will match you with the relevant practice lead for a private video session.'}
-                  </p>
                 </div>
 
                 {/* Status Messages */}
                 {statusMessage && (
                   <div
-                    className={`mb-6 p-4 rounded-xl flex items-start gap-3 ${
+                    className={`mb-4 p-3 rounded-xl flex items-start gap-2.5 ${
                       statusMessage.type === 'success'
                         ? 'bg-emerald-50 border border-emerald-200 text-emerald-900'
                         : 'bg-rose-50 border border-rose-200 text-rose-900'
                     }`}
                   >
                     {statusMessage.type === 'success' ? (
-                      <CheckCircle className="w-5 h-5 text-emerald-600 shrink-0 mt-0.5" />
+                      <CheckCircle className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />
                     ) : (
-                      <AlertCircle className="w-5 h-5 text-rose-600 shrink-0 mt-0.5" />
+                      <AlertCircle className="w-4 h-4 text-rose-600 shrink-0 mt-0.5" />
                     )}
-                    <div className="text-sm">
+                    <div className="text-xs">
                       <p className="font-semibold">{statusMessage.text}</p>
                       {statusMessage.leadId && (
-                        <p className="text-xs mt-1 text-emerald-700 font-mono-tag">
-                          CRM Reference ID: {statusMessage.leadId} • Stored Securely in NovaSpark CRM
+                        <p className="text-[11px] mt-0.5 text-emerald-700 font-mono-tag">
+                          CRM Reference ID: {statusMessage.leadId}
                         </p>
                       )}
                     </div>
                   </div>
                 )}
 
-                <form onSubmit={handleSubmit} className="space-y-6">
+                <form onSubmit={handleSubmit} className="space-y-3.5">
                   {/* Honeypot field (hidden from humans) */}
                   <input
                     type="text"
@@ -466,10 +463,10 @@ export default function ContactPage() {
                     autoComplete="off"
                   />
 
-                  {/* Name & Email Row */}
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  {/* Row 1: Name, Email, Phone */}
+                  <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                     <div>
-                      <label className="block text-xs font-mono-tag font-bold uppercase tracking-wider text-slate-700 mb-2">
+                      <label className="block text-xs font-semibold text-slate-700 mb-1">
                         Full Name <span className="text-rose-500">*</span>
                       </label>
                       <input
@@ -478,56 +475,52 @@ export default function ContactPage() {
                         placeholder="e.g. Rahul Sharma"
                         value={formData.name}
                         onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                        className="w-full px-4 py-3.5 rounded-2xl bg-white border border-slate-200/90 text-slate-900 text-sm focus:outline-none focus:ring-2 focus:ring-[#087CCB]/25 focus:border-[#087CCB] transition-all shadow-2xs"
+                        className="w-full px-3 py-2.5 rounded-xl bg-[#F8FAFC] border border-slate-200 text-slate-900 text-sm focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#087CCB]/20 focus:border-[#087CCB] transition-all"
                       />
                     </div>
                     <div>
-                      <label className="block text-xs font-mono-tag font-bold uppercase tracking-wider text-slate-700 mb-2">
+                      <label className="block text-xs font-semibold text-slate-700 mb-1">
                         Business Email <span className="text-rose-500">*</span>
                       </label>
                       <input
                         type="email"
                         required
-                        placeholder="e.g. rahul@company.com"
+                        placeholder="rahul@company.com"
                         value={formData.email}
                         onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                        className="w-full px-4 py-3.5 rounded-2xl bg-white border border-slate-200/90 text-slate-900 text-sm focus:outline-none focus:ring-2 focus:ring-[#087CCB]/25 focus:border-[#087CCB] transition-all shadow-2xs"
+                        className="w-full px-3 py-2.5 rounded-xl bg-[#F8FAFC] border border-slate-200 text-slate-900 text-sm focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#087CCB]/20 focus:border-[#087CCB] transition-all"
                       />
                     </div>
-                  </div>
-
-                  {/* Phone & Company Row */}
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div>
-                      <label className="block text-xs font-mono-tag font-bold uppercase tracking-wider text-slate-700 mb-2">
-                        Phone Number / WhatsApp
+                      <label className="block text-xs font-semibold text-slate-700 mb-1">
+                        Phone / WhatsApp
                       </label>
                       <input
                         type="tel"
-                        placeholder="e.g. +91 82807 88689"
+                        placeholder="+91 82807 88689"
                         value={formData.phone}
                         onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
-                        className="w-full px-4 py-3.5 rounded-2xl bg-white border border-slate-200/90 text-slate-900 text-sm focus:outline-none focus:ring-2 focus:ring-[#087CCB]/25 focus:border-[#087CCB] transition-all shadow-2xs"
-                      />
-                    </div>
-                    <div>
-                      <label className="block text-xs font-mono-tag font-bold uppercase tracking-wider text-slate-700 mb-2">
-                        Company / Brand Name
-                      </label>
-                      <input
-                        type="text"
-                        placeholder="e.g. Medallion Lifestyle"
-                        value={formData.company}
-                        onChange={(e) => setFormData({ ...formData, company: e.target.value })}
-                        className="w-full px-4 py-3.5 rounded-2xl bg-white border border-slate-200/90 text-slate-900 text-sm focus:outline-none focus:ring-2 focus:ring-[#087CCB]/25 focus:border-[#087CCB] transition-all shadow-2xs"
+                        className="w-full px-3 py-2.5 rounded-xl bg-[#F8FAFC] border border-slate-200 text-slate-900 text-sm focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#087CCB]/20 focus:border-[#087CCB] transition-all"
                       />
                     </div>
                   </div>
 
-                  {/* Website & Competitor Row */}
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  {/* Row 2: Company, Website, Competitor */}
+                  <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                     <div>
-                      <label className="block text-xs font-mono-tag font-bold uppercase tracking-wider text-slate-700 mb-2">
+                      <label className="block text-xs font-semibold text-slate-700 mb-1">
+                        Company / Brand
+                      </label>
+                      <input
+                        type="text"
+                        placeholder="e.g. Medallion House"
+                        value={formData.company}
+                        onChange={(e) => setFormData({ ...formData, company: e.target.value })}
+                        className="w-full px-3 py-2.5 rounded-xl bg-[#F8FAFC] border border-slate-200 text-slate-900 text-sm focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#087CCB]/20 focus:border-[#087CCB] transition-all"
+                      />
+                    </div>
+                    <div>
+                      <label className="block text-xs font-semibold text-slate-700 mb-1">
                         Brand Website URL
                       </label>
                       <input
@@ -535,133 +528,110 @@ export default function ContactPage() {
                         placeholder="https://yourbrand.com"
                         value={formData.website}
                         onChange={(e) => setFormData({ ...formData, website: e.target.value })}
-                        className="w-full px-4 py-3.5 rounded-2xl bg-white border border-slate-200/90 text-slate-900 text-sm focus:outline-none focus:ring-2 focus:ring-[#087CCB]/25 focus:border-[#087CCB] transition-all shadow-2xs"
+                        className="w-full px-3 py-2.5 rounded-xl bg-[#F8FAFC] border border-slate-200 text-slate-900 text-sm focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#087CCB]/20 focus:border-[#087CCB] transition-all"
                       />
                     </div>
                     <div>
-                      <label className="block text-xs font-mono-tag font-bold uppercase tracking-wider text-slate-700 mb-2">
+                      <label className="block text-xs font-semibold text-slate-700 mb-1">
                         {activeTab === 'audit' ? (
-                          <span className="text-[#071B70] font-bold">Top Competitor URL to Audit *</span>
+                          <span className="text-[#071B70]">Top Competitor URL *</span>
                         ) : (
                           'Top Competitor (Optional)'
                         )}
                       </label>
                       <input
                         type="text"
-                        placeholder="e.g. competitorbrand.com"
+                        placeholder="competitorbrand.com"
                         value={formData.competitor}
                         onChange={(e) => setFormData({ ...formData, competitor: e.target.value })}
-                        className="w-full px-4 py-3.5 rounded-2xl bg-white border border-slate-200/90 text-slate-900 text-sm focus:outline-none focus:ring-2 focus:ring-[#087CCB]/25 focus:border-[#087CCB] transition-all shadow-2xs"
+                        className="w-full px-3 py-2.5 rounded-xl bg-[#F8FAFC] border border-slate-200 text-slate-900 text-sm focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#087CCB]/20 focus:border-[#087CCB] transition-all"
                       />
                     </div>
                   </div>
 
-                  {/* Interactive Service Chips */}
-                  <div>
-                    <div className="flex items-center justify-between mb-2.5">
-                      <label className="text-xs font-mono-tag font-bold uppercase tracking-wider text-slate-700">
-                        Primary Capability Needed <span className="text-rose-500">*</span>
+                  {/* Row 3: Capability, Budget, Timeline Selectors */}
+                  <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                    <div>
+                      <label className="block text-xs font-semibold text-slate-700 mb-1">
+                        Primary Capability <span className="text-rose-500">*</span>
                       </label>
-                      <span className="text-[11px] text-slate-400 font-medium">Click to select focus</span>
+                      <select
+                        value={formData.service}
+                        onChange={(e) => setFormData({ ...formData, service: e.target.value })}
+                        className="w-full px-3 py-2.5 rounded-xl bg-[#F8FAFC] border border-slate-200 text-slate-900 text-sm focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#087CCB]/20 focus:border-[#087CCB] transition-all cursor-pointer"
+                      >
+                        {SERVICES_OPTIONS.map((opt) => (
+                          <option key={opt} value={opt}>
+                            {opt}
+                          </option>
+                        ))}
+                      </select>
                     </div>
-                    <div className="flex flex-wrap gap-2">
-                      {SERVICES_OPTIONS.map((opt) => (
-                        <button
-                          key={opt}
-                          type="button"
-                          onClick={() => setFormData({ ...formData, service: opt })}
-                          className={`px-3.5 py-2 rounded-xl text-xs font-medium border transition-all cursor-pointer ${
-                            formData.service === opt
-                              ? 'bg-[#0F172A] text-[#FFC400] border-[#0F172A] shadow-md font-semibold scale-[1.02]'
-                              : 'bg-white text-slate-700 border-slate-200/90 hover:border-slate-300 hover:bg-slate-50'
-                          }`}
-                        >
-                          {opt}
-                        </button>
-                      ))}
-                    </div>
-                  </div>
-
-                  {/* Interactive Budget Tier Chips */}
-                  <div>
-                    <div className="flex items-center justify-between mb-2.5">
-                      <label className="text-xs font-mono-tag font-bold uppercase tracking-wider text-slate-700">
-                        Monthly Marketing Budget Commitment
+                    <div>
+                      <label className="block text-xs font-semibold text-slate-700 mb-1">
+                        Monthly Budget Tier
                       </label>
-                      <span className="text-[11px] text-slate-400 font-medium">Used for media plan modeling</span>
+                      <select
+                        value={formData.budget}
+                        onChange={(e) => setFormData({ ...formData, budget: e.target.value })}
+                        className="w-full px-3 py-2.5 rounded-xl bg-[#F8FAFC] border border-slate-200 text-slate-900 text-sm focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#087CCB]/20 focus:border-[#087CCB] transition-all cursor-pointer"
+                      >
+                        {BUDGET_OPTIONS.map((tier) => (
+                          <option key={tier} value={tier}>
+                            {tier}
+                          </option>
+                        ))}
+                      </select>
                     </div>
-                    <div className="grid grid-cols-2 sm:grid-cols-3 gap-2">
-                      {BUDGET_OPTIONS.map((tier) => (
-                        <button
-                          key={tier}
-                          type="button"
-                          onClick={() => setFormData({ ...formData, budget: tier })}
-                          className={`p-2.5 rounded-xl text-xs font-medium border transition-all text-center cursor-pointer ${
-                            formData.budget === tier
-                              ? 'bg-gradient-to-r from-[#FFC400] to-[#FF7900] text-[#071B70] border-transparent font-bold shadow-md scale-[1.02]'
-                              : 'bg-white text-slate-700 border-slate-200/90 hover:border-slate-300 hover:bg-slate-50'
-                          }`}
-                        >
-                          {tier.split(' ')[0]} {tier.split(' ')[1] || ''}
-                        </button>
-                      ))}
-                    </div>
-                  </div>
-
-                  {/* Implementation Timeline Chips */}
-                  <div>
-                    <label className="block text-xs font-mono-tag font-bold uppercase tracking-wider text-slate-700 mb-2.5">
-                      Desired Kickoff Timeline
-                    </label>
-                    <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
-                      {TIMELINE_OPTIONS.map((tl) => (
-                        <button
-                          key={tl}
-                          type="button"
-                          onClick={() => setFormData({ ...formData, timeline: tl })}
-                          className={`p-2 rounded-xl text-xs font-medium border transition-all text-center cursor-pointer ${
-                            formData.timeline === tl
-                              ? 'bg-[#0F172A] text-[#00BCEB] border-[#0F172A] font-bold shadow-inner'
-                              : 'bg-white text-slate-700 border-slate-200/90 hover:border-slate-300'
-                          }`}
-                        >
-                          {tl.split(' ')[0]} {tl.split(' ')[1] || ''}
-                        </button>
-                      ))}
+                    <div>
+                      <label className="block text-xs font-semibold text-slate-700 mb-1">
+                        Kickoff Timeline
+                      </label>
+                      <select
+                        value={formData.timeline}
+                        onChange={(e) => setFormData({ ...formData, timeline: e.target.value })}
+                        className="w-full px-3 py-2.5 rounded-xl bg-[#F8FAFC] border border-slate-200 text-slate-900 text-sm focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#087CCB]/20 focus:border-[#087CCB] transition-all cursor-pointer"
+                      >
+                        {TIMELINE_OPTIONS.map((tl) => (
+                          <option key={tl} value={tl}>
+                            {tl}
+                          </option>
+                        ))}
+                      </select>
                     </div>
                   </div>
 
-                  {/* Project Details Message */}
+                  {/* Row 4: Project Details Message */}
                   <div>
-                    <label className="block text-xs font-mono-tag font-bold uppercase tracking-wider text-slate-700 mb-2">
+                    <label className="block text-xs font-semibold text-slate-700 mb-1">
                       {activeTab === 'audit'
-                        ? 'What bothers you most about your current digital performance? *'
+                        ? 'Current Digital Performance Bottleneck *'
                         : activeTab === 'fastcall'
-                        ? 'Key Agenda or Questions for the 1-on-1 Session *'
-                        : 'Project Details / Core Revenue Ambition *'}
+                        ? 'Key Agenda for the 1-on-1 Session *'
+                        : 'Project Details & Core Revenue Ambition *'}
                     </label>
                     <textarea
                       required
-                      rows={4}
+                      rows={2}
                       placeholder={
                         activeTab === 'audit'
-                          ? 'e.g. Our CAC on Meta ads increased by 40% last quarter while our competitor seems to dominate Google rankings for our core keywords...'
+                          ? 'e.g. Our Meta Ads CAC rose 40% while our competitor dominates core Google keywords...'
                           : activeTab === 'fastcall'
-                          ? 'e.g. We want to evaluate if Google Performance Max or Meta Ads will deliver a higher ROAS for our catalog of 200+ luxury products...'
-                          : 'Tell us about your target audience, current monthly revenue, primary growth goals, and any specific bottlenecks...'
+                          ? 'e.g. Evaluate Google PMax vs Meta Ads ROAS for our 200+ product catalog...'
+                          : 'Share your target audience, current monthly revenue, and primary 90-day growth goals...'
                       }
                       value={formData.message}
                       onChange={(e) => setFormData({ ...formData, message: e.target.value })}
-                      className="w-full px-4 py-3.5 rounded-2xl bg-white border border-slate-200/90 text-slate-900 text-sm focus:outline-none focus:ring-2 focus:ring-[#087CCB]/25 focus:border-[#087CCB] transition-all shadow-2xs"
+                      className="w-full px-3 py-2.5 rounded-xl bg-[#F8FAFC] border border-slate-200 text-slate-900 text-sm focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#087CCB]/20 focus:border-[#087CCB] transition-all resize-none"
                     />
                   </div>
 
-                  {/* Submit CTA */}
-                  <div className="pt-2">
+                  {/* Row 5: Submit CTA */}
+                  <div className="pt-1 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
                     <button
                       type="submit"
                       disabled={loading}
-                      className="btn-skeuo-gold w-full py-4 text-base font-bold rounded-2xl cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed shadow-lg hover:shadow-xl"
+                      className="btn-skeuo-gold px-7 py-3 text-sm font-bold rounded-xl cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed shadow-md hover:shadow-lg inline-flex items-center justify-center"
                     >
                       {loading ? (
                         <span>Processing Strategic Intake...</span>
@@ -672,12 +642,12 @@ export default function ContactPage() {
                             {activeTab === 'audit' && 'Send My Inquiry — Competitor Teardown'}
                             {activeTab === 'fastcall' && 'Send My Inquiry — Book Discovery Call'}
                           </span>
-                          <Send className="w-4 h-4 ml-1.5" />
+                          <Send className="w-4 h-4 ml-2" />
                         </>
                       )}
                     </button>
-                    <p className="text-center text-[11px] text-slate-400 mt-3 font-normal">
-                      Submissions are protected by strict non-disclosure and reviewed personally by NovaSpark directors.
+                    <p className="text-[11px] text-slate-400 font-normal">
+                      Protected by strict mutual NDA • Direct director review
                     </p>
                   </div>
                 </form>
