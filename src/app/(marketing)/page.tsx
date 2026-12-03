@@ -606,7 +606,7 @@ export default function HomePage() {
 
                   {/* Interactive Service & Model Selectors */}
                   <div className="space-y-2.5 pt-0.5">
-                    <div className="flex flex-wrap items-center gap-x-3.5 gap-y-1.5 text-xs">
+                    <div className="flex flex-wrap items-center gap-x-3 gap-y-1.5 text-xs">
                       {HDM_ROLES.map((role) => {
                         const isSelected = hdmRole === role.id;
                         return (
@@ -649,138 +649,311 @@ export default function HomePage() {
                   </div>
                 </div>
 
-                {/* 60% Interactive Cross-Border Execution Stage — HDM */}
-                <div className="lg:col-span-6 space-y-5">
-                  {/* Top Architecture: Unified Global Orbit + Active Market Horizon */}
-                  <div className="relative pt-2 pb-1">
-                    {/* Balanced Great-Circle SVG Arcs connecting Hub -> 3 Markets */}
-                    <svg
-                      viewBox="0 0 600 130"
-                      className="hidden sm:block absolute inset-x-0 top-0 w-full h-full pointer-events-none select-none"
-                      preserveAspectRatio="none"
-                      fill="none"
-                      aria-hidden="true"
-                    >
-                      <defs>
-                        <linearGradient id="hdmArcWarm" x1="0%" y1="50%" x2="100%" y2="50%">
-                          <stop offset="0%" stopColor="#FF7900" />
-                          <stop offset="55%" stopColor="#FFC400" />
-                          <stop offset="100%" stopColor="#087CCB" />
-                        </linearGradient>
-                      </defs>
+                {/* 60% Realistic Interactive Workspace & Global Bridge — HDM */}
+                <div className="lg:col-span-6 space-y-4">
+                  <svg
+                    viewBox="0 0 640 305"
+                    className="w-full h-auto select-none"
+                    fill="none"
+                    role="img"
+                    aria-label="Hire Desi Marketer Global Execution Workspace and Timezone Sync"
+                  >
+                    <defs>
+                      <filter id="hdmWinShadow" x="-8%" y="-8%" width="118%" height="126%">
+                        <feDropShadow dx="0" dy="14" stdDeviation="14" floodColor="#071B70" floodOpacity="0.11" />
+                      </filter>
+                      <filter id="hdmFloatShadow" x="-12%" y="-12%" width="124%" height="132%">
+                        <feDropShadow dx="0" dy="8" stdDeviation="8" floodColor="#071B70" floodOpacity="0.12" />
+                      </filter>
+                      <linearGradient id="hdmSidebarGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                        <stop offset="0%" stopColor="#0A248F" />
+                        <stop offset="100%" stopColor="#041046" />
+                      </linearGradient>
+                      <linearGradient id="hdmChartFill" x1="0%" y1="0%" x2="0%" y2="100%">
+                        <stop offset="0%" stopColor="#FF7900" stopOpacity="0.26" />
+                        <stop offset="100%" stopColor="#FF7900" stopOpacity="0.01" />
+                      </linearGradient>
+                      <linearGradient id="hdmCableOrange" x1="0%" y1="0%" x2="100%" y2="0%">
+                        <stop offset="0%" stopColor="#FF7900" stopOpacity="0.25" />
+                        <stop offset="100%" stopColor="#FF7900" />
+                      </linearGradient>
+                      <linearGradient id="hdmCableBlue" x1="0%" y1="0%" x2="100%" y2="0%">
+                        <stop offset="0%" stopColor="#087CCB" stopOpacity="0.25" />
+                        <stop offset="100%" stopColor="#087CCB" />
+                      </linearGradient>
+                    </defs>
 
-                      {/* Smooth Arcs from Left Hub (x:115, y:65) to Market Destinations (x:255..590) */}
-                      <path d="M126 52 C210 14, 290 14, 342 36" stroke="#E2E8F0" strokeWidth="1.6" />
+                    {/* Subtle Architectural Backdrop Arcs */}
+                    <circle cx="515" cy="150" r="112" stroke="#E2E8F0" strokeOpacity="0.7" strokeWidth="1" strokeDasharray="3 6" />
+                    <circle cx="515" cy="150" r="76" stroke="#CBD5E1" strokeOpacity="0.55" strokeWidth="1" />
+
+                    {/* Clean Fiber Conduits Linking Workspace Edge (x=394) Directly to Timezone Hubs (x=462) — Zero Text Overlap */}
+                    <path d="M394 114 C428 114, 424 62, 462 62" stroke="#E2E8F0" strokeWidth="2.5" />
+                    <path
+                      d="M394 114 C428 114, 424 62, 462 62"
+                      stroke="url(#hdmCableOrange)"
+                      strokeWidth="2.5"
+                      strokeLinecap="round"
+                      strokeDasharray="10 14"
+                      className="animate-beam-flow"
+                    />
+                    <path d="M394 148 L462 148" stroke="#E2E8F0" strokeWidth="2.5" />
+                    <path
+                      d="M394 148 L462 148"
+                      stroke="#FFC400"
+                      strokeWidth="2.5"
+                      strokeLinecap="round"
+                      strokeDasharray="10 14"
+                      className="animate-beam-flow"
+                    />
+                    <path d="M394 182 C428 182, 424 234, 462 234" stroke="#E2E8F0" strokeWidth="2.5" />
+                    <path
+                      d="M394 182 C428 182, 424 234, 462 234"
+                      stroke="url(#hdmCableBlue)"
+                      strokeWidth="2.5"
+                      strokeLinecap="round"
+                      strokeDasharray="10 14"
+                      className="animate-beam-flow"
+                    />
+
+                    {/* Traveling Live Sync Signals */}
+                    <circle r="3.5" fill="#FF7900">
+                      <animateMotion dur="1.8s" repeatCount="indefinite" path="M394 114 C428 114, 424 62, 462 62" />
+                    </circle>
+                    <circle r="3.5" fill="#FFC400">
+                      <animateMotion dur="2s" repeatCount="indefinite" path="M394 148 L462 148" />
+                    </circle>
+                    <circle r="3.5" fill="#087CCB">
+                      <animateMotion dur="1.9s" repeatCount="indefinite" path="M394 182 C428 182, 424 234, 462 234" />
+                    </circle>
+
+                    {/* REALISTIC PRIMARY WORKSPACE WINDOW */}
+                    <g filter="url(#hdmWinShadow)">
+                      <rect x="12" y="18" width="382" height="248" rx="16" fill="#FFFFFF" stroke="#E2E8F0" strokeWidth="1.2" />
+
+                      {/* Window Top Chrome Bar */}
+                      <path d="M12 34 C12 25.2 19.2 18 28 18 H378 C386.8 18 394 25.2 394 34 V48 H12 V34 Z" fill="#F8FAFC" />
+                      <line x1="12" y1="48" x2="394" y2="48" stroke="#E2E8F0" strokeWidth="1" />
+                      <circle cx="30" cy="33" r="4.2" fill="#FF5F57" />
+                      <circle cx="44" cy="33" r="4.2" fill="#FEBC2E" />
+                      <circle cx="58" cy="33" r="4.2" fill="#28C840" />
+
+                      {/* Address Bar */}
+                      <rect x="86" y="24" width="218" height="18" rx="9" fill="#FFFFFF" stroke="#E2E8F0" strokeWidth="1" />
+                      <circle cx="97" cy="33" r="2.8" fill="#22C55E" />
+                      <text x="106" y="36.2" fill="#475569" fontSize="9.2" fontWeight="600" fontFamily="monospace">
+                        hiredesimarketer.com/ops
+                      </text>
+
+                      {/* Royal Navy App Sidebar */}
+                      <path d="M12 48 H114 V266 H28 C19.2 266 12 258.8 12 250 V48 Z" fill="url(#hdmSidebarGrad)" />
+                      <text x="24" y="72" fill="#FFC400" fontSize="10.5" fontWeight="800" fontFamily="monospace">
+                        HDM OPS
+                      </text>
+                      <text x="24" y="85" fill="#94A3B8" fontSize="8.5" fontWeight="600" fontFamily="system-ui, sans-serif">
+                        Embedded Dept.
+                      </text>
+
+                      {/* Interactive Sidebar Nav Items Syncing with State */}
+                      <g onClick={() => setHdmRole('web')} onMouseEnter={() => setHdmRole('web')} className="cursor-pointer">
+                        <rect
+                          x="20"
+                          y="100"
+                          width="86"
+                          height="24"
+                          rx="7"
+                          fill={hdmRole === 'web' ? '#FFFFFF' : 'transparent'}
+                          fillOpacity={hdmRole === 'web' ? '0.14' : '0'}
+                        />
+                        <circle cx="30" cy="112" r="3" fill={hdmRole === 'web' ? '#FFC400' : '#64748B'} />
+                        <text x="39" y="115" fill={hdmRole === 'web' ? '#FFFFFF' : '#CBD5E1'} fontSize="9" fontWeight="700" fontFamily="system-ui, sans-serif">
+                          Web &amp; Dev
+                        </text>
+                      </g>
+
+                      <g onClick={() => setHdmRole('squads')} onMouseEnter={() => setHdmRole('squads')} className="cursor-pointer">
+                        <rect
+                          x="20"
+                          y="128"
+                          width="86"
+                          height="24"
+                          rx="7"
+                          fill={hdmRole === 'squads' ? '#FFFFFF' : 'transparent'}
+                          fillOpacity={hdmRole === 'squads' ? '0.14' : '0'}
+                        />
+                        <circle cx="30" cy="140" r="3" fill={hdmRole === 'squads' ? '#00BCEB' : '#64748B'} />
+                        <text x="39" y="143" fill={hdmRole === 'squads' ? '#FFFFFF' : '#CBD5E1'} fontSize="9" fontWeight="700" fontFamily="system-ui, sans-serif">
+                          Squads 3·5·7
+                        </text>
+                      </g>
+
+                      <g onClick={() => setHdmRole('growth')} onMouseEnter={() => setHdmRole('growth')} className="cursor-pointer">
+                        <rect
+                          x="20"
+                          y="156"
+                          width="86"
+                          height="24"
+                          rx="7"
+                          fill={hdmRole === 'growth' ? '#FFFFFF' : 'transparent'}
+                          fillOpacity={hdmRole === 'growth' ? '0.14' : '0'}
+                        />
+                        <circle cx="30" cy="168" r="3" fill={hdmRole === 'growth' ? '#FF7900' : '#64748B'} />
+                        <text x="39" y="171" fill={hdmRole === 'growth' ? '#FFFFFF' : '#CBD5E1'} fontSize="9" fontWeight="700" fontFamily="system-ui, sans-serif">
+                          Growth Pack
+                        </text>
+                      </g>
+
+                      <g onClick={() => setHdmRole('hourly')} onMouseEnter={() => setHdmRole('hourly')} className="cursor-pointer">
+                        <rect
+                          x="20"
+                          y="184"
+                          width="86"
+                          height="24"
+                          rx="7"
+                          fill={hdmRole === 'hourly' ? '#FFFFFF' : 'transparent'}
+                          fillOpacity={hdmRole === 'hourly' ? '0.14' : '0'}
+                        />
+                        <circle cx="30" cy="196" r="3" fill={hdmRole === 'hourly' ? '#22C55E' : '#64748B'} />
+                        <text x="39" y="199" fill={hdmRole === 'hourly' ? '#FFFFFF' : '#CBD5E1'} fontSize="9" fontWeight="700" fontFamily="system-ui, sans-serif">
+                          Hourly $8+
+                        </text>
+                      </g>
+
+                      {/* Sidebar Bottom Status */}
+                      <rect x="20" y="228" width="86" height="24" rx="8" fill="#0F172A" fillOpacity="0.45" />
+                      <circle cx="31" cy="240" r="3" fill="#22C55E" />
+                      <text x="40" y="243" fill="#E2E8F0" fontSize="8.5" fontWeight="700" fontFamily="monospace">
+                        7-DAY LAUNCH
+                      </text>
+
+                      {/* Main App Canvas: Top KPI Row */}
+                      <rect x="128" y="62" width="80" height="44" rx="10" fill="#F8FAFC" stroke="#E2E8F0" strokeWidth="1" />
+                      <text x="137" y="79" fill="#64748B" fontSize="8" fontWeight="700" fontFamily="monospace">
+                        ACTIVE RATE
+                      </text>
+                      <text x="137" y="96" fill="#071B70" fontSize="13.5" fontWeight="800" fontFamily="system-ui, sans-serif">
+                        From $8/hr
+                      </text>
+
+                      <rect x="216" y="62" width="80" height="44" rx="10" fill="#F8FAFC" stroke="#E2E8F0" strokeWidth="1" />
+                      <text x="225" y="79" fill="#64748B" fontSize="8" fontWeight="700" fontFamily="monospace">
+                        SQUAD SYNC
+                      </text>
+                      <text x="225" y="96" fill="#FF7900" fontSize="13.5" fontWeight="800" fontFamily="system-ui, sans-serif">
+                        15-Min SLA
+                      </text>
+
+                      <rect x="304" y="62" width="76" height="44" rx="10" fill="#EDF5FD" stroke="#087CCB" strokeOpacity="0.3" strokeWidth="1" />
+                      <text x="313" y="79" fill="#087CCB" fontSize="8" fontWeight="700" fontFamily="monospace">
+                        LOCK-IN
+                      </text>
+                      <text x="313" y="96" fill="#071B70" fontSize="13.5" fontWeight="800" fontFamily="system-ui, sans-serif">
+                        Flexible
+                      </text>
+
+                      {/* Main App Canvas: Realistic Velocity Area Chart */}
+                      <rect x="128" y="116" width="252" height="98" rx="12" fill="#FFFFFF" stroke="#E2E8F0" strokeWidth="1" />
+                      <text x="140" y="133" fill="#071B70" fontSize="9.5" fontWeight="800" fontFamily="system-ui, sans-serif">
+                        Cross-Border Campaign Output
+                      </text>
+                      <text x="368" y="133" textAnchor="end" fill="#16A34A" fontSize="8.5" fontWeight="800" fontFamily="monospace">
+                        +42% VELOCITY
+                      </text>
+
+                      {/* Grid hairlines */}
+                      <line x1="140" y1="154" x2="368" y2="154" stroke="#F1F5F9" strokeWidth="1" />
+                      <line x1="140" y1="176" x2="368" y2="176" stroke="#F1F5F9" strokeWidth="1" />
+                      <line x1="140" y1="198" x2="368" y2="198" stroke="#F1F5F9" strokeWidth="1" />
+
+                      {/* Area Gradient Under Curve */}
                       <path
-                        d="M126 52 C210 14, 290 14, 342 36"
-                        stroke="url(#hdmArcWarm)"
-                        strokeWidth="2.2"
-                        strokeDasharray="8 12"
-                        className="animate-beam-flow"
+                        d="M140 198 L140 190 C176 188, 206 174, 240 168 C274 162, 310 144, 368 139 L368 198 Z"
+                        fill="url(#hdmChartFill)"
                       />
-
-                      <path d="M132 66 L342 66" stroke="#E2E8F0" strokeWidth="1.6" />
                       <path
-                        d="M132 66 L342 66"
-                        stroke="#087CCB"
-                        strokeWidth="2.2"
-                        strokeDasharray="8 12"
-                        className="animate-beam-flow"
+                        d="M140 190 C176 188, 206 174, 240 168 C274 162, 310 144, 368 139"
+                        stroke="#FF7900"
+                        strokeWidth="2.4"
+                        strokeLinecap="round"
                       />
-
-                      <path d="M126 80 C210 116, 290 116, 342 96" stroke="#E2E8F0" strokeWidth="1.6" />
-                      <path
-                        d="M126 80 C210 116, 290 116, 342 96"
-                        stroke="#FFC400"
-                        strokeWidth="2.2"
-                        strokeDasharray="8 12"
-                        className="animate-beam-flow"
-                      />
-
-                      <circle r="3.2" fill="#FF7900">
-                        <animateMotion dur="1.9s" repeatCount="indefinite" path="M126 52 C210 14, 290 14, 342 36" />
+                      <circle r="4" fill="#FF7900" stroke="#FFFFFF" strokeWidth="1.5">
+                        <animateMotion
+                          dur="3.2s"
+                          repeatCount="indefinite"
+                          path="M140 190 C176 188, 206 174, 240 168 C274 162, 310 144, 368 139"
+                        />
                       </circle>
-                      <circle r="3.2" fill="#00BCEB">
-                        <animateMotion dur="2.1s" repeatCount="indefinite" path="M132 66 L342 66" />
-                      </circle>
-                      <circle r="3.2" fill="#FFC400">
-                        <animateMotion dur="2s" repeatCount="indefinite" path="M126 80 C210 116, 290 116, 342 96" />
-                      </circle>
-                    </svg>
 
-                    <div className="relative z-10 flex flex-col sm:flex-row items-center justify-between gap-5">
-                      {/* Left: HDM Precision Orbit Hub */}
-                      <div className="flex items-center gap-4 shrink-0">
-                        <div className="relative flex items-center justify-center w-28 h-28">
-                          <svg viewBox="0 0 112 112" className="absolute inset-0 w-full h-full pointer-events-none" fill="none">
-                            <circle cx="56" cy="56" r="52" stroke="#FF7900" strokeOpacity="0.28" strokeWidth="1.2" className="animate-beacon-ripple" />
-                            <g className="animate-orbit-slow">
-                              <circle cx="56" cy="56" r="46" stroke="#CBD5E1" strokeWidth="1.2" strokeDasharray="6 6" />
-                              <circle cx="56" cy="10" r="3" fill="#087CCB" />
-                              <circle cx="102" cy="56" r="3" fill="#FF7900" />
-                              <circle cx="56" cy="102" r="3" fill="#00BCEB" />
-                              <circle cx="10" cy="56" r="3" fill="#FFC400" />
-                            </g>
-                          </svg>
+                      {/* Bottom Specialist Roster Avatars inside App */}
+                      <circle cx="144" cy="238" r="11" fill="#071B70" />
+                      <text x="144" y="241" textAnchor="middle" fill="#FFC400" fontSize="8" fontWeight="800" fontFamily="monospace">WD</text>
+                      <circle cx="164" cy="238" r="11" fill="#087CCB" stroke="#FFFFFF" strokeWidth="1.5" />
+                      <text x="164" y="241" textAnchor="middle" fill="#FFFFFF" fontSize="8" fontWeight="800" fontFamily="monospace">SEO</text>
+                      <circle cx="184" cy="238" r="11" fill="#FF7900" stroke="#FFFFFF" strokeWidth="1.5" />
+                      <text x="184" y="241" textAnchor="middle" fill="#FFFFFF" fontSize="8" fontWeight="800" fontFamily="monospace">ADS</text>
+                      <text x="204" y="241" fill="#475569" fontSize="9.2" fontWeight="600" fontFamily="system-ui, sans-serif">
+                        Dedicated Slack Squad Active
+                      </text>
+                    </g>
 
-                          <div className="relative w-[76px] h-[76px] rounded-full bg-linear-to-br from-[#1238B8] via-[#071B70] to-[#040D3B] shadow-[0_16px_32px_-10px_rgba(7,27,112,0.5)] border border-[#FFC400]/50 flex flex-col items-center justify-center text-center">
-                            <span className="font-mono-tag text-[9.5px] font-extrabold tracking-widest text-[#FFC400]">
-                              HDM
-                            </span>
-                            <span className="font-display font-extrabold text-[11px] tracking-wide text-white leading-tight mt-0.5">
-                              SQUAD
-                            </span>
-                          </div>
-                        </div>
+                    {/* FLOATING SLACK CHANNEL OVERLAY CARD */}
+                    <g filter="url(#hdmFloatShadow)">
+                      <rect x="242" y="216" width="166" height="74" rx="13" fill="#071B70" stroke="#1E3A8A" strokeWidth="1" />
+                      <circle cx="258" cy="235" r="4" fill="#22C55E" />
+                      <text x="268" y="238" fill="#FFFFFF" fontSize="9.5" fontWeight="800" fontFamily="system-ui, sans-serif">
+                        #growth-squad
+                      </text>
+                      <rect x="364" y="227" width="34" height="14" rx="7" fill="#22C55E" fillOpacity="0.2" />
+                      <text x="381" y="236.5" textAnchor="middle" fill="#4ADE80" fontSize="7.5" fontWeight="800" fontFamily="monospace">
+                        LIVE
+                      </text>
+                      <rect x="254" y="250" width="142" height="10" rx="5" fill="#FFFFFF" fillOpacity="0.14" />
+                      <rect x="254" y="250" width="102" height="10" rx="5" fill="#FF7900" />
+                      <text x="254" y="276" fill="#CBD5E1" fontSize="8.5" fontWeight="600" fontFamily="monospace">
+                        Daily Standup • Shipped
+                      </text>
+                    </g>
 
-                        <div className="space-y-1">
-                          <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-white border border-[#FF7900]/40 shadow-xs">
-                            <Globe className="w-3 h-3 text-[#FF7900]" />
-                            <span className="font-mono-tag text-[9.5px] font-bold uppercase tracking-wider text-[#FF7900]">
-                              Global Hub
-                            </span>
-                          </div>
-                          <div className="font-display font-bold text-xs text-[#071B70]">
-                            Pre-Vetted Execution
-                          </div>
-                          <div className="font-mono-tag text-[10px] text-slate-500">
-                            7-Day Squad Launch
-                          </div>
-                        </div>
-                      </div>
+                    {/* ANCHORED DESTINATION MARKET HUBS (Right Column — Zero Floating Overlap) */}
+                    <g filter="url(#hdmFloatShadow)">
+                      <rect x="462" y="34" width="164" height="56" rx="14" fill="#FFFFFF" stroke="#E2E8F0" strokeWidth="1.2" />
+                      <circle cx="480" cy="62" r="5" fill="#FF7900" />
+                      <circle cx="480" cy="62" r="10" stroke="#FF7900" strokeOpacity="0.4" strokeWidth="1.2" className="animate-beacon-ripple" />
+                      <text x="496" y="57" fill="#071B70" fontSize="11.5" fontWeight="800" fontFamily="system-ui, sans-serif">
+                        USA Teams
+                      </text>
+                      <text x="496" y="72" fill="#FF7900" fontSize="8.8" fontWeight="700" fontFamily="monospace">
+                        EST • PST SYNC
+                      </text>
+                    </g>
 
-                      {/* Right: Destination Regions Grid */}
-                      <div className="grid grid-cols-3 sm:grid-cols-1 gap-2 w-full sm:w-[215px]">
-                        <div className="rounded-xl px-3 py-2 bg-white border border-slate-200/90 shadow-xs flex items-center justify-between gap-2">
-                          <div className="flex items-center gap-2 min-w-0">
-                            <span className="w-2 h-2 rounded-full bg-[#FF7900] shrink-0" />
-                            <span className="font-display font-bold text-xs text-[#071B70] truncate">USA</span>
-                          </div>
-                          <span className="font-mono-tag text-[9.5px] font-semibold text-[#FF7900] shrink-0">EST • PST</span>
-                        </div>
+                    <g filter="url(#hdmFloatShadow)">
+                      <rect x="462" y="120" width="164" height="56" rx="14" fill="#071B70" />
+                      <circle cx="480" cy="148" r="5" fill="#FFC400" />
+                      <circle cx="480" cy="148" r="10" stroke="#FFC400" strokeOpacity="0.55" strokeWidth="1.2" className="animate-beacon-ripple" style={{ animationDelay: '0.6s' }} />
+                      <text x="496" y="143" fill="#FFFFFF" fontSize="11.5" fontWeight="800" fontFamily="system-ui, sans-serif">
+                        Australia
+                      </text>
+                      <text x="496" y="158" fill="#FFC400" fontSize="8.8" fontWeight="700" fontFamily="monospace">
+                        AEST OVERLAP
+                      </text>
+                    </g>
 
-                        <div className="rounded-xl px-3 py-2 bg-[#071B70] text-white shadow-sm flex items-center justify-between gap-2">
-                          <div className="flex items-center gap-2 min-w-0">
-                            <span className="w-2 h-2 rounded-full bg-[#FFC400] shrink-0" />
-                            <span className="font-display font-bold text-xs truncate">Australia</span>
-                          </div>
-                          <span className="font-mono-tag text-[9.5px] font-semibold text-[#FFC400] shrink-0">AEST</span>
-                        </div>
+                    <g filter="url(#hdmFloatShadow)">
+                      <rect x="462" y="206" width="164" height="56" rx="14" fill="#FFFFFF" stroke="#E2E8F0" strokeWidth="1.2" />
+                      <circle cx="480" cy="234" r="5" fill="#087CCB" />
+                      <circle cx="480" cy="234" r="10" stroke="#087CCB" strokeOpacity="0.4" strokeWidth="1.2" className="animate-beacon-ripple" style={{ animationDelay: '1.2s' }} />
+                      <text x="496" y="229" fill="#071B70" fontSize="11.5" fontWeight="800" fontFamily="system-ui, sans-serif">
+                        Canada
+                      </text>
+                      <text x="496" y="244" fill="#087CCB" fontSize="8.8" fontWeight="700" fontFamily="monospace">
+                        EST • MST SYNC
+                      </text>
+                    </g>
+                  </svg>
 
-                        <div className="rounded-xl px-3 py-2 bg-white border border-slate-200/90 shadow-xs flex items-center justify-between gap-2">
-                          <div className="flex items-center gap-2 min-w-0">
-                            <span className="w-2 h-2 rounded-full bg-[#087CCB] shrink-0" />
-                            <span className="font-display font-bold text-xs text-[#071B70] truncate">Canada</span>
-                          </div>
-                          <span className="font-mono-tag text-[9.5px] font-semibold text-[#087CCB] shrink-0">EST • MST</span>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-
-                  {/* Interactive Delivery Architecture Strip (Animated Vector Conduit + Live Deliverable Preview) */}
-                  <div className="relative pt-3 border-t border-slate-200/90 space-y-3">
-                    {/* 4 Interactive Service & Model Tabs */}
+                  {/* Interactive Service & Model Tabs + Dynamic Deliverables */}
+                  <div className="space-y-2.5">
                     <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
                       {[
                         {
@@ -850,8 +1023,7 @@ export default function HomePage() {
                       })}
                     </div>
 
-                    {/* Dynamic Live Deliverable & Sync Lane */}
-                    <div className="relative rounded-2xl bg-white/95 border border-slate-200/90 px-4 py-3 shadow-xs flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                    <div className="rounded-2xl bg-white/95 border border-slate-200/90 px-4 py-2.5 shadow-xs flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
                       <div className="flex items-center gap-2.5 min-w-0">
                         <span className="px-2 py-0.5 rounded-md bg-[#071B70] text-[#FFC400] font-mono-tag text-[9.5px] font-bold tracking-wider uppercase shrink-0">
                           {activeHdmDetail.badge}
@@ -878,272 +1050,231 @@ export default function HomePage() {
               </div>
             </ScrollReveal>
 
-            {/* Chapter 02 — Marketing Copilot (60% Interactive Pipeline Left, 40% Text Right) */}
+            {/* Chapter 02 — Marketing Copilot (60% Realistic Interactive Growth Console Left, 40% Text Right) */}
             <ScrollReveal delay={80}>
               <div className="py-8 sm:py-12 grid grid-cols-1 lg:grid-cols-10 gap-8 lg:gap-12 items-center">
-                {/* 60% Interactive Growth Pipeline — Marketing Copilot */}
-                <div className="lg:col-span-6 order-2 lg:order-1 relative py-2 sm:py-4">
-                  {/* Desktop Connecting SVG Flow Streams Behind Crisp UI Nodes */}
+                {/* 60% Realistic Growth Command Console SVG — Marketing Copilot */}
+                <div className="lg:col-span-6 order-2 lg:order-1">
                   <svg
-                    viewBox="0 0 640 310"
-                    className="hidden sm:block absolute inset-0 w-full h-full pointer-events-none select-none"
-                    preserveAspectRatio="none"
+                    viewBox="0 0 640 315"
+                    className="w-full h-auto select-none"
                     fill="none"
-                    aria-hidden="true"
+                    role="img"
+                    aria-label="Marketing Copilot India Full-Stack Growth Command Console"
                   >
                     <defs>
-                      <linearGradient id="cpBeamBlue" x1="0%" y1="0%" x2="100%" y2="0%">
-                        <stop offset="0%" stopColor="#00BCEB" stopOpacity="0.35" />
-                        <stop offset="100%" stopColor="#087CCB" />
-                      </linearGradient>
-                      <linearGradient id="cpBeamGreen" x1="0%" y1="0%" x2="100%" y2="0%">
-                        <stop offset="0%" stopColor="#087CCB" />
-                        <stop offset="100%" stopColor="#25D366" />
-                      </linearGradient>
-                      <linearGradient id="cpBeamGold" x1="0%" y1="0%" x2="100%" y2="0%">
-                        <stop offset="0%" stopColor="#087CCB" />
-                        <stop offset="100%" stopColor="#FFC400" />
+                      <filter id="cpWinShadow" x="-8%" y="-8%" width="118%" height="126%">
+                        <feDropShadow dx="0" dy="14" stdDeviation="14" floodColor="#071B70" floodOpacity="0.11" />
+                      </filter>
+                      <filter id="cpFloatShadow" x="-12%" y="-12%" width="124%" height="132%">
+                        <feDropShadow dx="0" dy="8" stdDeviation="8" floodColor="#071B70" floodOpacity="0.12" />
+                      </filter>
+                      <linearGradient id="cpRoasArea" x1="0%" y1="0%" x2="0%" y2="100%">
+                        <stop offset="0%" stopColor="#087CCB" stopOpacity="0.28" />
+                        <stop offset="100%" stopColor="#087CCB" stopOpacity="0.01" />
                       </linearGradient>
                     </defs>
 
-                    {/* Subtle Meridian Guide */}
-                    <circle cx="304" cy="148" r="118" stroke="#E2E8F0" strokeOpacity="0.7" strokeWidth="1" strokeDasharray="3 6" />
+                    {/* Subtle Architectural Backdrop Arc */}
+                    <circle cx="320" cy="158" r="142" stroke="#E2E8F0" strokeOpacity="0.65" strokeWidth="1" strokeDasharray="3 6" />
 
-                    {/* Left Inputs -> Center Engine */}
-                    <path d="M168 88 C220 88, 222 148, 256 148" stroke="#E2E8F0" strokeWidth="2" />
-                    <path
-                      d="M168 88 C220 88, 222 148, 256 148"
-                      stroke="url(#cpBeamBlue)"
-                      strokeWidth={copilotNode === 'seo' ? '3' : '1.8'}
-                      strokeOpacity={copilotNode === 'seo' ? '1' : '0.45'}
-                      strokeDasharray="10 14"
-                      className="animate-beam-flow"
-                    />
-                    <path d="M168 208 C220 208, 222 148, 256 148" stroke="#E2E8F0" strokeWidth="2" />
-                    <path
-                      d="M168 208 C220 208, 222 148, 256 148"
-                      stroke="url(#cpBeamBlue)"
-                      strokeWidth={copilotNode === 'ads' ? '3' : '1.8'}
-                      strokeOpacity={copilotNode === 'ads' ? '1' : '0.45'}
-                      strokeDasharray="10 14"
-                      className="animate-beam-flow"
-                    />
+                    {/* MAIN BROWSER WORKSPACE MOCKUP */}
+                    <g filter="url(#cpWinShadow)">
+                      <rect x="26" y="16" width="564" height="260" rx="18" fill="#FFFFFF" stroke="#E2E8F0" strokeWidth="1.2" />
 
-                    {/* Center Engine -> Right Outcomes */}
-                    <path d="M352 142 C400 142, 404 52, 444 52" stroke="#E2E8F0" strokeWidth="2" />
-                    <path
-                      d="M352 142 C400 142, 404 52, 444 52"
-                      stroke="url(#cpBeamGreen)"
-                      strokeWidth={copilotNode === 'web' ? '3' : '1.6'}
-                      strokeOpacity={copilotNode === 'web' ? '1' : '0.45'}
-                      strokeDasharray="12 12"
-                      className="animate-beam-flow"
-                    />
-                    <path d="M352 148 L444 148" stroke="#E2E8F0" strokeWidth="2" />
-                    <path
-                      d="M352 148 L444 148"
-                      stroke="url(#cpBeamBlue)"
-                      strokeWidth={copilotNode === 'social' ? '3' : '1.6'}
-                      strokeOpacity={copilotNode === 'social' ? '1' : '0.45'}
-                      strokeDasharray="12 12"
-                      className="animate-beam-flow"
-                    />
-                    <path d="M352 154 C400 154, 404 246, 444 246" stroke="#E2E8F0" strokeWidth="2" />
-                    <path
-                      d="M352 154 C400 154, 404 246, 444 246"
-                      stroke="url(#cpBeamGold)"
-                      strokeWidth={copilotNode === 'ads' ? '2.8' : '2'}
-                      strokeDasharray="12 12"
-                      className="animate-beam-flow"
-                    />
+                      {/* Browser Chrome Top Bar */}
+                      <path d="M26 34 C26 24.1 34.1 16 44 16 H572 C581.9 16 590 24.1 590 34 V48 H26 V34 Z" fill="#F8FAFC" />
+                      <line x1="26" y1="48" x2="590" y2="48" stroke="#E2E8F0" strokeWidth="1" />
+                      <circle cx="46" cy="32" r="4.2" fill="#FF5F57" />
+                      <circle cx="60" cy="32" r="4.2" fill="#FEBC2E" />
+                      <circle cx="74" cy="32" r="4.2" fill="#28C840" />
 
-                    {/* Live Traveling Data Pulses */}
-                    <circle r="3.5" fill="#00BCEB" opacity={copilotNode === 'seo' ? 1 : 0.45}>
-                      <animateMotion dur="1.7s" repeatCount="indefinite" path="M168 88 C220 88, 222 148, 256 148" />
-                    </circle>
-                    <circle r="3.5" fill="#087CCB" opacity={copilotNode === 'ads' ? 1 : 0.45}>
-                      <animateMotion dur="1.8s" repeatCount="indefinite" path="M168 208 C220 208, 222 148, 256 148" />
-                    </circle>
-                    <circle r="3.5" fill="#25D366" opacity={copilotNode === 'web' ? 1 : 0.4}>
-                      <animateMotion dur="1.6s" repeatCount="indefinite" path="M352 142 C400 142, 404 52, 444 52" />
-                    </circle>
-                    <circle r="3.5" fill="#087CCB" opacity={copilotNode === 'social' ? 1 : 0.4}>
-                      <animateMotion dur="1.5s" repeatCount="indefinite" path="M352 148 L444 148" />
-                    </circle>
-                    <circle r="3.5" fill="#FFC400" opacity="0.9">
-                      <animateMotion dur="1.9s" repeatCount="indefinite" path="M352 154 C400 154, 404 246, 444 246" />
-                    </circle>
-                  </svg>
+                      {/* URL Bar */}
+                      <rect x="128" y="23" width="290" height="19" rx="9.5" fill="#FFFFFF" stroke="#E2E8F0" strokeWidth="1" />
+                      <circle cx="140" cy="32.5" r="3" fill="#25D366" />
+                      <text x="150" y="36" fill="#475569" fontSize="9.5" fontWeight="600" fontFamily="monospace">
+                        marketingcopilot.in • India Market Command
+                      </text>
 
-                  {/* Crisp Interactive HTML Layer */}
-                  <div className="relative z-10 grid grid-cols-1 sm:grid-cols-[1fr_auto_1.22fr] gap-4 sm:gap-3.5 items-center min-h-[290px]">
-                    {/* Left: Search & Paid Demand Services */}
-                    <div className="grid grid-cols-2 sm:grid-cols-1 gap-3">
-                      <button
-                        type="button"
+                      {/* Header Market Pill */}
+                      <rect x="466" y="23" width="110" height="19" rx="9.5" fill="#EDF5FD" stroke="#087CCB" strokeOpacity="0.3" strokeWidth="1" />
+                      <circle cx="478" cy="32.5" r="2.8" fill="#087CCB" />
+                      <text x="486" y="35.8" fill="#071B70" fontSize="8.5" fontWeight="800" fontFamily="monospace">
+                        10 PRACTICES
+                      </text>
+
+                      {/* INTERACTIVE PANEL 1: SEO & Local Maps (Google #1 Card) */}
+                      <g
                         onClick={() => setCopilotNode('seo')}
                         onMouseEnter={() => setCopilotNode('seo')}
-                        className={`text-left rounded-2xl p-3.5 transition-all duration-200 cursor-pointer border backdrop-blur-sm ${
-                          copilotNode === 'seo'
-                            ? 'bg-[#EDF5FD]/95 border-[#00BCEB] shadow-[0_12px_28px_-10px_rgba(0,188,235,0.28)] -translate-y-0.5'
-                            : 'bg-white/95 border-slate-200/90 shadow-xs hover:border-[#00BCEB]/50'
-                        }`}
+                        className="cursor-pointer"
                       >
-                        <div className="flex items-center justify-between gap-2 mb-1.5">
-                          <span className="font-display font-bold text-xs sm:text-[13px] text-[#071B70]">
-                            SEO &amp; Local Maps
-                          </span>
-                          <span className="relative flex h-2.5 w-2.5 shrink-0">
-                            <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#00BCEB] opacity-75" />
-                            <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-[#00BCEB]" />
-                          </span>
-                        </div>
-                        <p className="font-mono-tag text-[10px] font-semibold uppercase tracking-wider text-slate-500">
-                          Rank #1 in India
-                        </p>
-                      </button>
+                        <rect
+                          x="44"
+                          y="64"
+                          width="254"
+                          height="92"
+                          rx="13"
+                          fill={copilotNode === 'seo' ? '#EDF5FD' : '#F8FAFC'}
+                          stroke={copilotNode === 'seo' ? '#087CCB' : '#E2E8F0'}
+                          strokeWidth={copilotNode === 'seo' ? '1.8' : '1.1'}
+                        />
+                        <rect x="58" y="77" width="66" height="16" rx="8" fill="#087CCB" fillOpacity="0.14" />
+                        <text x="91" y="88" textAnchor="middle" fill="#087CCB" fontSize="8" fontWeight="800" fontFamily="monospace">
+                          GOOGLE #1
+                        </text>
+                        <text x="284" y="88" textAnchor="end" fill="#16A34A" fontSize="8.5" fontWeight="800" fontFamily="monospace">
+                          3-PACK LIVE
+                        </text>
+                        <text x="58" y="110" fill="#071B70" fontSize="12" fontWeight="800" fontFamily="system-ui, sans-serif">
+                          SEO &amp; Local Maps
+                        </text>
+                        <text x="58" y="125" fill="#64748B" fontSize="9.2" fontWeight="500" fontFamily="system-ui, sans-serif">
+                          Pan-India High-Intent Search Authority
+                        </text>
+                        {/* Organic Rank Spark Bars */}
+                        <rect x="58" y="138" width="42" height="5" rx="2.5" fill="#CBD5E1" />
+                        <rect x="106" y="138" width="68" height="5" rx="2.5" fill="#00BCEB" />
+                        <rect x="180" y="138" width="96" height="5" rx="2.5" fill="#087CCB" />
+                      </g>
 
-                      <button
-                        type="button"
-                        onClick={() => setCopilotNode('ads')}
-                        onMouseEnter={() => setCopilotNode('ads')}
-                        className={`text-left rounded-2xl p-3.5 transition-all duration-200 cursor-pointer border backdrop-blur-sm ${
-                          copilotNode === 'ads'
-                            ? 'bg-[#EDF5FD]/95 border-[#087CCB] shadow-[0_12px_28px_-10px_rgba(8,124,203,0.28)] -translate-y-0.5'
-                            : 'bg-white/95 border-slate-200/90 shadow-xs hover:border-[#087CCB]/50'
-                        }`}
-                      >
-                        <div className="flex items-center justify-between gap-2 mb-1.5">
-                          <span className="font-display font-bold text-xs sm:text-[13px] text-[#071B70]">
-                            Google &amp; Meta Ads
-                          </span>
-                          <div className="flex items-end gap-0.5 h-3.5 shrink-0">
-                            <span className="w-1 h-2 rounded-full bg-[#087CCB] animate-bar-pulse" />
-                            <span className="w-1 h-3.5 rounded-full bg-[#00BCEB] animate-bar-pulse" style={{ animationDelay: '0.25s' }} />
-                            <span className="w-1 h-2.5 rounded-full bg-[#087CCB] animate-bar-pulse" style={{ animationDelay: '0.5s' }} />
-                            <span className="w-1 h-3.5 rounded-full bg-[#FFC400] animate-bar-pulse" style={{ animationDelay: '0.75s' }} />
-                          </div>
-                        </div>
-                        <p className="font-mono-tag text-[10px] font-semibold uppercase tracking-wider text-slate-500">
-                          CAPI • Amazon PPC
-                        </p>
-                      </button>
-                    </div>
-
-                    {/* Center: COPILOT Core */}
-                    <div className="flex flex-col items-center justify-center py-2 px-1">
-                      <div className="relative flex items-center justify-center w-36 h-36">
-                        <svg viewBox="0 0 144 144" className="absolute inset-0 w-full h-full pointer-events-none" fill="none">
-                          <circle
-                            cx="72"
-                            cy="72"
-                            r="68"
-                            stroke="#087CCB"
-                            strokeOpacity="0.28"
-                            strokeWidth="1.2"
-                            strokeDasharray="14 8 4 8"
-                            className="animate-orbit-slow"
-                          />
-                          <circle
-                            cx="72"
-                            cy="72"
-                            r="58"
-                            stroke="#FFC400"
-                            strokeOpacity="0.72"
-                            strokeWidth="2"
-                            strokeDasharray="24 44 12 44"
-                            strokeLinecap="round"
-                            className="animate-orbit-reverse"
-                          />
-                        </svg>
-
-                        <div className="relative w-[94px] h-[94px] rounded-full bg-linear-to-br from-[#1238B8] via-[#071B70] to-[#040D3B] shadow-[0_18px_36px_-10px_rgba(7,27,112,0.5)] border border-[#00BCEB]/30 flex flex-col items-center justify-center text-center">
-                          <Sparkles className="w-3.5 h-3.5 text-[#FFC400] mb-0.5" />
-                          <span className="font-display font-extrabold text-xs tracking-wider text-white leading-tight">
-                            COPILOT
-                          </span>
-                          <span className="font-mono-tag text-[9.5px] font-bold text-[#00BCEB] mt-0.5 tabular-nums">
-                            10 Practices
-                          </span>
-                        </div>
-                      </div>
-
-                      <div className="mt-1 inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white border border-[#087CCB]/35 shadow-xs whitespace-nowrap">
-                        <span className="w-1.5 h-1.5 rounded-full bg-[#25D366]" />
-                        <span className="font-mono-tag text-[10px] font-bold uppercase tracking-wider text-[#071B70]">
-                          India Market
-                        </span>
-                      </div>
-                    </div>
-
-                    {/* Right: Engineering, Social & Commerce Scale Services */}
-                    <div className="space-y-3">
-                      <button
-                        type="button"
+                      {/* INTERACTIVE PANEL 2: Website Development (<0.9s Next.js Speed Meter) */}
+                      <g
                         onClick={() => setCopilotNode('web')}
                         onMouseEnter={() => setCopilotNode('web')}
-                        className={`w-full text-left rounded-2xl p-3.5 transition-all duration-200 cursor-pointer border backdrop-blur-sm ${
-                          copilotNode === 'web'
-                            ? 'bg-[#ECFDF5]/95 border-[#25D366] shadow-[0_12px_28px_-10px_rgba(37,211,102,0.3)] -translate-y-0.5'
-                            : 'bg-white/95 border-[#25D366]/40 shadow-xs hover:border-[#25D366]'
-                        }`}
+                        className="cursor-pointer"
                       >
-                        <div className="flex items-center justify-between gap-2 mb-1">
-                          <span className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full bg-[#25D366]/15 text-[#15803D] font-mono-tag text-[9.5px] font-bold uppercase tracking-wider">
-                            Next.js 15
-                          </span>
-                          <Code2 className="w-3.5 h-3.5 text-[#16A34A] shrink-0" />
-                        </div>
-                        <div className="font-display font-bold text-xs sm:text-[13px] text-[#071B70]">
-                          Website Development
-                        </div>
-                        <p className="text-[11px] text-slate-500 mt-0.5">
-                          &lt;0.9s Web Engineering SLA
-                        </p>
-                      </button>
+                        <rect
+                          x="312"
+                          y="64"
+                          width="260"
+                          height="92"
+                          rx="13"
+                          fill={copilotNode === 'web' ? '#ECFDF5' : '#F8FAFC'}
+                          stroke={copilotNode === 'web' ? '#25D366' : '#E2E8F0'}
+                          strokeWidth={copilotNode === 'web' ? '1.8' : '1.1'}
+                        />
+                        {/* Realistic Core Web Vitals Ring */}
+                        <circle cx="352" cy="110" r="24" stroke="#E2E8F0" strokeWidth="5" />
+                        <circle
+                          cx="352"
+                          cy="110"
+                          r="24"
+                          stroke="#16A34A"
+                          strokeWidth="5"
+                          strokeDasharray="138 151"
+                          strokeLinecap="round"
+                        />
+                        <text x="352" y="114" textAnchor="middle" fill="#071B70" fontSize="11.5" fontWeight="800" fontFamily="system-ui, sans-serif">
+                          99+
+                        </text>
 
-                      <button
-                        type="button"
+                        <rect x="392" y="77" width="66" height="16" rx="8" fill="#25D366" fillOpacity="0.16" />
+                        <text x="425" y="88" textAnchor="middle" fill="#15803D" fontSize="8" fontWeight="800" fontFamily="monospace">
+                          NEXT.JS 15
+                        </text>
+                        <text x="392" y="111" fill="#071B70" fontSize="12" fontWeight="800" fontFamily="system-ui, sans-serif">
+                          Website Development
+                        </text>
+                        <text x="392" y="126" fill="#64748B" fontSize="9.2" fontWeight="500" fontFamily="system-ui, sans-serif">
+                          &lt;0.9s Engineering SLA • CRO
+                        </text>
+                      </g>
+
+                      {/* INTERACTIVE PANEL 3: Google, Meta & Amazon Ads Area Chart */}
+                      <g
+                        onClick={() => setCopilotNode('ads')}
+                        onMouseEnter={() => setCopilotNode('ads')}
+                        className="cursor-pointer"
+                      >
+                        <rect
+                          x="44"
+                          y="168"
+                          width="336"
+                          height="92"
+                          rx="13"
+                          fill={copilotNode === 'ads' ? '#EDF5FD' : '#FFFFFF'}
+                          stroke={copilotNode === 'ads' ? '#087CCB' : '#E2E8F0'}
+                          strokeWidth={copilotNode === 'ads' ? '1.8' : '1.1'}
+                        />
+                        <text x="60" y="188" fill="#071B70" fontSize="11.5" fontWeight="800" fontFamily="system-ui, sans-serif">
+                          Google &amp; Meta Ads
+                        </text>
+                        <text x="60" y="202" fill="#64748B" fontSize="8.8" fontWeight="600" fontFamily="monospace">
+                          CAPI • LINKEDIN B2B • AMAZON PPC
+                        </text>
+
+                        <rect x="292" y="178" width="74" height="18" rx="9" fill="#071B70" />
+                        <text x="329" y="190" textAnchor="middle" fill="#FFC400" fontSize="8.5" fontWeight="800" fontFamily="monospace">
+                          6.8X ROAS
+                        </text>
+
+                        {/* Smooth ROAS Trajectory */}
+                        <path
+                          d="M60 248 L60 242 C110 239, 152 228, 200 222 C248 216, 300 202, 364 198 L364 248 Z"
+                          fill="url(#cpRoasArea)"
+                        />
+                        <path
+                          d="M60 242 C110 239, 152 228, 200 222 C248 216, 300 202, 364 198"
+                          stroke="#087CCB"
+                          strokeWidth="2.4"
+                          strokeLinecap="round"
+                        />
+                        <circle r="4" fill="#00BCEB" stroke="#071B70" strokeWidth="1.5">
+                          <animateMotion
+                            dur="2.8s"
+                            repeatCount="indefinite"
+                            path="M60 242 C110 239, 152 228, 200 222 C248 216, 300 202, 364 198"
+                          />
+                        </circle>
+                      </g>
+
+                      {/* INTERACTIVE PANEL 4: Social, Reels & Commerce Scale */}
+                      <g
                         onClick={() => setCopilotNode('social')}
                         onMouseEnter={() => setCopilotNode('social')}
-                        className={`w-full text-left rounded-2xl p-3.5 transition-all duration-200 cursor-pointer border backdrop-blur-sm ${
-                          copilotNode === 'social'
-                            ? 'bg-[#EDF5FD]/95 border-[#087CCB] shadow-[0_12px_28px_-10px_rgba(8,124,203,0.28)] -translate-y-0.5'
-                            : 'bg-white/95 border-[#087CCB]/35 shadow-xs hover:border-[#087CCB]'
-                        }`}
+                        className="cursor-pointer"
                       >
-                        <div className="flex items-center justify-between gap-2 mb-1">
-                          <span className="font-display font-bold text-xs sm:text-[13px] text-[#071B70]">
-                            Social &amp; LinkedIn B2B
-                          </span>
-                          <Share2 className="w-3.5 h-3.5 text-[#087CCB] shrink-0" />
-                        </div>
-                        <p className="text-[11px] text-slate-500 mb-2">Reels • Creative Branding</p>
-                        <div className="h-1.5 w-full rounded-full bg-slate-100 overflow-hidden">
-                          <div className="h-full w-4/5 rounded-full bg-linear-to-r from-[#087CCB] to-[#00BCEB]" />
-                        </div>
-                      </button>
+                        <rect
+                          x="392"
+                          y="168"
+                          width="180"
+                          height="92"
+                          rx="13"
+                          fill={copilotNode === 'social' ? '#0A248F' : '#071B70'}
+                          stroke={copilotNode === 'social' ? '#00BCEB' : '#071B70'}
+                          strokeWidth="1.6"
+                        />
+                        <text x="408" y="190" fill="#FFC400" fontSize="8.5" fontWeight="800" fontFamily="monospace">
+                          COMMERCE &amp; REELS
+                        </text>
+                        <text x="408" y="210" fill="#FFFFFF" fontSize="11.5" fontWeight="800" fontFamily="system-ui, sans-serif">
+                          50+ Indian Brands
+                        </text>
+                        <text x="408" y="225" fill="#94A3B8" fontSize="8.8" fontWeight="600" fontFamily="system-ui, sans-serif">
+                          D2C Scale &amp; Branding
+                        </text>
+                        {/* Equalizer Bars */}
+                        <rect x="408" y="238" width="7" height="11" rx="2" fill="#087CCB" className="animate-bar-pulse" />
+                        <rect x="419" y="233" width="7" height="16" rx="2" fill="#00BCEB" className="animate-bar-pulse" style={{ animationDelay: '0.25s' }} />
+                        <rect x="430" y="236" width="7" height="13" rx="2" fill="#087CCB" className="animate-bar-pulse" style={{ animationDelay: '0.5s' }} />
+                        <rect x="441" y="230" width="7" height="19" rx="2" fill="#FFC400" className="animate-bar-pulse" style={{ animationDelay: '0.75s' }} />
+                        <text x="458" y="246" fill="#00BCEB" fontSize="8.2" fontWeight="800" fontFamily="monospace">
+                          FULL-STACK
+                        </text>
+                      </g>
+                    </g>
 
-                      <div className="rounded-2xl p-3.5 bg-[#071B70] text-white shadow-[0_14px_30px_-10px_rgba(7,27,112,0.45)] flex items-center justify-between gap-3">
-                        <div className="min-w-0">
-                          <div className="flex items-center gap-1.5">
-                            <CheckCircle2 className="w-3.5 h-3.5 text-[#FFC400] shrink-0" />
-                            <span className="font-display font-bold text-xs sm:text-[13px] whitespace-nowrap">
-                              D2C &amp; Amazon Scale
-                            </span>
-                          </div>
-                          <p className="font-mono-tag text-[10px] text-[#00BCEB] font-semibold mt-0.5">
-                            6.8X Peak ROAS • 50+ Brands
-                          </p>
-                        </div>
-                        <div className="flex items-end gap-1 h-5 shrink-0">
-                          <span className="w-1.5 h-2.5 rounded-sm bg-[#087CCB]" />
-                          <span className="w-1.5 h-3.5 rounded-sm bg-[#00BCEB]" />
-                          <span className="w-1.5 h-5 rounded-sm bg-[#FFC400]" />
-                        </div>
-                      </div>
-                    </div>
-                  </div>
+                    {/* FLOATING INDIA MARKET BADGE */}
+                    <g filter="url(#cpFloatShadow)">
+                      <rect x="462" y="256" width="150" height="36" rx="18" fill="#FFFFFF" stroke="#087CCB" strokeOpacity="0.4" strokeWidth="1.2" />
+                      <circle cx="481" cy="274" r="4.5" fill="#25D366" />
+                      <circle cx="481" cy="274" r="9" stroke="#25D366" strokeOpacity="0.4" strokeWidth="1.2" className="animate-beacon-ripple" />
+                      <text x="494" y="277.5" fill="#071B70" fontSize="10" fontWeight="800" fontFamily="monospace">
+                        INDIA MARKET
+                      </text>
+                    </g>
+                  </svg>
                 </div>
 
                 {/* 40% Copy Column */}
