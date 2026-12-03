@@ -406,6 +406,128 @@
   50% { opacity: 1; transform: scale(1.05); }
 }
 
+@keyframes dashFlow {
+  to {
+    stroke-dashoffset: -24;
+  }
+}
+
+@keyframes beamFlow {
+  to {
+    stroke-dashoffset: -48;
+  }
+}
+
+@keyframes orbitSlow {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes orbitReverse {
+  from {
+    transform: rotate(360deg);
+  }
+  to {
+    transform: rotate(0deg);
+  }
+}
+
+@keyframes ringPulse {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 0.45;
+  }
+  50% {
+    transform: scale(1.08);
+    opacity: 0.85;
+  }
+}
+
+@keyframes beaconRipple {
+  0% {
+    transform: scale(0.85);
+    opacity: 0.75;
+  }
+  100% {
+    transform: scale(1.75);
+    opacity: 0;
+  }
+}
+
+@keyframes typingDot {
+  0%, 80%, 100% {
+    transform: translateY(0);
+    opacity: 0.45;
+  }
+  40% {
+    transform: translateY(-3px);
+    opacity: 1;
+  }
+}
+
+@keyframes barPulse {
+  0%, 100% {
+    transform: scaleY(0.62);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+}
+
+.animate-dash-flow {
+  animation: dashFlow 1.4s linear infinite;
+}
+
+.animate-beam-flow {
+  animation: beamFlow 1.6s linear infinite;
+}
+
+.animate-orbit-slow {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: orbitSlow 18s linear infinite;
+}
+
+.animate-orbit-reverse {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: orbitReverse 14s linear infinite;
+}
+
+.animate-ring-pulse {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: ringPulse 3s ease-in-out infinite;
+}
+
+.animate-beacon-ripple {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: beaconRipple 2.4s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
+.animate-typing-dot-1 {
+  animation: typingDot 1.3s ease-in-out infinite;
+}
+
+.animate-typing-dot-2 {
+  animation: typingDot 1.3s ease-in-out 0.18s infinite;
+}
+
+.animate-typing-dot-3 {
+  animation: typingDot 1.3s ease-in-out 0.36s infinite;
+}
+
+.animate-bar-pulse {
+  transform-box: fill-box;
+  transform-origin: bottom;
+  animation: barPulse 1.8s ease-in-out infinite;
+}
+
 .animate-float {
   animation: float 5s ease-in-out infinite;
 }
@@ -433,25 +555,29 @@
   animation: pulseGlow 3s ease-in-out infinite;
 }
 
-/* Tactile Dimensional Card Surface (Refined Modern Skeuomorphism) */
+/* Tactile Dimensional Card Surface (Refined Editorial Craft) */
 .card-tactile {
   background: linear-gradient(180deg, #FFFFFF 0%, #FAFBFD 100%);
   border-radius: 1.125rem;
   border: 1px solid rgba(203, 213, 225, 0.85);
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.95),
-    0 2px 4px rgba(15, 23, 42, 0.03),
-    0 12px 28px -8px rgba(7, 27, 112, 0.08);
-  transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.28s ease, border-color 0.28s ease;
+    0 1px 3px rgba(15, 23, 42, 0.03),
+    0 8px 24px -8px rgba(7, 27, 112, 0.06);
+  transition: transform 0.24s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.24s ease, border-color 0.24s ease;
 }
 
 .card-tactile:hover {
-  transform: translateY(-4px);
-  border-color: rgba(8, 124, 203, 0.45);
+  transform: translateY(-3px);
+  border-color: rgba(8, 124, 203, 0.4);
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 1),
     0 4px 10px rgba(15, 23, 42, 0.04),
-    0 20px 38px -10px rgba(8, 124, 203, 0.16);
+    0 18px 36px -10px rgba(8, 124, 203, 0.14);
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
 }
 
 /* A. Editorial Card (Case Studies, Insights — No heavy box, clean image & typography focus) */

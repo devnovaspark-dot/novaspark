@@ -1,43 +1,48 @@
 import Link from 'next/link';
 import Image from 'next/image';
-import { ArrowRight, Mail, Phone, MapPin, ShieldCheck } from 'lucide-react';
+import { ArrowRight, ArrowUpRight, Mail, Phone, MapPin, ShieldCheck } from 'lucide-react';
 
 export default function Footer() {
   return (
-    <footer className="bg-gradient-to-b from-[#0F172A] via-[#0B0F19] to-[#030712] text-white pt-16 pb-10 border-t border-white/10 relative overflow-hidden">
-      {/* Subtle ambient lighting */}
-      <div className="absolute top-0 inset-x-0 h-px bg-gradient-to-r from-transparent via-[#00BCEB]/40 to-transparent" />
-      <div className="absolute top-0 left-1/4 w-96 h-96 bg-[#087CCB]/12 rounded-full blur-3xl pointer-events-none" />
-      <div className="absolute bottom-0 right-1/4 w-96 h-96 bg-[#00BCEB]/10 rounded-full blur-3xl pointer-events-none" />
+    <footer className="bg-gradient-to-b from-[#061248] via-[#040B2E] to-[#020617] text-white pt-10 pb-6 sm:pt-14 sm:pb-8 border-t border-white/10 relative overflow-hidden">
+      {/* Subtle Centered Top Hairline Accent */}
+      <div className="absolute top-0 inset-x-0 h-px bg-gradient-to-r from-transparent via-[#00BCEB]/45 to-transparent pointer-events-none" />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 pb-12 border-b border-white/10">
-          {/* Brand Info */}
+        {/* Main 4-Column Directory (Uniform Top Alignment) */}
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-7 sm:gap-10 pb-8 sm:pb-12 border-b border-white/10 items-start">
+          {/* Column 1: Brand Identity */}
           <div className="lg:col-span-4 space-y-5">
             <Link
               href="/"
-              className="inline-block bg-white/95 rounded-xl px-3.5 py-2 shadow-lg ring-1 ring-white/20 hover:scale-[1.02] transition-transform"
+              className="inline-flex items-center bg-white rounded-xl px-4 py-2.5 shadow-[0_8px_24px_-6px_rgba(0,0,0,0.4)] ring-1 ring-white/20 hover:scale-[1.02] transition-transform"
             >
-              <div className="relative h-10 w-40">
+              <div className="relative h-9 w-36">
                 <Image
                   src="/images/logo.png"
                   alt="NovaSpark Digital Marketing Agency"
                   fill
+                  sizes="144px"
                   className="object-contain"
                 />
               </div>
             </Link>
 
-            <p className="text-slate-400 text-sm leading-relaxed max-w-sm">
-              Your Business, Our Strategy. We unify creative direction, algorithmic media, and full-funnel engineering to help 100+ businesses build enduring brands and measurable revenue growth.
-            </p>
+            <div className="space-y-2">
+              <div className="font-mono-tag text-[10px] font-semibold uppercase tracking-[0.16em] text-[#00BCEB]">
+                Your Business, Our Strategy
+              </div>
+              <p className="text-slate-300 text-sm leading-relaxed max-w-sm">
+                We unify creative direction, algorithmic paid acquisition, SEO/AEO, and Next.js engineering into one accountable growth system.
+              </p>
+            </div>
 
-            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/[0.06] border border-white/10 text-xs text-slate-300 backdrop-blur-sm">
-              <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
+            <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/[0.06] border border-white/10 text-xs text-slate-200">
+              <span className="w-2 h-2 rounded-full bg-emerald-400" />
               <span>Trusted by 100+ Businesses Across India</span>
             </div>
 
-            <div className="flex items-center gap-2.5 text-slate-400 pt-1">
+            <div className="flex items-center gap-2.5 text-slate-300 pt-0.5">
               {/* LinkedIn */}
               <a
                 href="https://linkedin.com"
@@ -94,35 +99,36 @@ export default function Footer() {
             </div>
           </div>
 
-          {/* Quick Links */}
+          {/* Column 2: Quick Links */}
           <div className="lg:col-span-2 space-y-4">
             <h4 className="font-mono-tag text-[11px] font-bold uppercase tracking-widest text-[#00BCEB]">
-              Quick Links
+              Company
             </h4>
-            <ul className="space-y-2.5 text-sm">
+            <ul className="space-y-3 text-sm">
               {[
                 { label: 'Home', href: '/' },
                 { label: 'About Us', href: '/about' },
                 { label: 'Our Services', href: '/services' },
-                { label: 'Case Studies & Results', href: '/case-studies' },
+                { label: 'Case Studies', href: '/case-studies' },
                 { label: 'Contact Us', href: '/contact' },
               ].map((item) => (
                 <li key={item.label}>
                   <Link
                     href={item.href}
-                    className="text-slate-300 hover:text-white transition-colors inline-flex items-center gap-1"
+                    className="text-slate-300 hover:text-[#FFC400] transition-colors inline-flex items-center gap-1 group"
                   >
                     <span>{item.label}</span>
+                    <ArrowUpRight className="w-3 h-3 opacity-0 -translate-x-1 group-hover:opacity-100 group-hover:translate-x-0 transition-all" />
                   </Link>
                 </li>
               ))}
             </ul>
           </div>
 
-          {/* Core Services */}
+          {/* Column 3: Core Services */}
           <div className="lg:col-span-3 space-y-4">
             <h4 className="font-mono-tag text-[11px] font-bold uppercase tracking-widest text-[#00BCEB]">
-              Our Core Services
+              Capabilities
             </h4>
             <ul className="space-y-2.5 text-sm">
               {[
@@ -136,10 +142,10 @@ export default function Footer() {
                 <li key={srv.href}>
                   <Link
                     href={srv.href}
-                    className="text-slate-300 hover:text-white transition-colors flex items-center justify-between group"
+                    className="text-slate-300 hover:text-white transition-colors flex items-center justify-between gap-2 group"
                   >
-                    <span>{srv.name}</span>
-                    <span className="text-[10px] text-slate-500 group-hover:text-[#FFC400] transition-colors">
+                    <span className="group-hover:text-[#FFC400] transition-colors">{srv.name}</span>
+                    <span className="font-mono-tag text-[10px] text-slate-400 bg-white/[0.04] border border-white/[0.06] px-2 py-0.5 rounded-md group-hover:text-[#00BCEB] group-hover:border-[#00BCEB]/30 transition-colors shrink-0">
                       {srv.tag}
                     </span>
                   </Link>
@@ -148,30 +154,30 @@ export default function Footer() {
             </ul>
           </div>
 
-          {/* Dark Glass Contact Card */}
+          {/* Column 4: Direct Studio Card */}
           <div className="lg:col-span-3">
-            <div className="rounded-2xl bg-white/[0.05] backdrop-blur-md border border-white/10 p-5 space-y-4 shadow-[0_18px_40px_-12px_rgba(0,0,0,0.5),inset_0_1px_0_rgba(255,255,255,0.08)]">
-              <div className="flex items-center justify-between border-b border-white/10 pb-2.5">
+            <div className="rounded-2xl bg-white/[0.04] border border-white/12 p-5 space-y-4 shadow-[0_20px_40px_-14px_rgba(0,0,0,0.55),inset_0_1px_0_rgba(255,255,255,0.08)]">
+              <div className="flex items-center justify-between border-b border-white/10 pb-3">
                 <h4 className="font-mono-tag text-[11px] font-bold uppercase tracking-widest text-[#00BCEB]">
-                  Contact Us
+                  Direct Studio Line
                 </h4>
-                <span className="text-[10px] font-semibold text-emerald-300 bg-emerald-500/15 border border-emerald-400/20 px-2 py-0.5 rounded-full">
-                  IST 9:30–7:00
+                <span className="text-[10px] font-semibold text-emerald-300 bg-emerald-500/15 border border-emerald-400/25 px-2 py-0.5 rounded-full">
+                  9:30–7:00 IST
                 </span>
               </div>
 
-              <div className="space-y-3 text-xs text-slate-300">
+              <div className="space-y-3 text-xs text-slate-200">
                 <div className="flex items-start gap-2.5">
                   <MapPin className="w-4 h-4 text-[#FFC400] shrink-0 mt-0.5" />
-                  <span className="leading-relaxed">
+                  <span className="leading-relaxed text-slate-300">
                     Bhubaneswar, 751015, Odisha, India
                   </span>
                 </div>
-                <a href="tel:+918280788689" className="flex items-center gap-2.5 hover:text-white transition-colors">
+                <a href="tel:+918280788689" className="flex items-center gap-2.5 hover:text-[#FFC400] transition-colors">
                   <Phone className="w-4 h-4 text-[#00BCEB] shrink-0" />
-                  <span>+91 8280788689</span>
+                  <span className="font-medium">+91 82807 88689</span>
                 </a>
-                <a href="mailto:novasparkdmagency@gmail.com" className="flex items-center gap-2.5 hover:text-white transition-colors truncate">
+                <a href="mailto:novasparkdmagency@gmail.com" className="flex items-center gap-2.5 hover:text-[#FFC400] transition-colors min-w-0">
                   <Mail className="w-4 h-4 text-[#00BCEB] shrink-0" />
                   <span className="truncate">novasparkdmagency@gmail.com</span>
                 </a>
@@ -179,7 +185,7 @@ export default function Footer() {
 
               <Link
                 href="/contact"
-                className="w-full py-2.5 px-4 rounded-xl bg-gradient-to-r from-[#087CCB] to-[#00BCEB] hover:from-[#FFC400] hover:to-[#FF7900] hover:text-[#071B70] text-white text-xs font-bold tracking-wider uppercase flex items-center justify-center gap-1.5 shadow-md hover:shadow-lg transition-all duration-200"
+                className="w-full h-10 px-4 rounded-xl bg-[#FFC400] hover:bg-[#FFD338] text-[#071B70] text-xs font-bold tracking-wide flex items-center justify-center gap-2 shadow-md transition-colors"
               >
                 <span>Get a Free Audit</span>
                 <ArrowRight className="w-3.5 h-3.5" />
@@ -188,10 +194,39 @@ export default function Footer() {
           </div>
         </div>
 
-        {/* Bottom Bar */}
-        <div className="pt-7 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-400">
-          <p>© {new Date().getFullYear()} NovaSpark Digital Marketing Agency | All Rights Reserved.</p>
-          <div className="flex items-center gap-6">
+        {/* Our Ventures Strip */}
+        <div className="py-5 border-b border-white/10 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs">
+          <span className="font-mono-tag text-[10px] font-bold uppercase tracking-widest text-[#00BCEB]">
+            Our Business Verticals
+          </span>
+          <div className="flex flex-wrap items-center gap-x-6 gap-y-2">
+            <a
+              href="https://marketingcopilot.in/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1.5 text-slate-200 hover:text-[#FFC400] transition-colors group"
+            >
+              <span className="font-semibold">Marketing Copilot</span>
+              <span className="font-mono-tag text-[10px] text-slate-400">• India Market</span>
+              <ArrowUpRight className="w-3.5 h-3.5 text-[#00BCEB] group-hover:text-[#FFC400]" />
+            </a>
+            <a
+              href="https://www.hiredesimarketer.com/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1.5 text-slate-200 hover:text-[#FFC400] transition-colors group"
+            >
+              <span className="font-semibold">Hire Desi Marketer (HDM)</span>
+              <span className="font-mono-tag text-[10px] text-slate-400">• USA, Australia &amp; Canada</span>
+              <ArrowUpRight className="w-3.5 h-3.5 text-[#FF7900] group-hover:text-[#FFC400]" />
+            </a>
+          </div>
+        </div>
+
+        {/* Bottom Legal & System Bar */}
+        <div className="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-400">
+          <p>© {new Date().getFullYear()} NovaSpark Digital Marketing Agency. All Rights Reserved.</p>
+          <div className="flex flex-wrap items-center gap-5 sm:gap-6">
             <Link href="/about" className="hover:text-white transition-colors">
               Privacy Policy
             </Link>
@@ -200,7 +235,7 @@ export default function Footer() {
             </Link>
             <Link
               href="/admin"
-              className="flex items-center gap-1.5 text-slate-500 hover:text-[#00BCEB] transition-colors"
+              className="inline-flex items-center gap-1.5 text-slate-400 hover:text-[#00BCEB] transition-colors"
               title="Admin Lead CRM Portal"
             >
               <ShieldCheck className="w-3.5 h-3.5" />

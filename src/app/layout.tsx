@@ -57,7 +57,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" className="scroll-smooth overflow-x-hidden">
+    <html lang="en" data-scroll-behavior="smooth" className="scroll-smooth overflow-x-hidden">
       <body className="antialiased bg-white text-[#111827] overflow-x-hidden">
         {children}
       </body>

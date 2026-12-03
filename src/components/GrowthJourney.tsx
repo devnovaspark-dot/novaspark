@@ -59,25 +59,24 @@ function StageVisual({ activeIndex }: { activeIndex: number }) {
   const stage = JOURNEY_STAGES[activeIndex];
 
   return (
-    <div className="relative rounded-2xl bg-[#071B70] text-white p-8 sm:p-10 overflow-hidden border border-white/10 shadow-xl">
+    <div className="relative rounded-2xl bg-gradient-to-br from-[#071B70] via-[#06165A] to-[#040D36] text-white p-4 sm:p-7 lg:p-9 overflow-hidden border border-white/15 shadow-[0_24px_48px_-14px_rgba(7,27,112,0.45)]">
       {/* Subtle Architectural Grid & Lighting */}
-      <div className="absolute inset-0 bg-grid-dark opacity-50 pointer-events-none" />
-      <div className="absolute -top-20 -right-20 w-64 h-64 bg-[#00BCEB]/20 rounded-full blur-3xl pointer-events-none transition-all duration-700" />
-      <div className="absolute -bottom-16 -left-16 w-56 h-56 bg-[#FFC400]/10 rounded-full blur-3xl pointer-events-none" />
+      <div className="absolute inset-0 bg-grid-dark opacity-45 pointer-events-none" />
+      <div className="absolute -top-20 -right-20 w-64 h-64 bg-[#00BCEB]/15 rounded-full blur-3xl pointer-events-none" />
 
-      <div className="relative z-10 flex flex-col justify-between min-h-[340px] sm:min-h-[380px]">
+      <div className="relative z-10 flex flex-col justify-between min-h-0 lg:min-h-[350px]">
         {/* Top Stage Header */}
-        <div className="flex items-center justify-between border-b border-white/10 pb-4">
-          <span className="font-mono-tag text-xs uppercase tracking-widest text-[#00BCEB]">
+        <div className="flex flex-wrap items-center justify-between border-b border-white/10 pb-3 lg:pb-4 gap-2">
+          <span className="font-mono-tag text-[11px] sm:text-xs uppercase tracking-widest text-[#00BCEB]">
             Stage {stage.step} / 06
           </span>
-          <span className="text-xs font-medium text-slate-300">
+          <span className="text-[10px] sm:text-[11px] font-medium text-slate-200 bg-white/[0.07] px-2.5 py-0.5 sm:py-1 rounded-full border border-white/10">
             {stage.focus}
           </span>
         </div>
 
         {/* Custom Architectural Vector Visual per Stage */}
-        <div className="my-8 flex items-center justify-center">
+        <div className="my-4 sm:my-6 lg:my-8 flex items-center justify-center">
           {activeIndex === 0 && (
             <svg viewBox="0 0 260 140" className="w-full max-w-[260px] h-32 text-white" fill="none">
               <circle cx="130" cy="70" r="54" stroke="rgba(0,188,235,0.28)" strokeWidth="1.5" strokeDasharray="4 4" />
@@ -195,26 +194,26 @@ export default function GrowthJourney() {
   const progressPercent = ((activeIndex + 1) / JOURNEY_STAGES.length) * 100;
 
   return (
-    <section className="py-12 lg:py-16 bg-white border-y border-slate-200/80 relative overflow-x-hidden" id="growth-journey">
+    <section className="py-9 sm:py-12 lg:py-16 bg-white border-y border-slate-200/80 relative overflow-x-hidden" id="growth-journey">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Editorial Header */}
-        <div className="max-w-3xl mb-10 lg:mb-12 space-y-4">
-          <div className="flex items-center gap-3">
-            <span className="w-8 h-[2px] bg-[#087CCB]" />
-            <span className="font-mono-tag text-xs font-semibold uppercase tracking-widest text-[#087CCB]">
-              The Growth Framework • How We Engineer Predictable Outcomes
+        <div className="max-w-3xl mb-7 sm:mb-10 lg:mb-12 space-y-2.5 sm:space-y-4">
+          <div className="flex items-center gap-2.5 sm:gap-3">
+            <span className="w-6 sm:w-8 h-[2px] bg-[#087CCB] shrink-0" />
+            <span className="font-mono-tag text-[10px] sm:text-xs font-semibold uppercase tracking-widest text-[#087CCB]">
+              The Growth Framework • Predictable Outcomes
             </span>
           </div>
-          <h2 className="font-display font-extrabold text-3xl sm:text-5xl text-[#071B70] tracking-tight leading-tight">
+          <h2 className="font-display font-extrabold text-2xl sm:text-4xl lg:text-5xl text-[#071B70] tracking-tight leading-tight">
             The NovaSpark Growth Journey.
           </h2>
-          <p className="text-slate-600 text-base sm:text-lg leading-relaxed max-w-2xl">
+          <p className="text-slate-600 text-sm sm:text-lg leading-relaxed max-w-2xl">
             Six disciplined stages that transform market intelligence into measurable, compounding revenue.
           </p>
         </div>
 
         {/* Desktop & Mobile Split Storytelling Layout */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-16 items-start">
           {/* Left Sticky Interactive Visual Canvas (Desktop) */}
           <div className="hidden lg:block lg:col-span-5 lg:sticky lg:top-28 space-y-6">
             <StageVisual activeIndex={activeIndex} />
@@ -235,7 +234,7 @@ export default function GrowthJourney() {
           </div>
 
           {/* Right Vertical Editorial Timeline (Desktop + Mobile) */}
-          <div className="lg:col-span-7 relative pl-8 sm:pl-12">
+          <div className="lg:col-span-7 relative pl-7 sm:pl-12">
             {/* Continuous Vertical Connecting Line */}
             <div className="absolute left-3 sm:left-4 top-3 bottom-3 w-[2px] bg-slate-200">
               <div
@@ -244,7 +243,7 @@ export default function GrowthJourney() {
               />
             </div>
 
-            <div className="space-y-12 lg:space-y-16">
+            <div className="space-y-5 sm:space-y-8 lg:space-y-10">
               {JOURNEY_STAGES.map((stage, idx) => {
                 const isActive = activeIndex === idx;
                 return (
@@ -255,57 +254,62 @@ export default function GrowthJourney() {
                     }}
                     onClick={() => setActiveIndex(idx)}
                     onMouseEnter={() => setActiveIndex(idx)}
-                    className={`relative cursor-pointer transition-all duration-300 ${
-                      isActive ? 'opacity-100' : 'opacity-70 hover:opacity-100'
-                    }`}
+                    className="relative cursor-pointer transition-colors duration-200 group"
                   >
                     {/* Timeline Node */}
                     <div
-                      className={`absolute -left-8 sm:-left-12 top-2 w-6 h-6 sm:w-8 sm:h-8 rounded-full flex items-center justify-center border-2 transition-all duration-300 ${
+                      className={`absolute -left-7 sm:-left-12 top-1.5 w-6 h-6 sm:w-8 sm:h-8 rounded-full flex items-center justify-center border-2 transition-all duration-200 ${
                         isActive
                           ? 'bg-[#071B70] border-[#00BCEB] text-white scale-110 shadow-md'
-                          : 'bg-white border-slate-300 text-slate-400'
+                          : 'bg-white border-slate-300 text-slate-500 group-hover:border-[#087CCB] group-hover:text-[#087CCB]'
                       }`}
                     >
                       <span className="font-mono-tag text-[10px] font-bold">{stage.step}</span>
                     </div>
 
-                    {/* Stage Content (Alternating subtle editorial alignment) */}
+                    {/* Stage Content */}
                     <div
-                      className={`pb-8 border-b border-slate-100 ${
-                        idx % 2 === 1 ? 'lg:pl-8' : ''
+                      className={`pb-4 sm:pb-6 border-b transition-colors ${
+                        isActive ? 'border-[#087CCB]/25' : 'border-slate-100'
                       }`}
                     >
-                      <div className="flex flex-wrap items-baseline gap-4 mb-2">
+                      <div className="flex flex-wrap items-baseline gap-2.5 sm:gap-3.5 mb-1">
                         <span
-                          className={`font-display font-black text-4xl sm:text-5xl tracking-tight transition-colors duration-300 ${
-                            isActive ? 'text-[#087CCB]' : 'text-slate-200'
+                          className={`font-display font-black text-2xl sm:text-4xl tracking-tight transition-colors duration-200 tabular-nums ${
+                            isActive ? 'text-[#087CCB]' : 'text-slate-200 group-hover:text-slate-300'
                           }`}
                         >
                           {stage.step}
                         </span>
-                        <h3 className="font-display font-extrabold text-2xl sm:text-3xl text-[#071B70]">
+                        <h3 className={`font-display font-extrabold text-lg sm:text-2xl transition-colors ${
+                          isActive ? 'text-[#071B70]' : 'text-slate-600 group-hover:text-[#071B70]'
+                        }`}>
                           {stage.name}
                         </h3>
                       </div>
 
-                      <p className="text-slate-600 text-base leading-relaxed max-w-xl">
+                      <p className={`text-xs sm:text-base leading-relaxed max-w-xl ${
+                        isActive ? 'text-slate-600' : 'text-slate-500'
+                      }`}>
                         {stage.desc}
                       </p>
 
-                      <div className="mt-4 flex flex-wrap items-center gap-4 text-xs font-mono-tag">
-                        <span className="text-[#071B70] font-semibold">
+                      <div className="mt-2.5 flex flex-wrap items-center gap-2 sm:gap-3 text-[11px] sm:text-xs font-mono-tag">
+                        <span className={`px-2 py-0.5 rounded-full font-semibold ${
+                          isActive
+                            ? 'bg-[#EDF5FD] text-[#071B70]'
+                            : 'bg-slate-100 text-slate-500'
+                        }`}>
                           {stage.focus}
                         </span>
-                        <span className="text-slate-300">•</span>
-                        <span className="text-slate-500">
+                        <span className="text-slate-400">
                           {stage.deliverable}
                         </span>
                       </div>
 
                       {/* Mobile Inline Visual for Active Stage */}
                       {isActive && (
-                        <div className="mt-6 lg:hidden">
+                        <div className="mt-3.5 lg:hidden">
                           <StageVisual activeIndex={idx} />
                         </div>
                       )}
