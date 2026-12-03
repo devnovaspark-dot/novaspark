@@ -62,10 +62,10 @@ const HDM_ROLES = [
   },
   {
     id: 'hourly' as const,
-    label: 'Hire by the Hour',
-    badge: 'PAY-AS-YOU-GO',
+    label: 'Flexible Sprints',
+    badge: 'ON-DEMAND PODS',
     cadence: 'Zero Lock-In Terms',
-    detail: 'Flexible pay-as-you-go sprints for ad builds, technical SEO audits, creative edits, and landing pages.',
+    detail: 'Rapid on-demand execution sprints for paid ad builds, technical SEO audits, creative edits, and high-converting landing pages.',
     deliverables: ['Ad Campaign Builds', 'SEO Tech Audits', 'Landing Page Edits'],
   },
 ];
@@ -102,10 +102,10 @@ const BUSINESS_VERTICALS = [
     href: 'https://www.hiredesimarketer.com/',
     tag: 'Global Markets • USA, Australia & Canada',
     marketLabel: 'International Teams • USA • Australia • Canada • UK',
-    storyHook: 'Built for global teams scaling faster without agency bloat.',
+    storyHook: 'Your embedded remote growth department—inside your Slack, tools, and timezones.',
     summary:
-      'Delivers custom Web Design & Development alongside Dedicated Marketing Squads, turnkey Growth Bundles, and flexible hourly execution for teams across the USA, Australia, and Canada.',
-    points: ['Web Design & Dev', 'Dedicated Squads', 'Growth Bundle & Hourly'],
+      'Built for scaling businesses across the USA, Australia, and Canada who need cohesive engineering, performance media, and creative output without slow hiring cycles or agency bloat.',
+    points: ['Web Design & Dev', 'Dedicated Squads', 'Turnkey & On-Demand'],
     accent: '#FF7900',
   },
   {
@@ -604,6 +604,28 @@ export default function HomePage() {
                     {BUSINESS_VERTICALS[0].summary}
                   </p>
 
+                  {/* Core HDM Pillars */}
+                  <ul className="space-y-1.5 text-xs text-slate-700 pt-0.5">
+                    <li className="flex items-start gap-2">
+                      <CheckCircle2 className="w-3.5 h-3.5 text-[#FF7900] mt-0.5 shrink-0" />
+                      <span>
+                        <strong className="text-[#071B70]">3·5·7 Execution Pods:</strong> Pre-vetted SEOs, Meta &amp; Google buyers, Reels editors, and Shopify/Next.js engineers operating exclusively for your brand.
+                      </span>
+                    </li>
+                    <li className="flex items-start gap-2">
+                      <CheckCircle2 className="w-3.5 h-3.5 text-[#FF7900] mt-0.5 shrink-0" />
+                      <span>
+                        <strong className="text-[#071B70]">Real-Time Timezone Overlap:</strong> Daily Slack standups and 15-minute response SLAs synced cleanly across EST, PST, MST, and AEST.
+                      </span>
+                    </li>
+                    <li className="flex items-start gap-2">
+                      <CheckCircle2 className="w-3.5 h-3.5 text-[#FF7900] mt-0.5 shrink-0" />
+                      <span>
+                        <strong className="text-[#071B70]">7-Day Turnkey Launch:</strong> Senior-governed workflows integrated directly into your stack with adaptable month-to-month terms.
+                      </span>
+                    </li>
+                  </ul>
+
                   {/* Interactive Service & Model Selectors */}
                   <div className="space-y-2.5 pt-0.5">
                     <div className="flex flex-wrap items-center gap-x-3 gap-y-1.5 text-xs">
@@ -815,7 +837,7 @@ export default function HomePage() {
                         />
                         <circle cx="30" cy="196" r="3" fill={hdmRole === 'hourly' ? '#22C55E' : '#64748B'} />
                         <text x="39" y="199" fill={hdmRole === 'hourly' ? '#FFFFFF' : '#CBD5E1'} fontSize="9" fontWeight="700" fontFamily="system-ui, sans-serif">
-                          Hourly $8+
+                          Flex Sprints
                         </text>
                       </g>
 
@@ -829,10 +851,10 @@ export default function HomePage() {
                       {/* Main App Canvas: Top KPI Row */}
                       <rect x="128" y="62" width="80" height="44" rx="10" fill="#F8FAFC" stroke="#E2E8F0" strokeWidth="1" />
                       <text x="137" y="79" fill="#64748B" fontSize="8" fontWeight="700" fontFamily="monospace">
-                        ACTIVE RATE
+                        ONBOARDING
                       </text>
                       <text x="137" y="96" fill="#071B70" fontSize="13.5" fontWeight="800" fontFamily="system-ui, sans-serif">
-                        From $8/hr
+                        7 Days
                       </text>
 
                       <rect x="216" y="62" width="80" height="44" rx="10" fill="#F8FAFC" stroke="#E2E8F0" strokeWidth="1" />
@@ -884,32 +906,32 @@ export default function HomePage() {
                         />
                       </circle>
 
-                      {/* Bottom Specialist Roster Avatars inside App */}
-                      <circle cx="144" cy="238" r="11" fill="#071B70" />
-                      <text x="144" y="241" textAnchor="middle" fill="#FFC400" fontSize="8" fontWeight="800" fontFamily="monospace">WD</text>
-                      <circle cx="164" cy="238" r="11" fill="#087CCB" stroke="#FFFFFF" strokeWidth="1.5" />
-                      <text x="164" y="241" textAnchor="middle" fill="#FFFFFF" fontSize="8" fontWeight="800" fontFamily="monospace">SEO</text>
-                      <circle cx="184" cy="238" r="11" fill="#FF7900" stroke="#FFFFFF" strokeWidth="1.5" />
-                      <text x="184" y="241" textAnchor="middle" fill="#FFFFFF" fontSize="8" fontWeight="800" fontFamily="monospace">ADS</text>
-                      <text x="204" y="241" fill="#475569" fontSize="9.2" fontWeight="600" fontFamily="system-ui, sans-serif">
-                        Dedicated Slack Squad Active
+                      {/* Bottom Specialist Roster Avatars inside App (Cleanly Left of Floating Slack Card) */}
+                      <circle cx="140" cy="238" r="10.5" fill="#071B70" />
+                      <text x="140" y="241" textAnchor="middle" fill="#FFC400" fontSize="7.5" fontWeight="800" fontFamily="monospace">WD</text>
+                      <circle cx="159" cy="238" r="10.5" fill="#087CCB" stroke="#FFFFFF" strokeWidth="1.5" />
+                      <text x="159" y="241" textAnchor="middle" fill="#FFFFFF" fontSize="7.5" fontWeight="800" fontFamily="monospace">SEO</text>
+                      <circle cx="178" cy="238" r="10.5" fill="#FF7900" stroke="#FFFFFF" strokeWidth="1.5" />
+                      <text x="178" y="241" textAnchor="middle" fill="#FFFFFF" fontSize="7.5" fontWeight="800" fontFamily="monospace">ADS</text>
+                      <text x="196" y="241" fill="#475569" fontSize="9" fontWeight="700" fontFamily="system-ui, sans-serif">
+                        Vetted Pod
                       </text>
                     </g>
 
-                    {/* FLOATING SLACK CHANNEL OVERLAY CARD */}
+                    {/* FLOATING SLACK CHANNEL OVERLAY CARD (Shifted right so zero overlap with Vetted Pod) */}
                     <g filter="url(#hdmFloatShadow)">
-                      <rect x="242" y="216" width="166" height="74" rx="13" fill="#071B70" stroke="#1E3A8A" strokeWidth="1" />
-                      <circle cx="258" cy="235" r="4" fill="#22C55E" />
-                      <text x="268" y="238" fill="#FFFFFF" fontSize="9.5" fontWeight="800" fontFamily="system-ui, sans-serif">
+                      <rect x="262" y="216" width="158" height="74" rx="13" fill="#071B70" stroke="#1E3A8A" strokeWidth="1" />
+                      <circle cx="278" cy="235" r="4" fill="#22C55E" />
+                      <text x="288" y="238" fill="#FFFFFF" fontSize="9.5" fontWeight="800" fontFamily="system-ui, sans-serif">
                         #growth-squad
                       </text>
-                      <rect x="364" y="227" width="34" height="14" rx="7" fill="#22C55E" fillOpacity="0.2" />
-                      <text x="381" y="236.5" textAnchor="middle" fill="#4ADE80" fontSize="7.5" fontWeight="800" fontFamily="monospace">
+                      <rect x="378" y="227" width="32" height="14" rx="7" fill="#22C55E" fillOpacity="0.2" />
+                      <text x="394" y="236.5" textAnchor="middle" fill="#4ADE80" fontSize="7.5" fontWeight="800" fontFamily="monospace">
                         LIVE
                       </text>
-                      <rect x="254" y="250" width="142" height="10" rx="5" fill="#FFFFFF" fillOpacity="0.14" />
-                      <rect x="254" y="250" width="102" height="10" rx="5" fill="#FF7900" />
-                      <text x="254" y="276" fill="#CBD5E1" fontSize="8.5" fontWeight="600" fontFamily="monospace">
+                      <rect x="274" y="250" width="134" height="10" rx="5" fill="#FFFFFF" fillOpacity="0.14" />
+                      <rect x="274" y="250" width="96" height="10" rx="5" fill="#FF7900" />
+                      <text x="274" y="276" fill="#CBD5E1" fontSize="8.5" fontWeight="600" fontFamily="monospace">
                         Daily Standup • Shipped
                       </text>
                     </g>
@@ -985,8 +1007,8 @@ export default function HomePage() {
                         },
                         {
                           id: 'hourly' as const,
-                          title: 'Hourly Sprints',
-                          sub: 'Pay-As-You-Go',
+                          title: 'Flexible Sprints',
+                          sub: 'On-Demand Queue',
                           icon: Zap,
                           activeBg: 'bg-[#FEFCE8]',
                           activeBorder: 'border-[#FFC400]',
