@@ -201,16 +201,6 @@ export default function Footer() {
           </span>
           <div className="flex flex-wrap items-center gap-x-6 gap-y-2">
             <a
-              href="https://marketingcopilot.in/"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 text-slate-200 hover:text-[#FFC400] transition-colors group"
-            >
-              <span className="font-semibold">Marketing Copilot</span>
-              <span className="font-mono-tag text-[10px] text-slate-400">• India Market</span>
-              <ArrowUpRight className="w-3.5 h-3.5 text-[#00BCEB] group-hover:text-[#FFC400]" />
-            </a>
-            <a
               href="https://www.hiredesimarketer.com/"
               target="_blank"
               rel="noopener noreferrer"
@@ -219,6 +209,16 @@ export default function Footer() {
               <span className="font-semibold">Hire Desi Marketer (HDM)</span>
               <span className="font-mono-tag text-[10px] text-slate-400">• USA, Australia &amp; Canada</span>
               <ArrowUpRight className="w-3.5 h-3.5 text-[#FF7900] group-hover:text-[#FFC400]" />
+            </a>
+            <a
+              href="https://marketingcopilot.in/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1.5 text-slate-200 hover:text-[#FFC400] transition-colors group"
+            >
+              <span className="font-semibold">Marketing Copilot</span>
+              <span className="font-mono-tag text-[10px] text-slate-400">• India Market</span>
+              <ArrowUpRight className="w-3.5 h-3.5 text-[#00BCEB] group-hover:text-[#FFC400]" />
             </a>
           </div>
         </div>
