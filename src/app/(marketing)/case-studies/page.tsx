@@ -5,27 +5,21 @@ import Link from 'next/link';
 import Image from 'next/image';
 import {
   ArrowRight,
-  Filter,
-  TrendingUp,
+  ArrowUpRight,
   CheckCircle2,
-  Sparkles,
-  BarChart3,
-  Award,
-  Zap,
+  XCircle,
   Quote,
-  ShieldCheck,
 } from 'lucide-react';
 import ScrollReveal from '@/components/ScrollReveal';
 import { AGENCY_CASE_STUDIES } from '@/lib/agency-data';
 
 const CATEGORIES = [
   'All Projects',
-  'SEO',
   'Google Ads',
-  'Meta Ads',
-  'Social Media',
-  'Website Development',
+  'SEO',
   'Local SEO',
+  'Meta Ads',
+  'Website Development',
 ];
 
 const SPOTLIGHT_STORIES = [
@@ -35,35 +29,53 @@ const SPOTLIGHT_STORIES = [
     heroMetric: '+240% Revenue',
     roas: '4.2X Blended ROAS',
     before: {
-      budget: '₹5,00,000 / mo ad spend',
-      friction: 'Fragmented Meta campaigns burning budget with 1.8X ROAS and severe creative fatigue. High cart abandonment on legacy storefront.',
+      budget: 'Fragmented Meta Spend',
+      friction: 'Ad fatigue at 1.8X ROAS, unsegmented prospecting campaigns, and high cart drop-off across mobile checkout.',
     },
     after: {
-      growth: '₹35,00,000+ monthly revenue',
-      outcome: 'Full-funnel Google PMax + Meta CAPI retargeting scaled revenue by 240% with automated high-AOV product bundling.',
+      growth: '+240% Verified Scale',
+      outcome: 'Full-funnel Google Search + Performance Max and high-AOV product bundling lifting blended return to 4.2X ROAS.',
     },
-    quote: 'NovaSpark transformed our artisanal luxury decor brand from ₹5L/month ad spend into a multi-crore national business.',
+    quote: 'NovaSpark transformed our artisanal luxury decor brand from modest monthly ad spend into a multi-crore national business.',
     author: 'Rohan Verma, Co-Founder',
     image: '/images/Medallion house.jpg',
     slug: 'medallion-house',
   },
   {
     client: 'Ekatraa Organics',
-    industry: 'Sustainable Personal Care',
+    industry: 'Sustainable Living & Organic D2C',
     heroMetric: '180+ #1 Rankings',
     roas: '54% Organic Revenue',
     before: {
-      budget: 'Zero commercial keyword visibility',
-      friction: 'Relying 100% on expensive marketplace ads with shrinking gross margins. Zero first-page Google rankings for core high-intent searches.',
+      budget: 'Zero Commercial Visibility',
+      friction: 'Reliant on paid marketplace commissions with minimal non-branded first-page rankings for high-intent searches.',
     },
     after: {
-      growth: '380% organic organic traffic lift',
-      outcome: 'Dominated 180+ commercial keywords on Google, making organic search generate 54% of total predictable monthly company sales.',
+      growth: '+380% Organic Traffic',
+      outcome: 'Semantic topic clusters and technical Core Web Vitals propelled 180+ commercial terms onto Page 1, generating 54% of revenue.',
     },
-    quote: 'Dominating 180+ commercial keywords on Google changed our entire profit margin. Organic search now generates 54% of our total revenue.',
+    quote: 'Dominating 180+ commercial keywords on Google changed our entire profit margin. Organic search now generates 54% of total revenue.',
     author: 'Ananya Mohapatra, Founder',
-    image: '/images/Ekatraa.png',
+    image: '/images/Ekatraa.jpg',
     slug: 'ekatraa-retail',
+  },
+  {
+    client: 'Weekend Bhraman',
+    industry: 'Experiential Tourism & Hospitality',
+    heroMetric: '3,200+ Bookings',
+    roas: '-48% Cost Per Booking',
+    before: {
+      budget: 'High Lead Drop-Off',
+      friction: 'Static generic photo ads generated low-intent form fills and heavy pre-deposit cancellations.',
+    },
+    after: {
+      growth: '+215% Peak Bookings',
+      outcome: 'Short-form traveler UGC reels paired with instant WhatsApp qualification cut acquisition cost by nearly half.',
+    },
+    quote: 'NovaSpark’s video creative testing matrix cut our booking acquisition cost in half and delivered over 3,200 tour bookings.',
+    author: 'Prateek Mishra, Director',
+    image: '/images/Weekend Bhraman Tour Planner.jpg',
+    slug: 'weekend-bhraman',
   },
 ];
 
@@ -71,87 +83,68 @@ export default function CaseStudiesPage() {
   const [activeCategory, setActiveCategory] = useState('All Projects');
   const [activeSpotlightIdx, setActiveSpotlightIdx] = useState(0);
 
-  const filteredProjects = activeCategory === 'All Projects'
-    ? AGENCY_CASE_STUDIES
-    : AGENCY_CASE_STUDIES.filter((p) => p.category === activeCategory);
+  const filteredProjects =
+    activeCategory === 'All Projects'
+      ? AGENCY_CASE_STUDIES
+      : AGENCY_CASE_STUDIES.filter((p) => p.category === activeCategory);
 
   const currentSpotlight = SPOTLIGHT_STORIES[activeSpotlightIdx];
 
   return (
-    <div className="flex flex-col w-full overflow-hidden">
+    <div className="flex flex-col w-full overflow-x-hidden bg-white">
       {/* ═══════════════════════════════════════════════════════════
-          HERO SECTION
+          HERO & AUDITED TELEMETRY BAR
          ═══════════════════════════════════════════════════════════ */}
-      <section className="relative pt-8 pb-16 lg:pt-12 lg:pb-20 bg-gradient-to-b from-[#F7F9FC] via-white to-white overflow-hidden">
+      <section className="relative pt-8 pb-10 sm:pt-12 sm:pb-14 bg-hero-mesh border-b border-slate-200/80 overflow-hidden">
+        <div className="absolute inset-0 bg-grid-subtle opacity-60 pointer-events-none" />
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-          <div className="text-center max-w-3xl mx-auto space-y-5">
+          <div className="text-center max-w-3xl mx-auto space-y-4">
             <ScrollReveal>
-              <span className="font-mono-tag text-xs font-semibold uppercase tracking-widest text-[#087CCB]">
-                Verified Client Portfolio
-              </span>
-            </ScrollReveal>
-
-            <ScrollReveal delay={100}>
-              <h1 className="font-display font-black text-4xl sm:text-6xl text-[#071B70] tracking-tight leading-[1.06]">
-                Real Work. <br />
-                <span className="text-[#087CCB]">Meaningful Growth.</span>
-              </h1>
-            </ScrollReveal>
-
-            <ScrollReveal delay={200}>
-              <p className="text-base sm:text-lg text-slate-600 leading-relaxed">
-                Explore how strategy, creativity and performance come together to create measurable digital impact across Indian and international brands.
-              </p>
-            </ScrollReveal>
-
-            {/* Audited Scoreboard Ribbon */}
-            <ScrollReveal delay={300}>
-              <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 max-w-3xl mx-auto pt-4 text-center">
-                <div className="card-tactile p-5 text-center">
-                  <div className="font-display font-black text-2xl sm:text-3xl text-[#071B70]">+240%</div>
-                  <div className="text-xs text-slate-500 font-semibold mt-1">Average Revenue Lift</div>
-                </div>
-                <div className="card-tactile p-5 text-center">
-                  <div className="font-display font-black text-2xl sm:text-3xl text-[#087CCB]">3.8X</div>
-                  <div className="text-xs text-slate-500 font-semibold mt-1">Average Client ROAS</div>
-                </div>
-                <div className="card-tactile p-5 text-center">
-                  <div className="font-display font-black text-2xl sm:text-3xl text-[#071B70]">180+</div>
-                  <div className="text-xs text-slate-500 font-semibold mt-1">#1 Google Rankings</div>
-                </div>
-                <div className="card-tactile p-5 text-center">
-                  <div className="font-display font-black text-2xl sm:text-3xl text-emerald-600 font-mono-tag">100%</div>
-                  <div className="text-xs text-slate-500 font-semibold mt-1">Verified Real Data</div>
-                </div>
+              <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/90 backdrop-blur-md border border-slate-200/90 shadow-xs">
+                <span className="relative flex h-2 w-2 shrink-0">
+                  <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#087CCB] opacity-75" />
+                  <span className="relative inline-flex rounded-full h-2 w-2 bg-[#087CCB]" />
+                </span>
+                <span className="font-mono-tag text-[10px] sm:text-[11px] font-semibold uppercase tracking-widest text-[#071B70]">
+                  Verified Client Portfolio
+                </span>
               </div>
             </ScrollReveal>
 
-            {/* Filter Pills with Counts */}
-            <ScrollReveal delay={350} className="pt-6">
-              <div className="flex flex-wrap items-center justify-center gap-2">
-                {CATEGORIES.map((cat) => {
-                  const isActive = activeCategory === cat;
-                  const count = cat === 'All Projects'
-                    ? AGENCY_CASE_STUDIES.length
-                    : AGENCY_CASE_STUDIES.filter((p) => p.category === cat).length;
+            <ScrollReveal delay={80}>
+              <h1 className="font-display font-black text-3xl sm:text-5xl lg:text-[3.5rem] text-[#071B70] tracking-tight leading-[1.06]">
+                Real Work.{' '}
+                <span className="bg-linear-to-r from-[#071B70] via-[#087CCB] to-[#00BCEB] bg-clip-text text-transparent block sm:inline">
+                  Meaningful Growth.
+                </span>
+              </h1>
+            </ScrollReveal>
 
-                  return (
-                    <button
-                      key={cat}
-                      onClick={() => setActiveCategory(cat)}
-                      className={`px-4 py-2 rounded-full text-xs sm:text-sm font-semibold transition-all duration-200 cursor-pointer flex items-center gap-1.5 ${
-                        isActive
-                          ? 'bg-[#0F172A] text-[#FFC400] shadow-md border border-[#0F172A]'
-                          : 'bg-slate-100 text-slate-600 hover:bg-slate-200'
-                      }`}
-                    >
-                      <span>{cat}</span>
-                      <span className={`text-[10px] px-1.5 py-0.2 rounded-full font-bold ${isActive ? 'bg-white/10 text-[#FFC400]' : 'bg-slate-200 text-slate-600'}`}>
-                        {count}
-                      </span>
-                    </button>
-                  );
-                })}
+            <ScrollReveal delay={140}>
+              <p className="text-sm sm:text-lg text-slate-600 leading-relaxed max-w-2xl mx-auto">
+                Explore how strategy, creative direction, and performance engineering compound measurable revenue across ambitious brands.
+              </p>
+            </ScrollReveal>
+
+            {/* Unified Horizontal Telemetry Bar */}
+            <ScrollReveal delay={200} className="pt-3">
+              <div className="grid grid-cols-2 sm:grid-cols-4 rounded-2xl bg-white/95 border border-slate-200/90 shadow-[0_14px_34px_-14px_rgba(7,27,112,0.12)] divide-y sm:divide-y-0 sm:divide-x divide-slate-200/80 tabular-nums overflow-hidden">
+                <div className="p-4 sm:py-5 text-center">
+                  <div className="font-display font-black text-2xl sm:text-3xl text-[#071B70]">+240%</div>
+                  <div className="text-[11px] sm:text-xs text-slate-500 font-medium mt-0.5">Average Revenue Lift</div>
+                </div>
+                <div className="p-4 sm:py-5 text-center">
+                  <div className="font-display font-black text-2xl sm:text-3xl text-[#087CCB]">3.8X</div>
+                  <div className="text-[11px] sm:text-xs text-slate-500 font-medium mt-0.5">Average Client ROAS</div>
+                </div>
+                <div className="p-4 sm:py-5 text-center">
+                  <div className="font-display font-black text-2xl sm:text-3xl text-[#071B70]">180+</div>
+                  <div className="text-[11px] sm:text-xs text-slate-500 font-medium mt-0.5">#1 Google Rankings</div>
+                </div>
+                <div className="p-4 sm:py-5 text-center">
+                  <div className="font-display font-black text-2xl sm:text-3xl text-emerald-600">100%</div>
+                  <div className="text-[11px] sm:text-xs text-slate-500 font-medium mt-0.5">Verified Real Data</div>
+                </div>
               </div>
             </ScrollReveal>
           </div>
@@ -161,28 +154,30 @@ export default function CaseStudiesPage() {
       {/* ═══════════════════════════════════════════════════════════
           BEFORE VS AFTER CLIENT TRANSFORMATION SPOTLIGHT
          ═══════════════════════════════════════════════════════════ */}
-      <section className="py-20 bg-slate-50 border-y border-slate-200/80">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-8">
+      <section className="py-10 sm:py-14 bg-[#F7F9FC] border-b border-slate-200/80">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-6 sm:mb-8">
             <div>
-              <span className="font-mono-tag text-xs font-semibold uppercase tracking-widest text-[#087CCB] block">
+              <span className="inline-flex items-center gap-2 font-mono-tag text-xs font-semibold uppercase tracking-widest text-[#087CCB] mb-1.5">
+                <span className="w-5 h-[2px] bg-[#087CCB]" />
                 Before vs. After
               </span>
-              <h2 className="font-display font-black text-2xl sm:text-3xl text-[#071B70] tracking-tight mt-1">
-                Transformation Spotlight: The Mechanics of Scale
+              <h2 className="font-display font-extrabold text-2xl sm:text-3xl lg:text-4xl text-[#071B70] tracking-tight">
+                The Mechanics of Scale.
               </h2>
             </div>
 
-            {/* Switcher Buttons */}
-            <div className="flex items-center gap-2 skeuo-well p-1 border border-slate-200 shadow-inner">
+            {/* Clean Pill Switcher */}
+            <div className="inline-flex flex-wrap items-center gap-1.5 p-1.5 rounded-2xl bg-white border border-slate-200/90 shadow-xs self-start md:self-auto">
               {SPOTLIGHT_STORIES.map((s, idx) => (
                 <button
                   key={s.client}
+                  type="button"
                   onClick={() => setActiveSpotlightIdx(idx)}
-                  className={`px-3 py-1.5 rounded-xl text-xs font-bold transition-all cursor-pointer ${
+                  className={`px-3.5 py-1.5 rounded-xl text-xs font-bold transition-all cursor-pointer ${
                     activeSpotlightIdx === idx
-                      ? 'bg-[#0F172A] text-[#FFC400] shadow-xs'
-                      : 'text-slate-600 hover:text-[#071B70]'
+                      ? 'bg-[#071B70] text-[#FFC400] shadow-xs'
+                      : 'text-slate-600 hover:text-[#071B70] hover:bg-slate-50'
                   }`}
                 >
                   {s.client}
@@ -191,49 +186,70 @@ export default function CaseStudiesPage() {
             </div>
           </div>
 
-          {/* Interactive Card */}
-          <div className="card-skeuomorphic p-6 sm:p-10">
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-              {/* Left Column: Side-by-side Before & After */}
-              <div className="lg:col-span-7 space-y-6">
-                <div>
-                  <div className="flex items-center gap-2">
-                    <span className="text-xs font-bold text-[#087CCB] uppercase tracking-wider">{currentSpotlight.industry}</span>
+          <div className="card-tactile p-5 sm:p-8 lg:p-9">
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-7 lg:gap-10 items-center">
+              {/* Left Column: Side-by-side Before & After + Quote */}
+              <div className="lg:col-span-7 space-y-5">
+                <div className="flex flex-wrap items-start justify-between gap-3">
+                  <div>
+                    <span className="font-mono-tag text-[11px] font-bold text-[#087CCB] uppercase tracking-wider">
+                      {currentSpotlight.industry}
+                    </span>
+                    <h3 className="font-display font-extrabold text-2xl sm:text-3xl text-[#071B70] mt-0.5">
+                      {currentSpotlight.client}
+                    </h3>
                   </div>
-                  <h3 className="font-display font-extrabold text-2xl sm:text-3xl text-[#071B70] mt-1">
-                    {currentSpotlight.client}
-                  </h3>
+
+                  <div className="flex flex-wrap items-center gap-2 tabular-nums">
+                    <span className="px-3 py-1 rounded-full bg-[#071B70] text-[#FFC400] font-mono-tag text-xs font-bold">
+                      {currentSpotlight.heroMetric}
+                    </span>
+                    <span className="px-3 py-1 rounded-full bg-[#EDF5FD] text-[#087CCB] border border-[#087CCB]/20 font-mono-tag text-xs font-bold">
+                      {currentSpotlight.roas}
+                    </span>
+                  </div>
                 </div>
 
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5 sm:gap-4">
                   {/* Before */}
-                  <div className="p-5 rounded-2xl bg-rose-50/70 border border-rose-200/80 space-y-2">
-                    <div className="text-xs font-bold uppercase tracking-wider text-rose-800">
-                      Before NovaSpark (The Friction)
+                  <div className="p-4 sm:p-5 rounded-2xl bg-slate-50 border border-slate-200/90 space-y-2">
+                    <div className="flex items-center gap-2">
+                      <XCircle className="w-4 h-4 text-slate-400 shrink-0" />
+                      <span className="font-mono-tag text-[10px] font-bold uppercase tracking-wider text-slate-500">
+                        Before NovaSpark
+                      </span>
                     </div>
-                    <div className="text-xs font-semibold text-rose-950">{currentSpotlight.before.budget}</div>
-                    <p className="text-xs text-slate-700 leading-relaxed">
+                    <div className="font-display font-bold text-sm text-[#071B70]">
+                      {currentSpotlight.before.budget}
+                    </div>
+                    <p className="text-xs text-slate-600 leading-relaxed">
                       {currentSpotlight.before.friction}
                     </p>
                   </div>
 
                   {/* After */}
-                  <div className="p-5 rounded-2xl bg-emerald-50/70 border border-emerald-200/80 space-y-2">
-                    <div className="text-xs font-bold uppercase tracking-wider text-emerald-800">
-                      After NovaSpark (The Outcome)
+                  <div className="relative p-4 sm:p-5 rounded-2xl bg-linear-to-br from-[#071B70] via-[#06165A] to-[#040D36] text-white border border-[#00BCEB]/30 space-y-2 shadow-[0_14px_30px_-10px_rgba(7,27,112,0.4)] overflow-hidden">
+                    <div className="absolute inset-0 bg-grid-dark opacity-30 pointer-events-none" />
+                    <div className="relative z-10 flex items-center gap-2">
+                      <CheckCircle2 className="w-4 h-4 text-[#FFC400] shrink-0" />
+                      <span className="font-mono-tag text-[10px] font-bold uppercase tracking-wider text-[#00BCEB]">
+                        After NovaSpark
+                      </span>
                     </div>
-                    <div className="text-xs font-semibold text-emerald-950">{currentSpotlight.after.growth}</div>
-                    <p className="text-xs text-slate-700 leading-relaxed">
+                    <div className="relative z-10 font-display font-bold text-sm text-[#FFC400]">
+                      {currentSpotlight.after.growth}
+                    </div>
+                    <p className="relative z-10 text-xs text-slate-200 leading-relaxed">
                       {currentSpotlight.after.outcome}
                     </p>
                   </div>
                 </div>
 
-                {/* Quote */}
-                <div className="p-4 rounded-xl skeuo-well border border-slate-200/80 flex items-start gap-3">
-                  <Quote className="w-6 h-6 text-[#087CCB] shrink-0 mt-0.5" />
+                {/* Founder Quote */}
+                <div className="p-4 rounded-2xl bg-[#F8FAFC] border border-slate-200/80 flex items-start gap-3">
+                  <Quote className="w-5 h-5 text-[#087CCB] shrink-0 mt-0.5" />
                   <div>
-                    <p className="text-xs sm:text-sm text-slate-700 italic">
+                    <p className="text-xs sm:text-sm text-slate-700 leading-relaxed">
                       &ldquo;{currentSpotlight.quote}&rdquo;
                     </p>
                     <div className="text-[11px] font-bold text-[#071B70] mt-1">
@@ -242,38 +258,33 @@ export default function CaseStudiesPage() {
                   </div>
                 </div>
 
-                <div className="pt-2">
+                <div>
                   <Link
                     href={`/case-studies/${currentSpotlight.slug}`}
-                    className="btn-skeuo-gold"
+                    className="btn-primary group"
                   >
-                    <span>Read Complete Strategy Deep-Dive</span>
-                    <ArrowRight className="w-4 h-4" />
+                    <span>Read Strategy Deep-Dive</span>
+                    <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
                   </Link>
                 </div>
               </div>
 
-              {/* Right Column: Visual & Metric Hero */}
-              <div className="lg:col-span-5 space-y-4">
-                <div className="relative h-64 sm:h-72 w-full rounded-2xl overflow-hidden shadow-lg border border-slate-200">
-                  <Image
-                    src={currentSpotlight.image}
-                    alt={currentSpotlight.client}
-                    fill
-                    className="object-cover"
-                    sizes="(max-width: 1024px) 100vw, 400px"
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-[#040D36]/80 via-transparent to-transparent" />
-                  <div className="absolute bottom-4 left-4 right-4 flex items-center justify-between text-white">
-                    <div>
-                      <div className="text-[10px] uppercase font-bold text-slate-300">Audited Result</div>
-                      <div className="font-display font-black text-2xl text-[#FFC400]">{currentSpotlight.heroMetric}</div>
-                    </div>
-                    <span className="badge-tag bg-[#00BCEB]/20 text-[#00BCEB] border-[#00BCEB]/30">
-                      {currentSpotlight.roas}
-                    </span>
+              {/* Right Column: Clean Unobstructed Architectural Photo Bezel */}
+              <div className="lg:col-span-5">
+                <Link
+                  href={`/case-studies/${currentSpotlight.slug}`}
+                  className="block rounded-2xl border border-slate-200/90 bg-white p-2 shadow-[0_20px_44px_-14px_rgba(7,27,112,0.14)] group overflow-hidden"
+                >
+                  <div className="relative aspect-4/3 w-full rounded-xl overflow-hidden bg-slate-100">
+                    <Image
+                      src={currentSpotlight.image}
+                      alt={currentSpotlight.client}
+                      fill
+                      className="object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+                      sizes="(max-width: 1024px) 100vw, 480px"
+                    />
                   </div>
-                </div>
+                </Link>
               </div>
             </div>
           </div>
@@ -281,132 +292,258 @@ export default function CaseStudiesPage() {
       </section>
 
       {/* ═══════════════════════════════════════════════════════════
-          PROJECTS DIRECTORY GRID
+          ALL CASE STUDIES DIRECTORY (CLEAN GRID, ZERO IMAGE OVERLAYS)
          ═══════════════════════════════════════════════════════════ */}
-      <section className="py-20 bg-white min-h-[500px]">
+      <section className="py-10 sm:py-14 bg-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex items-center justify-between mb-12">
+          <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4 mb-7 sm:mb-9">
             <div>
-              <span className="text-xs font-bold uppercase tracking-wider text-[#087CCB]">Verified Client Results</span>
-              <h3 className="font-display font-extrabold text-2xl sm:text-3xl text-[#071B70]">
-                All Case Studies ({filteredProjects.length})
-              </h3>
+              <span className="inline-flex items-center gap-2 font-mono-tag text-xs font-semibold uppercase tracking-widest text-[#087CCB] mb-1.5">
+                <span className="w-5 h-[2px] bg-[#087CCB]" />
+                Verified Client Audits
+              </span>
+              <h2 className="font-display font-extrabold text-2xl sm:text-4xl text-[#071B70] tracking-tight">
+                Case Studies ({filteredProjects.length})
+              </h2>
             </div>
-            <div className="text-xs text-slate-500 hidden sm:block">
-              Showing active client growth audits
+
+            {/* Category Filter Ribbon */}
+            <div className="flex flex-wrap items-center gap-1.5">
+              {CATEGORIES.map((cat) => {
+                const isActive = activeCategory === cat;
+                const count =
+                  cat === 'All Projects'
+                    ? AGENCY_CASE_STUDIES.length
+                    : AGENCY_CASE_STUDIES.filter((p) => p.category === cat).length;
+
+                return (
+                  <button
+                    key={cat}
+                    type="button"
+                    onClick={() => setActiveCategory(cat)}
+                    className={`px-3.5 py-1.5 rounded-full text-xs font-semibold transition-all duration-200 cursor-pointer inline-flex items-center gap-1.5 border ${
+                      isActive
+                        ? 'bg-[#071B70] text-white border-[#071B70] shadow-xs'
+                        : 'bg-[#F8FAFC] text-slate-600 border-slate-200/90 hover:bg-white hover:border-[#087CCB]/50 hover:text-[#071B70]'
+                    }`}
+                  >
+                    <span>{cat}</span>
+                    <span
+                      className={`font-mono-tag text-[10px] font-bold ${
+                        isActive ? 'text-[#FFC400]' : 'text-slate-400'
+                      }`}
+                    >
+                      {count}
+                    </span>
+                  </button>
+                );
+              })}
             </div>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-            {filteredProjects.map((project, idx) => (
-              <ScrollReveal key={project.slug} delay={idx * 80}>
-                <div className="card-skeuomorphic overflow-hidden flex flex-col justify-between h-full group">
-                  <div>
-                    {/* Thumbnail */}
-                    <div className="relative h-64 w-full overflow-hidden bg-slate-200">
-                      <Image
-                        src={project.image}
-                        alt={project.title}
-                        fill
-                        className="object-cover transition-transform duration-500 group-hover:scale-105"
-                        sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
-                      />
-                      <div className="absolute top-3 left-3 bg-white/95 backdrop-blur-md px-3 py-1 rounded-full text-[11px] font-bold text-[#071B70] shadow-xs">
-                        {project.industry}
-                      </div>
-                      <div className="absolute top-3 right-3 bg-[#0F172A] text-[#FFC400] px-3 py-1 rounded-full text-[11px] font-bold shadow-xs border border-white/10">
-                        {project.category}
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-5 sm:gap-6">
+            {filteredProjects.map((project, idx) => {
+              const isLeadFeatured = activeCategory === 'All Projects' && idx === 0;
+
+              if (isLeadFeatured) {
+                return (
+                  <ScrollReveal key={project.slug} className="md:col-span-2">
+                    <div className="card-tactile p-4 sm:p-6 lg:p-7 grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-9 items-center group">
+                      <Link
+                        href={`/case-studies/${project.slug}`}
+                        className="lg:col-span-6 relative aspect-16/10 w-full rounded-xl overflow-hidden bg-slate-100 border border-slate-200/80 block"
+                      >
+                        <Image
+                          src={project.image}
+                          alt={project.title}
+                          fill
+                          className="object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+                          sizes="(max-width: 1024px) 100vw, 620px"
+                        />
+                      </Link>
+
+                      <div className="lg:col-span-6 space-y-4">
+                        <div className="flex flex-wrap items-center gap-2">
+                          <span className="font-mono-tag text-[10px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-[#071B70] text-[#FFC400]">
+                            {project.category}
+                          </span>
+                          <span className="font-mono-tag text-[11px] uppercase tracking-wider text-[#087CCB] font-semibold">
+                            {project.industry}
+                          </span>
+                        </div>
+
+                        <div>
+                          <div className="text-xs font-bold text-slate-400 uppercase tracking-wider mb-1">
+                            {project.client}
+                          </div>
+                          <h3 className="font-display font-extrabold text-xl sm:text-2xl text-[#071B70] group-hover:text-[#087CCB] transition-colors leading-snug">
+                            <Link href={`/case-studies/${project.slug}`}>{project.title}</Link>
+                          </h3>
+                          <p className="text-xs sm:text-sm text-slate-600 leading-relaxed mt-2">
+                            {project.summary}
+                          </p>
+                        </div>
+
+                        <div className="grid grid-cols-3 gap-2.5 p-3 rounded-xl bg-[#F8FAFC] border border-slate-200/80 tabular-nums">
+                          {project.metrics.map((m) => (
+                            <div key={m.label}>
+                              <div className="font-display font-black text-base sm:text-xl text-[#071B70]">
+                                {m.value}
+                              </div>
+                              <div className="text-[10px] sm:text-[11px] text-slate-500 mt-0.5 leading-tight">
+                                {m.label}
+                              </div>
+                            </div>
+                          ))}
+                        </div>
+
+                        <div className="flex flex-wrap items-center justify-between gap-3 pt-1">
+                          <div className="flex flex-wrap gap-1.5">
+                            {project.deliverables.slice(0, 3).map((d) => (
+                              <span
+                                key={d}
+                                className="text-[10px] font-semibold bg-white px-2.5 py-1 rounded-full border border-slate-200 text-slate-600"
+                              >
+                                {d}
+                              </span>
+                            ))}
+                          </div>
+                          <Link
+                            href={`/case-studies/${project.slug}`}
+                            className="btn-primary group/btn"
+                          >
+                            <span>Read Case Study</span>
+                            <ArrowRight className="w-4 h-4 transition-transform group-hover/btn:translate-x-1" />
+                          </Link>
+                        </div>
                       </div>
                     </div>
+                  </ScrollReveal>
+                );
+              }
 
-                    {/* Details */}
-                    <div className="p-6 space-y-4">
-                      <div>
-                        <div className="text-xs font-bold uppercase tracking-wider text-[#087CCB]">
+              return (
+                <ScrollReveal key={project.slug} delay={idx * 60}>
+                  <div className="card-tactile p-4 sm:p-5 flex flex-col justify-between h-full group space-y-4">
+                    <div className="space-y-3.5">
+                      <Link
+                        href={`/case-studies/${project.slug}`}
+                        className="relative aspect-16/10 w-full rounded-xl overflow-hidden bg-slate-100 border border-slate-200/80 block"
+                      >
+                        <Image
+                          src={project.image}
+                          alt={project.title}
+                          fill
+                          className="object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+                          sizes="(max-width: 768px) 100vw, 580px"
+                        />
+                      </Link>
+
+                      <div className="space-y-1.5">
+                        <div className="flex flex-wrap items-center gap-2">
+                          <span className="font-mono-tag text-[10px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-[#EDF5FD] text-[#087CCB] border border-[#087CCB]/20">
+                            {project.category}
+                          </span>
+                          <span className="font-mono-tag text-[10.5px] uppercase tracking-wider text-slate-400 font-semibold truncate">
+                            {project.industry}
+                          </span>
+                        </div>
+
+                        <div className="text-[11px] font-bold text-slate-400 uppercase tracking-wider pt-0.5">
                           {project.client}
                         </div>
-                        <h4 className="font-display font-bold text-lg sm:text-xl text-[#071B70] group-hover:text-[#087CCB] transition-colors leading-snug mt-1">
-                          {project.title}
-                        </h4>
-                        <p className="text-xs sm:text-sm text-slate-600 line-clamp-3 leading-relaxed mt-2 font-normal">
+
+                        <h3 className="font-display font-bold text-lg sm:text-xl text-[#071B70] group-hover:text-[#087CCB] transition-colors leading-snug">
+                          <Link href={`/case-studies/${project.slug}`}>{project.title}</Link>
+                        </h3>
+
+                        <p className="text-xs sm:text-sm text-slate-600 line-clamp-2 leading-relaxed">
                           {project.summary}
                         </p>
                       </div>
+                    </div>
 
-                      {/* Deliverables tags */}
-                      <div className="flex flex-wrap gap-1.5 pt-1">
-                        {project.deliverables.slice(0, 3).map((d) => (
-                          <span key={d} className="text-[10px] font-semibold bg-white px-2 py-0.5 rounded-md border border-slate-200 text-slate-600">
-                            {d}
-                          </span>
-                        ))}
-                      </div>
-
-                      {/* Performance metrics row */}
-                      <div className="grid grid-cols-3 gap-2 pt-4 border-t border-slate-200/80">
+                    <div className="space-y-3.5">
+                      <div className="grid grid-cols-3 gap-2 p-2.5 rounded-xl bg-[#F8FAFC] border border-slate-200/80 tabular-nums">
                         {project.metrics.map((m) => (
-                          <div key={m.label} className="p-2 rounded-xl skeuo-well text-center">
-                            <div className="font-display font-extrabold text-sm sm:text-base text-[#071B70]">{m.value}</div>
-                            <div className="text-[9px] text-slate-500 font-medium truncate mt-0.5">{m.label}</div>
+                          <div key={m.label} className="text-center">
+                            <div className="font-display font-extrabold text-sm sm:text-base text-[#071B70]">
+                              {m.value}
+                            </div>
+                            <div className="text-[9.5px] text-slate-500 font-medium truncate mt-0.5">
+                              {m.label}
+                            </div>
                           </div>
                         ))}
                       </div>
+
+                      <div className="pt-2.5 border-t border-slate-100 flex items-center justify-between gap-3">
+                        <div className="flex flex-wrap gap-1.5 min-w-0">
+                          {project.deliverables.slice(0, 2).map((d) => (
+                            <span
+                              key={d}
+                              className="text-[10px] font-semibold bg-white px-2 py-0.5 rounded-full border border-slate-200 text-slate-500 truncate"
+                            >
+                              {d}
+                            </span>
+                          ))}
+                        </div>
+                        <Link
+                          href={`/case-studies/${project.slug}`}
+                          className="inline-flex items-center gap-1.5 text-xs font-bold text-[#071B70] hover:text-[#087CCB] shrink-0 group/link"
+                        >
+                          <span>Read Study</span>
+                          <ArrowUpRight className="w-3.5 h-3.5 transition-transform group-hover/link:translate-x-0.5 group-hover/link:-translate-y-0.5" />
+                        </Link>
+                      </div>
                     </div>
                   </div>
-
-                  <div className="p-6 pt-0">
-                    <Link
-                      href={`/case-studies/${project.slug}`}
-                      className="inline-flex items-center justify-between w-full p-3 rounded-2xl btn-skeuo-pearl text-xs font-bold transition-all duration-200"
-                    >
-                      <span>Read Complete Case Study</span>
-                      <ArrowRight className="w-4 h-4" />
-                    </Link>
-                  </div>
-                </div>
-              </ScrollReveal>
-            ))}
+                </ScrollReveal>
+              );
+            })}
           </div>
-
-          {filteredProjects.length === 0 && (
-            <div className="text-center py-20 text-slate-500">
-              No case studies found for this category.
-            </div>
-          )}
         </div>
       </section>
 
       {/* ═══════════════════════════════════════════════════════════
-          BOTTOM CTA (LIGHT PORCELAIN FEATURE CARD)
+          BOTTOM EXECUTIVE CTA (DARK ROYAL NAVY)
          ═══════════════════════════════════════════════════════════ */}
-      <section className="py-16 lg:py-20 bg-white border-t border-slate-200">
+      <section className="py-10 sm:py-14 bg-white border-t border-slate-200">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="rounded-3xl bg-gradient-to-br from-white via-[#F7F9FC] to-[#EDF4FC] p-8 sm:p-12 lg:p-16 border border-slate-200/90 shadow-[inset_0_1px_0_rgba(255,255,255,1),0_24px_54px_-16px_rgba(7,27,112,0.14)] flex flex-col lg:flex-row lg:items-center justify-between gap-8">
-            <div className="space-y-3 max-w-2xl">
-              <span className="font-mono-tag text-xs font-semibold uppercase tracking-widest text-[#087CCB] block">
-                Your Turn to Scale
-              </span>
-              <h2 className="font-display font-extrabold text-3xl sm:text-5xl text-[#071B70] tracking-tight">
-                Ready to Achieve Similar Results?
-              </h2>
-              <p className="text-base sm:text-lg text-slate-600 leading-relaxed">
-                Tell us your current bottlenecks. We will conduct an audit of your marketing channels and share a custom roadmap with zero obligations.
-              </p>
-            </div>
+          <div className="relative rounded-3xl bg-linear-to-br from-[#071B70] via-[#06165A] to-[#030A2E] text-white p-7 sm:p-11 lg:p-14 overflow-hidden border border-white/10 shadow-[0_32px_72px_-18px_rgba(7,27,112,0.5)]">
+            <div className="absolute inset-0 bg-grid-dark opacity-45 pointer-events-none" />
+            <div className="absolute -top-28 right-1/4 w-[380px] h-[380px] bg-[#00BCEB]/18 rounded-full blur-3xl pointer-events-none" />
+            <div className="absolute -bottom-24 left-12 w-[260px] h-[260px] bg-[#FFC400]/12 rounded-full blur-3xl pointer-events-none" />
 
-            <div className="flex flex-col sm:flex-row lg:flex-col gap-3 shrink-0">
-              <Link href="/contact" className="btn-primary group">
-                <span>Start a Conversation</span>
-                <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
-              </Link>
-              <a
-                href="https://wa.me/918280788689"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="btn-secondary"
-              >
-                <span>Direct WhatsApp Chat</span>
-              </a>
+            <div className="relative z-10 flex flex-col lg:flex-row lg:items-center justify-between gap-6 sm:gap-8">
+              <div className="space-y-3 max-w-2xl">
+                <div className="inline-flex items-center gap-2 font-mono-tag text-[10px] sm:text-[11px] uppercase tracking-widest text-[#00BCEB] bg-white/[0.08] px-3.5 py-1.5 rounded-full border border-white/15">
+                  <span className="w-2 h-2 rounded-full bg-[#FFC400]" />
+                  <span>Your Turn to Scale</span>
+                </div>
+                <h2 className="font-display font-black text-2xl sm:text-4xl lg:text-5xl text-white tracking-tight leading-[1.08]">
+                  Ready to Achieve Similar Results?
+                </h2>
+                <p className="text-sm sm:text-lg text-slate-300 leading-relaxed">
+                  Tell us your current bottlenecks. We will audit your growth channels and map a clear revenue roadmap with zero obligations.
+                </p>
+              </div>
+
+              <div className="flex flex-col sm:flex-row lg:flex-col gap-3 shrink-0">
+                <Link href="/contact" className="btn-gold group justify-center">
+                  <span>Start a Conversation</span>
+                  <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
+                </Link>
+                <a
+                  href="https://wa.me/918280788689?text=Hello%20NovaSpark%2C%20I%20would%20like%20to%20discuss%20growth%20for%20my%20business."
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center justify-center gap-2 min-h-[3.125rem] px-7 py-3 rounded-full border border-white/25 bg-white/[0.06] hover:bg-white/[0.14] text-white font-display text-sm font-semibold transition-colors"
+                >
+                  <span>Direct WhatsApp Chat</span>
+                  <ArrowRight className="w-4 h-4 text-[#00BCEB]" />
+                </a>
+              </div>
             </div>
           </div>
         </div>

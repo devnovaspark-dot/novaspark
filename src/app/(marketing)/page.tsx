@@ -417,14 +417,17 @@ export default function HomePage() {
       {/* ═══════════════════════════════════════════════════════════
           SECTION 1 — HERO (EXECUTIVE EDITORIAL + AUDITED TELEMETRY)
          ═══════════════════════════════════════════════════════════ */}
-      <section className="relative pt-5 pb-8 sm:pt-7 sm:pb-12 lg:pt-12 lg:pb-16 bg-gradient-to-b from-[#F7F9FC] via-[#FAFBFD] to-white border-b border-slate-200/80 overflow-hidden">
-        <div className="absolute inset-0 bg-grid-subtle opacity-60 pointer-events-none" />
+      <section className="relative pt-6 pb-10 sm:pt-9 sm:pb-14 lg:pt-14 lg:pb-18 bg-hero-mesh border-b border-slate-200/80 overflow-hidden">
+        <div className="absolute inset-0 bg-grid-subtle opacity-65 pointer-events-none" />
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 lg:gap-12 items-center">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-7 sm:gap-9 lg:gap-12 items-center">
             <div className="lg:col-span-6 space-y-4 sm:space-y-5">
               <ScrollReveal delay={40}>
-                <div className="inline-flex items-center gap-2 px-3 py-1 sm:px-3.5 sm:py-1.5 rounded-full bg-white border border-slate-200/90 shadow-2xs">
-                  <span className="w-2 h-2 rounded-full bg-[#087CCB]" />
+                <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/90 backdrop-blur-md border border-slate-200/90 shadow-xs">
+                  <span className="relative flex h-2 w-2 shrink-0">
+                    <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#087CCB] opacity-75" />
+                    <span className="relative inline-flex rounded-full h-2 w-2 bg-[#087CCB]" />
+                  </span>
                   <span className="font-mono-tag text-[10px] sm:text-[11px] font-semibold uppercase tracking-widest text-[#071B70]">
                     Your Business, Our Strategy
                   </span>
@@ -432,9 +435,11 @@ export default function HomePage() {
               </ScrollReveal>
 
               <ScrollReveal delay={100}>
-                <h1 className="font-display font-black text-[1.95rem] sm:text-5xl lg:text-[3.5rem] text-[#071B70] tracking-tight leading-[1.08]">
+                <h1 className="font-display font-black text-[2rem] sm:text-5xl lg:text-[3.55rem] text-[#071B70] tracking-tight leading-[1.06]">
                   Turn Digital Attention{' '}
-                  <span className="text-[#087CCB] block sm:inline">Into Business Growth.</span>
+                  <span className="bg-linear-to-r from-[#071B70] via-[#087CCB] to-[#00BCEB] bg-clip-text text-transparent block sm:inline">
+                    Into Business Growth.
+                  </span>
                 </h1>
               </ScrollReveal>
 
@@ -458,18 +463,18 @@ export default function HomePage() {
               </ScrollReveal>
 
               <ScrollReveal delay={280}>
-                <div className="pt-4 border-t border-slate-200/90 grid grid-cols-3 gap-3 sm:gap-6 max-w-lg tabular-nums">
-                  <div>
-                    <div className="font-display font-black text-lg sm:text-2xl text-[#071B70]">100%</div>
-                    <div className="text-[11px] sm:text-xs text-slate-500 mt-0.5">Audited Real Data</div>
+                <div className="pt-5 border-t border-slate-200/80 grid grid-cols-3 gap-3 sm:gap-6 max-w-lg tabular-nums">
+                  <div className="space-y-0.5">
+                    <div className="font-display font-black text-xl sm:text-2xl text-[#071B70]">100%</div>
+                    <div className="text-[11px] sm:text-xs text-slate-500 font-medium">Audited Real Data</div>
                   </div>
-                  <div>
-                    <div className="font-display font-black text-lg sm:text-2xl text-[#087CCB]">3.8X</div>
-                    <div className="text-[11px] sm:text-xs text-slate-500 mt-0.5">Average Client ROAS</div>
+                  <div className="space-y-0.5 border-l border-slate-200/70 pl-3 sm:pl-5">
+                    <div className="font-display font-black text-xl sm:text-2xl text-[#087CCB]">3.8X</div>
+                    <div className="text-[11px] sm:text-xs text-slate-500 font-medium">Average Client ROAS</div>
                   </div>
-                  <div>
-                    <div className="font-display font-black text-lg sm:text-2xl text-[#071B70]">+240%</div>
-                    <div className="text-[11px] sm:text-xs text-slate-500 mt-0.5">Average Revenue Lift</div>
+                  <div className="space-y-0.5 border-l border-slate-200/70 pl-3 sm:pl-5">
+                    <div className="font-display font-black text-xl sm:text-2xl text-[#071B70]">+240%</div>
+                    <div className="text-[11px] sm:text-xs text-slate-500 font-medium">Average Revenue Lift</div>
                   </div>
                 </div>
               </ScrollReveal>
@@ -477,8 +482,8 @@ export default function HomePage() {
 
             <div className="lg:col-span-6 relative">
               <ScrollReveal delay={150} direction="left" className="w-full relative z-10">
-                <div className="relative rounded-2xl border border-slate-200/90 bg-white p-1.5 sm:p-2.5 shadow-[0_24px_56px_-16px_rgba(7,27,112,0.16)]">
-                  <div className="relative w-full aspect-4/3 rounded-xl overflow-hidden bg-slate-100">
+                <div className="relative rounded-3xl border border-slate-200/90 bg-white/90 p-2 sm:p-2.5 shadow-[0_32px_72px_-18px_rgba(7,27,112,0.18)] ring-1 ring-[#071B70]/5">
+                  <div className="relative w-full aspect-4/3 rounded-2xl overflow-hidden bg-slate-100">
                     <Image
                       src="/images/hero_studio.jpg"
                       alt="NovaSpark Digital Marketing Agency Studio"
@@ -500,11 +505,11 @@ export default function HomePage() {
          ═══════════════════════════════════════════════════════════ */}
       <section className="bg-white py-6 sm:py-9 border-b border-slate-200/80">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3 sm:gap-5 lg:gap-0 lg:divide-x divide-slate-200 tabular-nums">
+          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3 sm:gap-5 lg:gap-0 lg:divide-x divide-slate-200/80 tabular-nums">
             {AGENCY_METRICS_HIGHLIGHTS.map((metric, idx) => (
               <div
                 key={metric.label}
-                className={`p-3 sm:p-0 rounded-xl sm:rounded-none bg-[#F7F9FC] sm:bg-transparent border border-slate-200/70 sm:border-0 ${
+                className={`p-3.5 sm:p-0 rounded-2xl sm:rounded-none bg-[#F7F9FC] sm:bg-transparent border border-slate-200/70 sm:border-0 transition-colors ${
                   idx === 4 ? 'col-span-2 sm:col-span-1' : ''
                 } ${idx > 0 ? 'lg:pl-6' : ''} ${idx < 4 ? 'lg:pr-6' : ''}`}
               >
@@ -520,22 +525,22 @@ export default function HomePage() {
       </section>
 
       <section className="py-5 sm:py-6 bg-white border-b border-slate-200/80 overflow-hidden">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-3 text-center">
-          <span className="font-mono-tag text-[10px] font-semibold uppercase tracking-[0.18em] text-slate-400">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-3.5 text-center">
+          <span className="font-mono-tag text-[10px] font-semibold uppercase tracking-[0.2em] text-slate-400">
             Trusted by ambitious brands across India
           </span>
         </div>
         <div className="relative w-full overflow-hidden">
-          <div className="absolute left-0 top-0 bottom-0 w-14 sm:w-28 bg-gradient-to-r from-white to-transparent z-10 pointer-events-none" />
-          <div className="absolute right-0 top-0 bottom-0 w-14 sm:w-28 bg-gradient-to-l from-white to-transparent z-10 pointer-events-none" />
+          <div className="absolute left-0 top-0 bottom-0 w-16 sm:w-32 bg-gradient-to-r from-white to-transparent z-10 pointer-events-none" />
+          <div className="absolute right-0 top-0 bottom-0 w-16 sm:w-32 bg-gradient-to-l from-white to-transparent z-10 pointer-events-none" />
 
           <div className="animate-marquee items-center">
             {[...AGENCY_CLIENT_LOGOS, ...AGENCY_CLIENT_LOGOS].map((client, idx) => (
               <div
                 key={`${client.name}-${idx}`}
-                className="flex items-center justify-center mx-4 sm:mx-7 px-3.5 py-2 rounded-xl bg-[#F7F9FC] border border-slate-200/70 shadow-2xs shrink-0 hover:border-[#087CCB]/40 transition-colors"
+                className="flex items-center justify-center mx-3.5 sm:mx-6 px-4 py-2.5 rounded-2xl bg-[#F8FAFC] border border-slate-200/80 shadow-2xs shrink-0 hover:bg-white hover:border-[#087CCB]/40 hover:shadow-xs transition-all group"
               >
-                <div className="relative h-7 w-24 sm:h-8 sm:w-28">
+                <div className="relative h-7 w-24 sm:h-8 sm:w-28 opacity-90 group-hover:opacity-100 transition-opacity">
                   <Image
                     src={client.src}
                     alt={client.name}
@@ -1404,12 +1409,12 @@ export default function HomePage() {
       {/* ═══════════════════════════════════════════════════════════
           SECTION 3 — AGENCY THESIS (CLEAN 2-COLUMN VISUAL EDITORIAL)
          ═══════════════════════════════════════════════════════════ */}
-      <section className="py-9 sm:py-12 lg:py-16 bg-white border-b border-slate-200">
+      <section className="py-10 sm:py-14 lg:py-18 bg-white border-b border-slate-200">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 lg:gap-12 items-center">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-7 sm:gap-9 lg:gap-12 items-center">
             <div className="lg:col-span-5">
-              <div className="relative w-full aspect-4/3 rounded-2xl border border-slate-200/90 p-1.5 sm:p-2 bg-white shadow-[0_18px_40px_-14px_rgba(7,27,112,0.12)] overflow-hidden">
-                <div className="relative w-full h-full rounded-xl overflow-hidden bg-slate-100">
+              <div className="relative w-full aspect-4/3 rounded-3xl border border-slate-200/90 p-2 bg-white shadow-[0_24px_54px_-16px_rgba(7,27,112,0.14)] ring-1 ring-[#071B70]/5 overflow-hidden">
+                <div className="relative w-full h-full rounded-2xl overflow-hidden bg-slate-100">
                   <Image
                     src="/images/team_office.jpg"
                     alt="NovaSpark Agency Collaboration"
@@ -1423,7 +1428,8 @@ export default function HomePage() {
 
             <div className="lg:col-span-7 space-y-4 sm:space-y-5">
               <div className="space-y-2">
-                <span className="font-mono-tag text-xs font-semibold uppercase tracking-widest text-[#087CCB] block">
+                <span className="inline-flex items-center gap-2 font-mono-tag text-xs font-semibold uppercase tracking-widest text-[#087CCB]">
+                  <span className="w-5 h-[2px] bg-[#087CCB]" />
                   Agency Philosophy
                 </span>
                 <h2 className="font-display font-extrabold text-2xl sm:text-4xl lg:text-[2.65rem] text-[#071B70] tracking-tight leading-[1.1]">
@@ -1437,18 +1443,22 @@ export default function HomePage() {
               </p>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5 sm:gap-4 pt-1">
-                <div className="rounded-xl bg-[#F7F9FC] border border-slate-200/90 p-4 sm:p-5 space-y-1.5 hover:border-[#087CCB]/40 transition-colors">
-                  <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#071B70]">
-                    <CheckCircle2 className="w-4 h-4 text-[#087CCB] shrink-0" />
+                <div className="rounded-2xl bg-[#F8FAFC] border border-slate-200/90 p-4 sm:p-5 space-y-2 hover:bg-white hover:border-[#087CCB]/45 hover:shadow-sm transition-all">
+                  <div className="flex items-center gap-2.5 text-xs font-bold uppercase tracking-wider text-[#071B70]">
+                    <span className="w-7 h-7 rounded-lg bg-[#087CCB]/10 flex items-center justify-center shrink-0">
+                      <CheckCircle2 className="w-4 h-4 text-[#087CCB]" />
+                    </span>
                     <span>Full-Funnel Ownership</span>
                   </div>
                   <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
                     From high-intent search capture and brand storytelling to landing UX and customer retention.
                   </p>
                 </div>
-                <div className="rounded-xl bg-[#F7F9FC] border border-slate-200/90 p-4 sm:p-5 space-y-1.5 hover:border-[#087CCB]/40 transition-colors">
-                  <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#071B70]">
-                    <CheckCircle2 className="w-4 h-4 text-[#087CCB] shrink-0" />
+                <div className="rounded-2xl bg-[#F8FAFC] border border-slate-200/90 p-4 sm:p-5 space-y-2 hover:bg-white hover:border-[#087CCB]/45 hover:shadow-sm transition-all">
+                  <div className="flex items-center gap-2.5 text-xs font-bold uppercase tracking-wider text-[#071B70]">
+                    <span className="w-7 h-7 rounded-lg bg-[#087CCB]/10 flex items-center justify-center shrink-0">
+                      <CheckCircle2 className="w-4 h-4 text-[#087CCB]" />
+                    </span>
                     <span>Audited Performance</span>
                   </div>
                   <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
@@ -1468,7 +1478,8 @@ export default function HomePage() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-3 sm:gap-4 mb-6 sm:mb-9">
             <div className="space-y-1.5">
-              <span className="font-mono-tag text-xs font-semibold uppercase tracking-widest text-[#087CCB] block">
+              <span className="inline-flex items-center gap-2 font-mono-tag text-xs font-semibold uppercase tracking-widest text-[#087CCB]">
+                <span className="w-5 h-[2px] bg-[#087CCB]" />
                 Full-Stack Capabilities
               </span>
               <h2 className="font-display font-extrabold text-2xl sm:text-4xl text-[#071B70] tracking-tight">
@@ -1499,7 +1510,7 @@ export default function HomePage() {
                 >
                   <div
                     className="absolute inset-x-0 top-0 h-[3px] opacity-0 group-hover:opacity-100 transition-opacity duration-200"
-                    style={{ backgroundColor: service.accent }}
+                    style={{ background: `linear-gradient(90deg, ${service.accent}, #00BCEB)` }}
                   />
 
                   <span className="font-display font-black text-3xl sm:text-4xl text-slate-100 group-hover:text-slate-200/80 transition-colors absolute top-3.5 right-4 select-none pointer-events-none tabular-nums">
@@ -1556,7 +1567,8 @@ export default function HomePage() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-3 sm:gap-4 mb-6 sm:mb-9">
             <div>
-              <span className="font-mono-tag text-xs font-semibold uppercase tracking-widest text-[#087CCB] block mb-1">
+              <span className="inline-flex items-center gap-2 font-mono-tag text-xs font-semibold uppercase tracking-widest text-[#087CCB] mb-1.5">
+                <span className="w-5 h-[2px] bg-[#087CCB]" />
                 The NovaSpark Difference
               </span>
               <h2 className="font-display font-extrabold text-2xl sm:text-4xl text-[#071B70] tracking-tight">
@@ -1569,8 +1581,8 @@ export default function HomePage() {
           </div>
 
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 lg:gap-8 items-start">
-            {/* Left: Interactive 01-06 Principle Selector */}
-            <div className="lg:col-span-5 divide-y divide-slate-200/80 border border-slate-200 bg-white rounded-2xl overflow-hidden shadow-xs">
+            {/* Left: Modern Floating Pill-Row 01-06 Principle Selector */}
+            <div className="lg:col-span-5 p-2 space-y-1 border border-slate-200/90 bg-white rounded-2xl shadow-xs">
               {DIFFERENTIATORS.map((item, idx) => {
                 const IconComp = item.icon;
                 const isActive = idx === activeDiffIdx;
@@ -1580,10 +1592,10 @@ export default function HomePage() {
                     type="button"
                     onClick={() => setActiveDiffIdx(idx)}
                     onMouseEnter={() => setActiveDiffIdx(idx)}
-                    className={`w-full text-left px-4 py-3 sm:px-5 sm:py-3.5 flex items-center justify-between gap-4 transition-colors cursor-pointer ${
+                    className={`w-full text-left px-4 py-3 sm:px-4 sm:py-3.5 rounded-xl flex items-center justify-between gap-4 transition-all cursor-pointer ${
                       isActive
-                        ? 'bg-[#071B70] text-white'
-                        : 'bg-white text-[#071B70] hover:bg-slate-50'
+                        ? 'bg-linear-to-r from-[#071B70] to-[#0B2A9E] text-white shadow-sm'
+                        : 'bg-transparent text-[#071B70] hover:bg-slate-50'
                     }`}
                   >
                     <div className="flex items-center gap-3 min-w-0">
@@ -1615,7 +1627,7 @@ export default function HomePage() {
                   <span className="font-mono-tag text-xs font-bold uppercase tracking-wider text-[#087CCB]">
                     Principle {activeDiff.step} / 06
                   </span>
-                  <span className="font-mono-tag text-[11px] sm:text-xs font-bold text-[#071B70] bg-[#FFC400]/25 px-3 py-1 rounded-full">
+                  <span className="font-mono-tag text-[11px] sm:text-xs font-bold text-[#071B70] bg-[#FFC400]/25 border border-[#FFC400]/40 px-3 py-1 rounded-full">
                     {activeDiff.guarantee}
                   </span>
                 </div>
@@ -1630,7 +1642,7 @@ export default function HomePage() {
                 </div>
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5 sm:gap-4 pt-1">
-                  <div className="p-3.5 sm:p-4 rounded-xl bg-slate-50 border border-slate-200/80 space-y-1.5">
+                  <div className="p-4 rounded-2xl bg-slate-50 border border-slate-200/80 space-y-1.5">
                     <div className="flex items-center gap-2">
                       <XCircle className="w-4 h-4 text-slate-400 shrink-0" />
                       <span className="font-mono-tag text-[10px] font-bold uppercase tracking-wider text-slate-500">
@@ -1641,14 +1653,15 @@ export default function HomePage() {
                       {activeDiff.traditional}
                     </p>
                   </div>
-                  <div className="p-3.5 sm:p-4 rounded-xl bg-[#071B70] text-white border border-[#071B70] space-y-1.5 shadow-md">
-                    <div className="flex items-center gap-2">
+                  <div className="relative p-4 rounded-2xl bg-linear-to-br from-[#071B70] via-[#06165A] to-[#040D36] text-white border border-[#00BCEB]/30 space-y-1.5 shadow-[0_14px_30px_-10px_rgba(7,27,112,0.45)] overflow-hidden">
+                    <div className="absolute inset-0 bg-grid-dark opacity-30 pointer-events-none" />
+                    <div className="relative z-10 flex items-center gap-2">
                       <CheckCircle2 className="w-4 h-4 text-[#FFC400] shrink-0" />
                       <span className="font-mono-tag text-[10px] font-bold uppercase tracking-wider text-[#00BCEB]">
                         NovaSpark Standard
                       </span>
                     </div>
-                    <p className="text-xs sm:text-sm text-slate-100 font-medium leading-relaxed">
+                    <p className="relative z-10 text-xs sm:text-sm text-slate-100 font-medium leading-relaxed">
                       {activeDiff.novaspark}
                     </p>
                   </div>
@@ -1666,7 +1679,8 @@ export default function HomePage() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex flex-col md:flex-row md:items-end justify-between mb-6 sm:mb-9 gap-3 sm:gap-4">
             <div>
-              <span className="font-mono-tag text-xs text-[#087CCB] uppercase tracking-widest font-semibold block mb-1">
+              <span className="inline-flex items-center gap-2 font-mono-tag text-xs text-[#087CCB] uppercase tracking-widest font-semibold mb-1.5">
+                <span className="w-5 h-[2px] bg-[#087CCB]" />
                 Selected Case Studies
               </span>
               <h2 className="font-display font-extrabold text-2xl sm:text-4xl text-[#071B70] tracking-tight">
@@ -1797,7 +1811,8 @@ export default function HomePage() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex flex-col md:flex-row md:items-end justify-between mb-6 sm:mb-9 gap-3 sm:gap-4">
             <div>
-              <span className="font-mono-tag text-xs text-[#087CCB] uppercase tracking-widest font-semibold block mb-1">
+              <span className="inline-flex items-center gap-2 font-mono-tag text-xs text-[#087CCB] uppercase tracking-widest font-semibold mb-1.5">
+                <span className="w-5 h-[2px] bg-[#087CCB]" />
                 Vertical Playbooks
               </span>
               <h2 className="font-display font-extrabold text-2xl sm:text-4xl text-[#071B70] tracking-tight">
@@ -1857,7 +1872,8 @@ export default function HomePage() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex flex-col md:flex-row md:items-end justify-between mb-6 sm:mb-9 gap-3 sm:gap-4">
             <div>
-              <span className="font-mono-tag text-xs text-[#087CCB] uppercase tracking-widest font-semibold block mb-1">
+              <span className="inline-flex items-center gap-2 font-mono-tag text-xs text-[#087CCB] uppercase tracking-widest font-semibold mb-1.5">
+                <span className="w-5 h-[2px] bg-[#087CCB]" />
                 Leadership
               </span>
               <h2 className="font-display font-extrabold text-2xl sm:text-4xl text-[#071B70] tracking-tight">
@@ -1923,7 +1939,8 @@ export default function HomePage() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-5">
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-2 sm:gap-3">
             <div>
-              <span className="font-mono-tag text-xs text-[#087CCB] uppercase tracking-widest font-semibold block mb-1">
+              <span className="inline-flex items-center gap-2 font-mono-tag text-xs text-[#087CCB] uppercase tracking-widest font-semibold mb-1.5">
+                <span className="w-5 h-[2px] bg-[#087CCB]" />
                 Client Proof
               </span>
               <h2 className="font-display font-extrabold text-2xl sm:text-4xl text-[#071B70] tracking-tight">
@@ -2035,7 +2052,8 @@ export default function HomePage() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex flex-col md:flex-row md:items-end justify-between mb-6 sm:mb-9 gap-3 sm:gap-4">
             <div>
-              <span className="font-mono-tag text-xs text-[#087CCB] uppercase tracking-widest font-semibold block mb-1">
+              <span className="inline-flex items-center gap-2 font-mono-tag text-xs text-[#087CCB] uppercase tracking-widest font-semibold mb-1.5">
+                <span className="w-5 h-[2px] bg-[#087CCB]" />
                 Growth Intelligence &amp; Playbooks
               </span>
               <h2 className="font-display font-extrabold text-2xl sm:text-4xl text-[#071B70] tracking-tight">
@@ -2199,9 +2217,10 @@ export default function HomePage() {
          ═══════════════════════════════════════════════════════════ */}
       <section className="py-9 sm:py-12 lg:py-16 bg-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="relative rounded-2xl sm:rounded-3xl bg-gradient-to-br from-[#071B70] via-[#06165A] to-[#040D36] text-white p-6 sm:p-10 lg:p-14 overflow-hidden border border-white/10 shadow-[0_28px_60px_-16px_rgba(7,27,112,0.45)]">
+          <div className="relative rounded-3xl bg-linear-to-br from-[#071B70] via-[#06165A] to-[#030A2E] text-white p-7 sm:p-11 lg:p-14 overflow-hidden border border-white/10 shadow-[0_32px_72px_-18px_rgba(7,27,112,0.5)]">
             <div className="absolute inset-0 bg-grid-dark opacity-45 pointer-events-none" />
-            <div className="absolute -top-24 right-1/4 w-[340px] h-[340px] bg-[#00BCEB]/15 rounded-full blur-3xl pointer-events-none" />
+            <div className="absolute -top-28 right-1/4 w-[380px] h-[380px] bg-[#00BCEB]/18 rounded-full blur-3xl pointer-events-none" />
+            <div className="absolute -bottom-24 left-12 w-[260px] h-[260px] bg-[#FFC400]/12 rounded-full blur-3xl pointer-events-none" />
 
             <div className="relative z-10 flex flex-col lg:flex-row lg:items-center justify-between gap-6 sm:gap-8">
               <div className="space-y-3 sm:space-y-4 max-w-2xl">
