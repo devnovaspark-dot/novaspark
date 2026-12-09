@@ -23,8 +23,6 @@ import {
   FileText,
   Globe,
   TrendingUp,
-  Target,
-  Code2,
 } from 'lucide-react';
 import ScrollReveal from '@/components/ScrollReveal';
 import GrowthJourney from '@/components/GrowthJourney';
@@ -609,27 +607,21 @@ export default function HomePage() {
                     {BUSINESS_VERTICALS[0].summary}
                   </p>
 
-                  {/* Core HDM Pillars */}
-                  <ul className="space-y-1.5 text-xs text-slate-700 pt-0.5">
-                    <li className="flex items-start gap-2">
-                      <CheckCircle2 className="w-3.5 h-3.5 text-[#FF7900] mt-0.5 shrink-0" />
-                      <span>
-                        <strong className="text-[#071B70]">3·5·7 Execution Pods:</strong> Pre-vetted SEOs, Meta &amp; Google buyers, Reels editors, and Shopify/Next.js engineers operating exclusively for your brand.
-                      </span>
-                    </li>
-                    <li className="flex items-start gap-2">
-                      <CheckCircle2 className="w-3.5 h-3.5 text-[#FF7900] mt-0.5 shrink-0" />
-                      <span>
-                        <strong className="text-[#071B70]">Real-Time Timezone Overlap:</strong> Daily Slack standups and 15-minute response SLAs synced cleanly across EST, PST, MST, and AEST.
-                      </span>
-                    </li>
-                    <li className="flex items-start gap-2">
-                      <CheckCircle2 className="w-3.5 h-3.5 text-[#FF7900] mt-0.5 shrink-0" />
-                      <span>
-                        <strong className="text-[#071B70]">7-Day Turnkey Launch:</strong> Senior-governed workflows integrated directly into your stack with adaptable month-to-month terms.
-                      </span>
-                    </li>
-                  </ul>
+                  {/* Compact Proof Hairline Strip */}
+                  <div className="grid grid-cols-3 gap-3 py-3 border-y border-slate-200/80 tabular-nums">
+                    <div>
+                      <div className="font-display font-extrabold text-sm sm:text-base text-[#071B70]">7 Days</div>
+                      <div className="font-mono-tag text-[10px] text-slate-500">Squad Launch</div>
+                    </div>
+                    <div className="border-l border-slate-200/80 pl-3">
+                      <div className="font-display font-extrabold text-sm sm:text-base text-[#FF7900]">15-Min</div>
+                      <div className="font-mono-tag text-[10px] text-slate-500">Slack SLA</div>
+                    </div>
+                    <div className="border-l border-slate-200/80 pl-3">
+                      <div className="font-display font-extrabold text-sm sm:text-base text-[#071B70]">3·5·7 Pods</div>
+                      <div className="font-mono-tag text-[10px] text-slate-500">EST • AEST</div>
+                    </div>
+                  </div>
 
                   {/* Interactive Service & Model Selectors */}
                   <div className="space-y-2.5 pt-0.5">
@@ -677,7 +669,7 @@ export default function HomePage() {
                 </div>
 
                 {/* 60% Realistic Interactive Workspace & Global Bridge — HDM */}
-                <div className="lg:col-span-6 space-y-4">
+                <div className="lg:col-span-6">
                   <svg
                     viewBox="0 0 640 305"
                     className="w-full h-auto select-none"
@@ -978,101 +970,6 @@ export default function HomePage() {
                       </text>
                     </g>
                   </svg>
-
-                  {/* Interactive Service & Model Tabs + Dynamic Deliverables */}
-                  <div className="space-y-2.5">
-                    <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
-                      {[
-                        {
-                          id: 'web' as const,
-                          title: 'Web Design & Dev',
-                          sub: 'Popular • E-Comm',
-                          icon: Code2,
-                          activeBg: 'bg-[#FFF7ED]',
-                          activeBorder: 'border-[#FF7900]',
-                          iconStyle: 'bg-[#FF7900]/12 text-[#FF7900]',
-                        },
-                        {
-                          id: 'squads' as const,
-                          title: 'Dedicated Squads',
-                          sub: 'SEO, Ads & Slack',
-                          icon: Target,
-                          activeBg: 'bg-[#EDF5FD]',
-                          activeBorder: 'border-[#087CCB]',
-                          iconStyle: 'bg-[#087CCB]/12 text-[#087CCB]',
-                        },
-                        {
-                          id: 'growth' as const,
-                          title: 'Growth Bundle',
-                          sub: 'Turnkey Engine',
-                          icon: TrendingUp,
-                          activeBg: 'bg-[#ECFEFF]',
-                          activeBorder: 'border-[#00BCEB]',
-                          iconStyle: 'bg-[#00BCEB]/14 text-[#087CCB]',
-                        },
-                        {
-                          id: 'hourly' as const,
-                          title: 'Flexible Sprints',
-                          sub: 'On-Demand Queue',
-                          icon: Zap,
-                          activeBg: 'bg-[#FEFCE8]',
-                          activeBorder: 'border-[#FFC400]',
-                          iconStyle: 'bg-[#FFC400]/22 text-[#071B70]',
-                        },
-                      ].map((tile) => {
-                        const TileIcon = tile.icon;
-                        const isActive = hdmRole === tile.id;
-                        return (
-                          <button
-                            key={tile.id}
-                            type="button"
-                            onClick={() => setHdmRole(tile.id)}
-                            onMouseEnter={() => setHdmRole(tile.id)}
-                            className={`text-left rounded-xl p-2.5 transition-all duration-200 cursor-pointer border flex items-center gap-2 ${
-                              isActive
-                                ? `${tile.activeBg} ${tile.activeBorder} shadow-xs -translate-y-0.5`
-                                : 'bg-white border-slate-200/90 hover:border-slate-300'
-                            }`}
-                          >
-                            <span className={`w-7 h-7 rounded-lg flex items-center justify-center shrink-0 ${tile.iconStyle}`}>
-                              <TileIcon className="w-3.5 h-3.5" />
-                            </span>
-                            <span className="min-w-0">
-                              <span className="block font-display font-bold text-[11.5px] text-[#071B70] truncate">
-                                {tile.title}
-                              </span>
-                              <span className="block font-mono-tag text-[9px] font-semibold text-slate-500 truncate">
-                                {tile.sub}
-                              </span>
-                            </span>
-                          </button>
-                        );
-                      })}
-                    </div>
-
-                    <div className="rounded-2xl bg-white/95 border border-slate-200/90 px-4 py-2.5 shadow-xs flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
-                      <div className="flex items-center gap-2.5 min-w-0">
-                        <span className="px-2 py-0.5 rounded-md bg-[#071B70] text-[#FFC400] font-mono-tag text-[9.5px] font-bold tracking-wider uppercase shrink-0">
-                          {activeHdmDetail.badge}
-                        </span>
-                        <span className="font-mono-tag text-[10.5px] font-semibold text-slate-600 truncate">
-                          {activeHdmDetail.cadence}
-                        </span>
-                      </div>
-
-                      <div className="flex flex-wrap items-center gap-1.5">
-                        {activeHdmDetail.deliverables.map((item) => (
-                          <span
-                            key={item}
-                            className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-[#F8FAFC] border border-slate-200/90 text-[11px] font-semibold text-[#071B70]"
-                          >
-                            <CheckCircle2 className="w-3 h-3 text-[#FF7900] shrink-0" />
-                            {item}
-                          </span>
-                        ))}
-                      </div>
-                    </div>
-                  </div>
                 </div>
               </div>
             </ScrollReveal>
@@ -1327,6 +1224,22 @@ export default function HomePage() {
                   <p className="text-sm text-slate-600 leading-relaxed">
                     {BUSINESS_VERTICALS[1].summary}
                   </p>
+
+                  {/* Compact Proof Hairline Strip */}
+                  <div className="grid grid-cols-3 gap-3 py-3 border-y border-slate-200/80 tabular-nums">
+                    <div>
+                      <div className="font-display font-extrabold text-sm sm:text-base text-[#071B70]">10 Practices</div>
+                      <div className="font-mono-tag text-[10px] text-slate-500">Full-Stack</div>
+                    </div>
+                    <div className="border-l border-slate-200/80 pl-3">
+                      <div className="font-display font-extrabold text-sm sm:text-base text-[#087CCB]">6.8X ROAS</div>
+                      <div className="font-mono-tag text-[10px] text-slate-500">Peak Return</div>
+                    </div>
+                    <div className="border-l border-slate-200/80 pl-3">
+                      <div className="font-display font-extrabold text-sm sm:text-base text-[#071B70]">&lt;0.9s SLA</div>
+                      <div className="font-mono-tag text-[10px] text-slate-500">Next.js Speed</div>
+                    </div>
+                  </div>
 
                   {/* Interactive Capability Selectors */}
                   <div className="space-y-2.5 pt-0.5">
@@ -2067,12 +1980,12 @@ export default function HomePage() {
             </Link>
           </div>
 
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-6">
-            <article className="lg:col-span-7 card-tactile p-4 sm:p-6 group space-y-3.5 flex flex-col justify-between">
-              <div className="space-y-3">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-6 items-stretch">
+            <article className="lg:col-span-7 card-tactile p-4 sm:p-6 group flex flex-col justify-between gap-4">
+              <div className="space-y-3.5 flex-1 flex flex-col">
                 <Link
                   href="/contact"
-                  className="relative aspect-16/9 sm:aspect-16/10 w-full rounded-xl overflow-hidden bg-slate-100 block"
+                  className="relative aspect-16/9 sm:aspect-16/10 lg:aspect-auto lg:flex-1 lg:min-h-[260px] w-full rounded-xl overflow-hidden bg-slate-100 block"
                 >
                   <Image
                     src={ARTICLES[0].image}
@@ -2083,6 +1996,9 @@ export default function HomePage() {
                   />
                 </Link>
                 <div className="flex flex-wrap items-center gap-2 text-xs font-mono-tag text-slate-500">
+                  <span className="px-2.5 py-0.5 rounded-full bg-[#071B70] text-[#FFC400] font-bold uppercase text-[10px]">
+                    Featured Playbook
+                  </span>
                   <span className="px-2.5 py-0.5 rounded-full bg-[#EDF5FD] text-[#087CCB] font-bold uppercase text-[10px]">
                     {ARTICLES[0].category}
                   </span>
@@ -2094,10 +2010,25 @@ export default function HomePage() {
                   <Link href="/contact">{ARTICLES[0].title}</Link>
                 </h3>
                 <p className="text-slate-600 text-xs sm:text-base leading-relaxed">{ARTICLES[0].desc}</p>
+
+                <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5 p-3 rounded-xl bg-[#F8FAFC] border border-slate-200/80 text-[11px] font-semibold text-[#071B70]">
+                  <div className="flex items-center gap-1.5">
+                    <CheckCircle2 className="w-3.5 h-3.5 text-[#087CCB] shrink-0" />
+                    <span>Meta CAPI Pipeline</span>
+                  </div>
+                  <div className="flex items-center gap-1.5">
+                    <CheckCircle2 className="w-3.5 h-3.5 text-[#087CCB] shrink-0" />
+                    <span>Enhanced Conversions</span>
+                  </div>
+                  <div className="flex items-center gap-1.5">
+                    <CheckCircle2 className="w-3.5 h-3.5 text-[#087CCB] shrink-0" />
+                    <span>+30% Match Quality</span>
+                  </div>
+                </div>
               </div>
               <Link
                 href="/contact"
-                className="inline-flex items-center gap-2 text-xs sm:text-sm font-bold text-[#071B70] hover:text-[#087CCB] pt-2.5 border-t border-slate-100"
+                className="inline-flex items-center gap-2 text-xs sm:text-sm font-bold text-[#071B70] hover:text-[#087CCB] pt-3 border-t border-slate-100"
               >
                 <span>Read Article</span>
                 <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
