@@ -3,7 +3,7 @@ import { AGENCY_CASE_STUDIES } from '@/lib/agency-data';
 import { ALL_SERVICE_SLUGS } from '@/lib/services-detail-data';
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://novasparkdmagency.com';
+  const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://novasparkdigitalmarketingagency.com';
 
   const staticPages = [
     '',

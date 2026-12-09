@@ -1,8 +1,12 @@
 import type { Metadata } from 'next';
+import Script from 'next/script';
 import './globals.css';
 
 export const metadata: Metadata = {
-  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || 'http://localhost:3000'),
+  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || 'https://novasparkdigitalmarketingagency.com'),
+  verification: {
+    google: 'BwoYYzytyl8J1gKcsk0uhgDrDuuWj1_pwmKwr1GesKw',
+  },
   title: {
     default: 'NovaSpark — Digital Marketing Agency | Turn Attention Into Business Growth',
     template: '%s | NovaSpark Growth Agency',
@@ -59,6 +63,18 @@ export default function RootLayout({
   return (
     <html lang="en" data-scroll-behavior="smooth" className="scroll-smooth overflow-x-hidden">
       <body className="antialiased bg-white text-[#111827] overflow-x-hidden">
+        <Script
+          id="gtm-script"
+          strategy="afterInteractive"
+          src="https://www.googletagmanager.com/gtm.js?id=GTM-NNT84R95"
+        />
+        <Script id="gtm-datalayer" strategy="afterInteractive">
+          {`
+            window.dataLayer = window.dataLayer || [];
+            function gtag(){dataLayer.push(arguments);}
+            gtag('js', new Date());
+          `}
+        </Script>
         {children}
       </body>
     </html>
