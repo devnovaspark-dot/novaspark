@@ -132,12 +132,12 @@ export default function Footer() {
             </h4>
             <ul className="space-y-2.5 text-sm">
               {[
-                { name: 'Performance Marketing', tag: 'Google • Meta', href: '/services/performance-marketing' },
-                { name: 'SEO, AEO & GEO', tag: 'Search + AI', href: '/services/seo-aeo-geo' },
-                { name: 'Social Media Marketing', tag: 'Short-Form', href: '/services/social-media-marketing' },
-                { name: 'Content Marketing', tag: 'Pipeline', href: '/services/content-marketing' },
-                { name: 'Web Design & Development', tag: 'Next.js • CRO', href: '/services/web-design-development' },
-                { name: 'Amazon Marketing & PPC', tag: 'Marketplace', href: '/services/amazon-marketing-ppc' },
+                { name: 'Performance Marketing', tag: 'Google • Meta', href: '/services#performance-marketing' },
+                { name: 'SEO, AEO & GEO', tag: 'Search + AI', href: '/services#seo-aeo-geo' },
+                { name: 'Social Media Marketing', tag: 'Short-Form', href: '/services#social-media-marketing' },
+                { name: 'Content Marketing', tag: 'Pipeline', href: '/services#content-marketing' },
+                { name: 'Web Design & Development', tag: 'Next.js • CRO', href: '/services#web-design-development' },
+                { name: 'Amazon Marketing & PPC', tag: 'Marketplace', href: '/services#amazon-marketing-ppc' },
               ].map((srv) => (
                 <li key={srv.href}>
                   <Link

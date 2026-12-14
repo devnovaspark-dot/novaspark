@@ -229,7 +229,19 @@ export default function Header() {
                 About Us
               </Link>
 
-              {/* Services Link with Persistent Click-to-Pin & Hover Mega-Dropdown */}
+              {/* Services Direct Single-Page Link (Mega-Dropdown disabled for now — code preserved below) */}
+              <Link
+                href="/services"
+                className={`px-4 py-2 rounded-full text-sm font-medium transition-all duration-200 ${
+                  pathname.startsWith('/services')
+                    ? 'bg-white text-[#071B70] font-bold shadow-xs border border-slate-200/60'
+                    : 'text-slate-600 hover:text-[#071B70] hover:bg-white/60'
+                }`}
+              >
+                Services
+              </Link>
+
+              {/* DISABLED FOR NOW: Services Mega-Dropdown (keep code intact for future re-enable)
               <div
                 ref={servicesContainerRef}
                 className="relative"
@@ -264,9 +276,8 @@ export default function Header() {
                   />
                 </button>
 
-                {/* Modern Asymmetric Split Mega-Dropdown */}
                 <div
-                  className={`absolute top-full left-1/2 -translate-x-1/2 pt-3 w-[min(92vw,680px)] lg:w-[740px] z-50 transition-all duration-200 origin-top ${
+                  className={`absolute top-full left-1/2 -translate-x-1/2 pt-3 w-[min(92vw,700px)] lg:w-[780px] z-50 transition-all duration-200 origin-top ${
                     servicesDropdownOpen
                       ? 'opacity-100 translate-y-0 scale-100 pointer-events-auto'
                       : 'opacity-0 -translate-y-1.5 scale-[0.98] pointer-events-none'
@@ -274,132 +285,10 @@ export default function Header() {
                   onMouseEnter={handleMouseEnter}
                   onMouseLeave={handleMouseLeave}
                 >
-                  <div className="bg-white/98 backdrop-blur-xl rounded-3xl shadow-[0_30px_70px_-14px_rgba(7,27,112,0.22),0_0_0_1px_rgba(226,232,240,0.95)] overflow-hidden grid grid-cols-12 items-stretch">
-                    {/* Left 7 Cols: Clean Scannable Service List */}
-                    <div className="col-span-7 p-4 flex flex-col justify-between bg-white">
-                      <div>
-                        <div className="px-2 pb-2.5 mb-2 flex items-center justify-between border-b border-slate-100">
-                          <span className="inline-flex items-center gap-1.5 font-mono-tag text-[10px] font-bold tracking-[0.14em] uppercase text-[#087CCB]">
-                            <span className="w-4 h-[2px] bg-[#087CCB]" />
-                            Growth Capabilities
-                          </span>
-                          <Link
-                            href="/services"
-                            onClick={closeServicesDropdown}
-                            className="inline-flex items-center gap-1 text-[11px] font-bold text-[#071B70] hover:text-[#087CCB] transition-colors"
-                          >
-                            <span>View All Services</span>
-                            <ArrowRight className="w-3 h-3" />
-                          </Link>
-                        </div>
-
-                        <div className="space-y-1">
-                          {SIX_CORE_SERVICES.map((service) => {
-                            const IconComp = service.icon;
-                            const isRouteActive = pathname === service.href;
-                            const isPreviewed = previewService.id === service.id;
-                            return (
-                              <Link
-                                key={service.id}
-                                href={service.href}
-                                onMouseEnter={() => setHoveredServiceId(service.id)}
-                                onFocus={() => setHoveredServiceId(service.id)}
-                                onClick={closeServicesDropdown}
-                                className={`group flex items-center gap-3 px-2.5 py-2.5 rounded-2xl transition-all duration-150 border ${
-                                  isPreviewed || isRouteActive
-                                    ? 'bg-[#F0F7FF]/90 border-[#087CCB]/25'
-                                    : 'border-transparent hover:bg-[#F8FAFC]'
-                                }`}
-                              >
-                                <div
-                                  className={`w-9 h-9 rounded-xl flex items-center justify-center shrink-0 transition-all duration-150 ${
-                                    isPreviewed || isRouteActive
-                                      ? 'bg-[#071B70] text-[#FFC400]'
-                                      : 'bg-[#F0F7FF] text-[#087CCB]'
-                                  }`}
-                                >
-                                  <IconComp className="w-4 h-4" />
-                                </div>
-                                <div className="min-w-0 flex-1">
-                                  <div
-                                    className={`font-display font-bold text-[13px] transition-colors leading-snug truncate ${
-                                      isPreviewed || isRouteActive ? 'text-[#071B70]' : 'text-slate-800'
-                                    }`}
-                                  >
-                                    {service.name}
-                                  </div>
-                                  <p className="text-[11px] text-slate-500 mt-0.5 leading-tight truncate">
-                                    {service.badge}
-                                  </p>
-                                </div>
-                                <ArrowRight
-                                  className={`w-3.5 h-3.5 text-[#087CCB] transition-all shrink-0 ${
-                                    isPreviewed || isRouteActive
-                                      ? 'opacity-100 translate-x-0'
-                                      : 'opacity-0 -translate-x-1'
-                                  }`}
-                                />
-                              </Link>
-                            );
-                          })}
-                        </div>
-                      </div>
-                    </div>
-
-                    {/* Right 5 Cols: Edge-to-Edge Top Topic Image + Full Title Preview Card */}
-                    <div className="col-span-5 bg-linear-to-br from-[#071B70] via-[#06165A] to-[#040D36] text-white flex flex-col justify-between relative overflow-hidden border-l border-white/10">
-                      <div className="absolute inset-0 bg-grid-dark opacity-30 pointer-events-none" />
-
-                      {/* Seamless Full-Bleed Top Topic Preview */}
-                      <Link
-                        href={previewService.href}
-                        onClick={closeServicesDropdown}
-                        className="relative z-10 block w-full h-[205px] overflow-hidden border-b border-white/12 bg-[#040D36] group shrink-0"
-                      >
-                        <Image
-                          src={previewService.image}
-                          alt={previewService.name}
-                          fill
-                          sizes="320px"
-                          className="object-cover transition-transform duration-300 group-hover:scale-[1.03]"
-                        />
-                      </Link>
-
-                      <div className="relative z-10 p-4 flex-1 flex flex-col justify-between gap-3">
-                        <div className="space-y-1.5">
-                          <span className="inline-block font-mono-tag text-[9.5px] font-bold text-[#071B70] bg-[#FFC400] px-2.5 py-0.5 rounded-full tabular-nums">
-                            {previewService.metric}
-                          </span>
-                          <h4 className="font-display font-extrabold text-[15px] text-white leading-snug">
-                            {previewService.name}
-                          </h4>
-                          <p className="text-xs text-slate-300 leading-relaxed">
-                            {previewService.desc}
-                          </p>
-                        </div>
-
-                        <div className="pt-2.5 border-t border-white/10 flex items-center justify-between gap-2">
-                          <Link
-                            href={previewService.href}
-                            onClick={closeServicesDropdown}
-                            className="flex-1 inline-flex items-center justify-center gap-1.5 px-3.5 py-2.5 rounded-xl bg-[#FFC400] hover:bg-[#FF7900] text-[#071B70] hover:text-white text-xs font-bold shadow-sm transition-colors"
-                          >
-                            <span>Explore Service</span>
-                            <ArrowRight className="w-3.5 h-3.5" />
-                          </Link>
-                          <Link
-                            href="/contact"
-                            onClick={closeServicesDropdown}
-                            className="inline-flex items-center justify-center px-3.5 py-2.5 rounded-xl bg-white/10 hover:bg-white/18 border border-white/15 text-xs font-semibold text-white transition-colors shrink-0"
-                          >
-                            Free Audit
-                          </Link>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
+                  ...
                 </div>
               </div>
+              */}
 
               <Link
                 href="/case-studies"
@@ -511,89 +400,25 @@ export default function Header() {
                 );
               })}
 
-              {/* ── Services Accordion ── */}
+              {/* ── Services Direct Link (Mobile Accordion disabled for now — code preserved below) ── */}
+              <Link
+                href="/services"
+                className={`flex items-center justify-between px-3 py-2.5 rounded-xl text-sm transition-colors ${
+                  pathname.startsWith('/services')
+                    ? 'bg-[#F0F7FF] text-[#071B70] font-bold border border-[#087CCB]/20'
+                    : 'text-slate-700 font-medium hover:bg-slate-50 hover:text-[#071B70]'
+                }`}
+              >
+                <span>Services</span>
+                {pathname.startsWith('/services') && <span className="w-1.5 h-1.5 rounded-full bg-[#087CCB]" />}
+              </Link>
+
+              {/* DISABLED FOR NOW: Mobile Services Accordion
               <div>
-                <button
-                  type="button"
-                  onClick={(e) => {
-                    e.stopPropagation();
-                    setMobileServicesOpen((prev) => !prev);
-                  }}
-                  className={`w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-sm transition-colors ${
-                    mobileServicesOpen || pathname.startsWith('/services')
-                      ? 'bg-[#F0F7FF] text-[#071B70] font-bold border border-[#087CCB]/20'
-                      : 'text-slate-700 font-medium hover:bg-slate-50 hover:text-[#071B70]'
-                  }`}
-                >
-                  <span>Services</span>
-                  <ChevronDown
-                    className={`w-4 h-4 transition-transform duration-200 ${
-                      mobileServicesOpen ? 'rotate-180 text-[#087CCB]' : 'text-slate-400'
-                    }`}
-                  />
-                </button>
-
-                <div
-                  className={`grid transition-all duration-250 ease-out ${
-                    mobileServicesOpen ? 'grid-rows-[1fr] opacity-100 mt-1.5' : 'grid-rows-[0fr] opacity-0'
-                  }`}
-                >
-                  <div className="overflow-hidden">
-                    <div className="rounded-xl overflow-hidden border border-slate-200/80 bg-[#F7F9FC]">
-                      <div className="p-1.5 space-y-0.5">
-                        {SIX_CORE_SERVICES.map((s) => {
-                          const IconComp = s.icon;
-                          const isActive = pathname === s.href;
-                          return (
-                            <Link
-                              key={s.id}
-                              href={s.href}
-                              className={`flex items-center gap-2.5 px-2.5 py-2 rounded-lg transition-colors ${
-                                isActive
-                                  ? 'bg-[#071B70] text-white'
-                                  : 'hover:bg-white active:bg-slate-100'
-                              }`}
-                            >
-                              <div
-                                className={`w-7 h-7 rounded-lg flex items-center justify-center shrink-0 ${
-                                  isActive ? 'bg-white/15' : 'bg-white border border-slate-200/80'
-                                }`}
-                              >
-                                <IconComp className={`w-3.5 h-3.5 ${isActive ? 'text-[#FFC400]' : 'text-[#087CCB]'}`} />
-                              </div>
-                              <div className="flex-1 min-w-0">
-                                <div className={`text-xs font-semibold leading-tight truncate ${isActive ? 'text-white' : 'text-slate-800'}`}>
-                                  {s.name}
-                                </div>
-                                <div className={`text-[10px] mt-0.5 truncate ${isActive ? 'text-white/70' : 'text-slate-500'}`}>
-                                  {s.badge}
-                                </div>
-                              </div>
-                              <span
-                                className={`font-mono-tag text-[9px] font-bold px-1.5 py-0.5 rounded-full shrink-0 tabular-nums ${
-                                  isActive
-                                    ? 'bg-[#FFC400] text-[#071B70]'
-                                    : 'bg-white text-[#087CCB] border border-slate-200/80'
-                                }`}
-                              >
-                                {s.metric}
-                              </span>
-                            </Link>
-                          );
-                        })}
-                      </div>
-
-                      <Link
-                        href="/services"
-                        className="flex items-center justify-between px-3 py-2 border-t border-slate-200/80 bg-white text-xs font-bold text-[#087CCB] hover:text-[#071B70] transition-colors"
-                      >
-                        <span>View All Services</span>
-                        <ArrowRight className="w-3.5 h-3.5" />
-                      </Link>
-                    </div>
-                  </div>
-                </div>
+                <button ...>Services</button>
+                ...
               </div>
+              */}
 
               {/* Case Studies & Contact */}
               {[

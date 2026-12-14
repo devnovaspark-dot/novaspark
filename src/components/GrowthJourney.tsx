@@ -14,42 +14,42 @@ const JOURNEY_STAGES: JourneyStage[] = [
   {
     step: '01',
     name: 'Discover',
-    desc: 'Understand the business, audience, market and existing challenges.',
+    desc: 'We study your business, customers, market, and current marketing to find where money is leaking.',
     focus: 'Market & Unit Economics Audit',
     deliverable: 'Forensic Growth Diagnostic',
   },
   {
     step: '02',
     name: 'Strategize',
-    desc: 'Define objectives, positioning, channels and a clear growth roadmap.',
+    desc: 'We set goals, positioning and channels, then put them into a roadmap with dates and numbers.',
     focus: 'Positioning & Channel Architecture',
     deliverable: '90-Day Strategic Blueprint',
   },
   {
     step: '03',
     name: 'Create',
-    desc: 'Develop the creative direction, content, campaigns and digital experiences.',
+    desc: 'We build the brand story, content, campaigns, and landing pages your customers will see.',
     focus: 'Brand Storytelling & UX Craft',
     deliverable: 'Campaign & Web Creative System',
   },
   {
     step: '04',
     name: 'Execute',
-    desc: 'Launch marketing initiatives across relevant digital channels.',
+    desc: 'Campaigns go live on the channels that fit, with tracking in place from the first day.',
     focus: 'Full-Funnel Deployment & Tracking',
     deliverable: 'Live Omnichannel Launch',
   },
   {
     step: '05',
     name: 'Optimize',
-    desc: 'Analyze performance, identify opportunities and continuously improve.',
+    desc: "We review results every week, fix what's underperforming, and test new ads and pages.",
     focus: 'Data-Driven Iteration & CRO',
     deliverable: 'Weekly CAC & ROAS Tuning',
   },
   {
     step: '06',
     name: 'Scale',
-    desc: 'Expand successful strategies and build sustainable growth.',
+    desc: 'What works gets more budget and more channels, so growth keeps adding up.',
     focus: 'Compounding Market Leadership',
     deliverable: 'Sustainable Revenue Expansion',
   },
@@ -201,14 +201,14 @@ export default function GrowthJourney() {
           <div className="flex items-center gap-2.5 sm:gap-3">
             <span className="w-6 sm:w-8 h-[2px] bg-[#087CCB] shrink-0" />
             <span className="font-mono-tag text-[10px] sm:text-xs font-semibold uppercase tracking-widest text-[#087CCB]">
-              The Growth Framework • Predictable Outcomes
+              The growth framework • Predictable outcomes
             </span>
           </div>
           <h2 className="font-display font-extrabold text-2xl sm:text-4xl lg:text-5xl text-[#071B70] tracking-tight leading-tight">
-            The NovaSpark Growth Journey.
+            How NovaSpark Grows Your Business.
           </h2>
           <p className="text-slate-600 text-sm sm:text-lg leading-relaxed max-w-2xl">
-            Six disciplined stages that transform market intelligence into measurable, compounding revenue.
+            Six steps that take what we learn about your market and turn it into revenue you can measure.
           </p>
         </div>
 
