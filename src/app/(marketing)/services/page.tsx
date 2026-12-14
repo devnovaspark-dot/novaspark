@@ -5,11 +5,12 @@ import Link from 'next/link';
 import Image from 'next/image';
 import {
   ArrowRight,
+  ArrowDown,
   CheckCircle2,
+  XCircle,
   Sparkles,
   Search,
   Zap,
-  BarChart3,
   Globe,
   Share2,
   FileText,
@@ -19,19 +20,24 @@ import {
 } from 'lucide-react';
 import ScrollReveal from '@/components/ScrollReveal';
 
+type ServiceGroup = 'all' | 'acquisition' | 'search' | 'creative';
+
 interface UnifiedService {
   num: string;
   id: string;
+  group: Exclude<ServiceGroup, 'all'>;
+  shortTitle: string;
   title: string;
   category: string;
-  channels: string;
+  channels: string[];
   tagline: string;
   problem: string;
   solution: string;
   deliverables: string[];
-  businessValue: string;
+  outcome: string;
   metric: string;
   metricLabel: string;
+  cadence: string;
   image: string;
   icon: typeof Zap;
   accent: string;
@@ -41,27 +47,25 @@ const UNIFIED_SERVICES: UnifiedService[] = [
   {
     num: '01',
     id: 'performance-marketing',
+    group: 'acquisition',
+    shortTitle: 'Performance Ads',
     title: 'Performance Marketing',
-    category: 'Paid Search • Paid Social • B2B',
-    channels: 'Google Ads • Meta Ads • LinkedIn Ads',
+    category: 'Paid Search • Social • B2B',
+    channels: ['Google Ads', 'Meta Ads', 'LinkedIn Ads'],
     tagline:
-      'Paid ads on Google, Meta and other platforms, tracked with your own customer data. You lower the cost of each sale and put more money behind what works.',
-    problem:
-      'Wasted ad spend on low-intent queries, creative fatigue, and broken browser-pixel tracking that hides which campaigns actually produce paying customers.',
-    solution:
-      'We pair high-intent Google Search & Performance Max with Meta Conversions API (CAPI) and server-side tracking, feeding real purchase revenue directly back into bidding algorithms.',
+      'Paid ads tracked with your own customer data, lowering cost per sale while scaling winning campaigns.',
+    problem: 'Wasted ad spend and broken pixel tracking hiding real purchase ROI.',
+    solution: 'Google PMax + Meta CAPI server tracking tuned weekly to real revenue.',
     deliverables: [
-      'Google Search, Shopping & Performance Max Architecture',
-      'Full-Funnel Meta Ads (Prospecting, Retargeting & DPA)',
-      'LinkedIn B2B Account-Based Lead Generation',
-      'Meta CAPI & Google Enhanced Conversions Server Tracking',
-      'Weekly Creative Hook Testing & Negative Keyword Hygiene',
-      'Live Looker Studio ROAS, CPA & MER Dashboards',
+      'Google Search & PMax',
+      'Meta Ads & Dynamic Catalogs',
+      'LinkedIn B2B Lead Gen',
+      'First-Party CAPI Tracking',
     ],
-    businessValue:
-      'Predictable customer acquisition with lower cost per sale and clear visibility into what every rupee of ad spend returns.',
+    outcome: 'Lower cost per acquisition with live revenue attribution.',
     metric: '3.8X – 4.8X ROAS',
-    metricLabel: 'Verified Portfolio Return',
+    metricLabel: 'Verified Return',
+    cadence: '7–14 Days to Signal',
     image: '/images/dashboard_hero.jpg',
     icon: Zap,
     accent: '#087CCB',
@@ -69,27 +73,25 @@ const UNIFIED_SERVICES: UnifiedService[] = [
   {
     num: '02',
     id: 'seo-aeo-geo',
+    group: 'search',
+    shortTitle: 'SEO, AEO & GEO',
     title: 'SEO, AEO & GEO',
-    category: 'Search • Answer Engine • Generative Engine',
-    channels: 'Google Search • AI Overviews • ChatGPT • Perplexity',
+    category: 'Search & AI Answer Visibility',
+    channels: ['Google Search', 'AI Overviews', 'ChatGPT', 'Perplexity'],
     tagline:
-      'Rank on Google and get named in AI answers on Google AI Overviews, ChatGPT and Perplexity. AEO and GEO mean shaping your content so AI tools quote your brand.',
-    problem:
-      'Paid clicks get costlier every quarter while competitors capture organic buyers—and modern buyers increasingly ask AI answer engines before ever clicking a website.',
-    solution:
-      'We engineer technical SEO foundations, semantic topic clusters, high-authority digital PR, and structured entity schema so both Google and generative answer engines cite your brand first.',
+      'Rank on Google and get quoted inside AI answers on Google AI Overviews, ChatGPT, and Perplexity.',
+    problem: 'Rising ad CPCs while competitors capture organic and AI-cited demand.',
+    solution: 'Technical SEO, semantic topic hubs, and entity schema for Google & LLMs.',
     deliverables: [
-      'Full Technical SEO & Core Web Vitals Architecture Audit',
-      'High-Intent Commercial Keyword & Gap Intelligence',
-      'Answer Engine (AEO) & Generative Engine (GEO) Content Structuring',
-      'Rich Product, FAQ & Organization Schema Automation',
-      'Digital PR & Tier-1 Authority Backlink Acquisition',
-      'Search Share-of-Voice & Citation Tracking Reports',
+      'Technical SEO & Speed Audits',
+      'AEO & GEO AI Citation Structuring',
+      'Commercial Topic Clusters',
+      'Authority PR & Schema Markup',
     ],
-    businessValue:
-      'Compounding organic demand across search engines and AI platforms without paying for every click.',
+    outcome: 'Compounding non-branded traffic without paying for every click.',
     metric: '+180% Organic Lift',
-    metricLabel: 'Non-Branded Search Growth',
+    metricLabel: 'Search Growth',
+    cadence: '60–90 Days Compounding',
     image: '/images/team_office.jpg',
     icon: Search,
     accent: '#071B70',
@@ -97,27 +99,25 @@ const UNIFIED_SERVICES: UnifiedService[] = [
   {
     num: '03',
     id: 'social-media-marketing',
+    group: 'creative',
+    shortTitle: 'Social Media',
     title: 'Social Media Marketing',
-    category: 'Short-Form Video • Community • DM Funnels',
-    channels: 'Instagram Reels • YouTube Shorts • Creator UGC',
+    category: 'Short-Form Video & DM Funnels',
+    channels: ['Instagram Reels', 'YouTube Shorts', 'Creator UGC'],
     tagline:
-      'Build an audience that buys. Reels, creator collaborations and Instagram DM funnels turn followers into real enquiries.',
-    problem:
-      'Posting generic templates with zero engagement, disconnected brand voice, and follower counts that never translate into pipeline or store visits.',
-    solution:
-      'High-tempo vertical video production, creator seeding, editorial grid design, and automated Instagram DM conversion flows built around buyer intent.',
+      'Build an audience that buys through high-tempo Reels, creator collabs, and Instagram DM funnels.',
+    problem: 'Generic posts that collect passive views without driving real enquiries.',
+    solution: 'Vertical video storytelling paired with automated DM and WhatsApp capture.',
     deliverables: [
-      'Brand Voice, Visual Grid & Monthly Content Calendars',
-      'Short-Form Video Scripting & Production (Reels & Shorts)',
-      'Creator & Micro-Influencer Campaign Management',
-      'Automated Instagram DM & WhatsApp Enquiry Funnels',
-      'High-Engagement Carousels & Product Storytelling',
-      'Active Community Nurture & Retention Loops',
+      'Reels & YouTube Shorts Production',
+      'Creator & Influencer Seeding',
+      'Instagram DM Lead Funnels',
+      'Visual Grid & Community Growth',
     ],
-    businessValue:
-      'Stronger brand recall, lower paid acquisition costs through organic proof, and direct enquiry volume from social.',
+    outcome: 'Direct enquiry volume and lower paid CAC from organic proof.',
     metric: '+410% Reach',
-    metricLabel: 'Organic & Short-Form Lift',
+    metricLabel: 'Short-Form Lift',
+    cadence: 'Weekly Content Drops',
     image: '/images/work_fashion.jpg',
     icon: Share2,
     accent: '#FF7900',
@@ -125,27 +125,25 @@ const UNIFIED_SERVICES: UnifiedService[] = [
   {
     num: '04',
     id: 'content-marketing',
+    group: 'search',
+    shortTitle: 'Content',
     title: 'Content Marketing',
-    category: 'Buyer Enablement • Authority • BOFU',
-    channels: 'Blogs • Buying Guides • Comparison Pages • Whitepapers',
+    category: 'Buyer Enablement & BOFU',
+    channels: ['Buying Guides', 'Comparison Pages', 'Whitepapers'],
     tagline:
-      "Blogs, buying guides, comparison pages and whitepapers that answer your buyers' questions and keep bringing in leads long after they go live.",
-    problem:
-      'Shallow, generic articles that fail to rank, fail to persuade skeptical B2B or high-ticket buyers, and leave sales teams answering the same objections manually.',
-    solution:
-      'Bottom-of-funnel editorial assets, comparison hubs, case study narratives, and email nurture sequences engineered to educate buyers and close deals faster.',
+      'Buying guides, comparison pages, and whitepapers that answer buyer questions and bring in leads.',
+    problem: 'Generic articles that fail to rank or persuade high-intent buyers.',
+    solution: 'Bottom-of-funnel comparison pages, proof case studies, and email nurture.',
     deliverables: [
-      'Bottom-of-Funnel (BOFU) Comparison & Alternative Pages',
-      'Deep-Dive Buying Guides & Industry Whitepapers',
-      'Customer Proof Case Studies & Sales Enablement Decks',
-      'Topic Pillar & Internal Linking Architecture',
-      'Automated Email & Newsletter Nurture Sequences',
-      'Conversion Copywriting for High-Ticket Offers',
+      'BOFU Comparison & Guide Pages',
+      'Whitepapers & Case Studies',
+      'Topic Pillar Architecture',
+      'Automated Email Nurture',
     ],
-    businessValue:
-      'Shorter sales cycles, higher inbound lead quality, and evergreen content assets that generate pipeline month after month.',
+    outcome: 'Shorter sales cycles and evergreen inbound lead velocity.',
     metric: '3.2X Pipeline',
-    metricLabel: 'Inbound Lead Velocity',
+    metricLabel: 'Inbound Velocity',
+    cadence: 'Evergreen Monthly Assets',
     image: '/images/hero_studio.jpg',
     icon: FileText,
     accent: '#087CCB',
@@ -153,27 +151,25 @@ const UNIFIED_SERVICES: UnifiedService[] = [
   {
     num: '05',
     id: 'web-design-development',
+    group: 'creative',
+    shortTitle: 'Web & UI/UX',
     title: 'Web Design & Development',
-    category: 'Next.js Engineering • Figma UI/UX • CRO',
-    channels: 'Figma • Next.js 15 • React • Headless CMS',
+    category: 'Next.js • Figma • CRO',
+    channels: ['Figma', 'Next.js 15', 'Headless CMS'],
     tagline:
-      'Websites that load in under a second, designed in Figma and built around one job: turning visitors into enquiries.',
-    problem:
-      'Slow, template-heavy WordPress sites that frustrate mobile visitors, fail Core Web Vitals, and waste paid ad clicks on low-converting pages.',
-    solution:
-      'Bespoke UI/UX design systems in Figma paired with sub-second Next.js engineering, clean CRM lead routing, and conversion-tested landing page architecture.',
+      'Sub-second websites designed in Figma and engineered around one job: turning visitors into enquiries.',
+    problem: 'Slow template sites that waste ad clicks and fail mobile Core Vitals.',
+    solution: 'Bespoke Figma UI/UX + sub-second Next.js builds wired to your CRM.',
     deliverables: [
-      'Custom UI/UX Design Systems & Interactive Prototypes in Figma',
-      'Sub-Second Next.js & React Frontend Engineering',
-      'High-Converting Dedicated Ad Landing Pages & CRO',
-      'CRM, WhatsApp, Payment & Analytics API Integrations',
-      'Mobile-First Responsive & Accessible Architecture',
-      '99+ Google Lighthouse & Core Web Vitals Optimization',
+      'Custom Figma UI/UX Systems',
+      'Sub-Second Next.js Builds',
+      'Dedicated Ad Landing Pages',
+      'CRM, WhatsApp & Analytics Sync',
     ],
-    businessValue:
-      'Immediate brand authority, lower bounce rates, cheaper ad CPCs via higher Quality Scores, and 2X–3X higher conversion rates.',
+    outcome: '2X–3X higher conversion rates and lower ad CPCs.',
     metric: '99+ Core Vitals',
-    metricLabel: '<0.9s Load Speed SLA',
+    metricLabel: '<0.9s Load SLA',
+    cadence: '3–5 Weeks Launch',
     image: '/images/work_realestate.jpg',
     icon: Globe,
     accent: '#00BCEB',
@@ -181,27 +177,25 @@ const UNIFIED_SERVICES: UnifiedService[] = [
   {
     num: '06',
     id: 'amazon-marketing-ppc',
+    group: 'acquisition',
+    shortTitle: 'Amazon PPC',
     title: 'Amazon Marketing & PPC',
-    category: 'Marketplace Growth • DSP • Storefronts',
-    channels: 'Sponsored Products • Brands • DSP • A+ Content',
+    category: 'Marketplace & Storefronts',
+    channels: ['Sponsored Ads', 'Amazon DSP', 'A+ Content'],
     tagline:
-      'Amazon ads run with smart bidding, plus A+ content and storefronts that help your listings win the sale. ACOS is the share of sales you spend on ads, so lower is better.',
-    problem:
-      'Runaway ACoS eating marketplace margins, weak organic BSR velocity, unoptimized product listings, and competitors stealing Buy Box share.',
-    solution:
-      'Algorithmic keyword harvesting, tight Sponsored Products & DSP campaign segmentation, and high-converting A+ Content & Brand Storefronts.',
+      'Smart-bid Amazon ads paired with A+ content and brand storefronts that win the sale at lower ACoS.',
+    problem: 'Runaway ad spend eroding marketplace margins and Buy Box share.',
+    solution: 'Algorithmic bid harvesting, negative ASIN isolation, and A+ storefront CRO.',
     deliverables: [
-      'Sponsored Products, Brands & Display Campaign Architecture',
-      'Algorithmic Bid Harvesting & Negative ASIN Isolation',
-      'Amazon DSP Programmatic Retargeting & Conquesting',
-      'A+ Content Modules & Custom Brand Storefront Design',
-      'Catalog SEO, Title/Bullet Copy & Backend Search Terms',
-      'TACoS, Buy Box & Inventory-Aware Spend Governance',
+      'Sponsored Products & Brands',
+      'Amazon DSP Retargeting',
+      'A+ Content & Brand Storefronts',
+      'Catalog SEO & TACoS Control',
     ],
-    businessValue:
-      'Lower ACoS, higher organic Best Seller Rank (BSR), and defensible marketplace profitability.',
+    outcome: 'Lower ACoS and stronger organic Best Seller Rank.',
     metric: '-32% ACoS',
-    metricLabel: 'Ad Cost Compression',
+    metricLabel: 'Cost Compression',
+    cadence: '14–21 Days Tuning',
     image: '/images/work_restaurant.jpg',
     icon: TrendingUp,
     accent: '#FF7900',
@@ -209,27 +203,25 @@ const UNIFIED_SERVICES: UnifiedService[] = [
   {
     num: '07',
     id: 'local-seo',
+    group: 'search',
+    shortTitle: 'Local Maps',
     title: 'Local SEO & Google Maps',
-    category: 'Hyper-Local 3-Pack • Multi-Store Footfall',
-    channels: 'Google Business Profile • Maps 3-Pack • Reviews',
+    category: 'Google 3-Pack & Footfall',
+    channels: ['Google Business Profile', 'Maps 3-Pack', 'Reviews'],
     tagline:
-      'Own the Google Maps Top 3 for nearby high-intent searches, so more local shoppers find your store, call ahead, and walk in.',
-    problem:
-      'Local buyers searching nearby find older competitor listings instead, while inconsistent business citations and sparse reviews suppress map visibility.',
-    solution:
-      'Multi-location Google Business Profile optimization, standardized local citations, geo-tagged updates, and automated QR/WhatsApp review velocity systems.',
+      'Rank Top-3 on Google Maps for nearby searches so local shoppers call ahead and walk in.',
+    problem: 'Competitors capturing nearby map searches while reviews stay stagnant.',
+    solution: 'Multi-store GBP optimization, citation cleanup, and QR review velocity.',
     deliverables: [
-      'Google Business Profile Full Audit & Category Optimization',
-      'Local 3-Pack Ranking & Proximity Signal Engineering',
-      'Consistent NAP Citation Cleanup Across 60+ Directories',
-      'Automated Post-Visit Customer Review Funnels',
-      'Geo-Targeted Store & Neighborhood Landing Pages',
-      'Direction Requests, Call Tracking & Footfall Reporting',
+      'Google Business Profile Setup',
+      'Local 3-Pack Signal Tuning',
+      '60+ Directory Citation Sync',
+      'Automated Customer Reviews',
     ],
-    businessValue:
-      'Immediate increases in phone calls, Google Maps direction clicks, and high-intent store walk-ins.',
+    outcome: 'More phone calls, direction clicks, and store walk-ins.',
     metric: '+74% Footfall',
-    metricLabel: 'Local Store Visits & Calls',
+    metricLabel: 'Visits & Calls',
+    cadence: '14–30 Days Lift',
     image: '/images/Sri Pandurangan Divine Fresh.png',
     icon: MapPin,
     accent: '#087CCB',
@@ -237,27 +229,25 @@ const UNIFIED_SERVICES: UnifiedService[] = [
   {
     num: '08',
     id: 'branding-creative',
+    group: 'creative',
+    shortTitle: 'Brand & Creative',
     title: 'Branding & Creative Design',
-    category: 'Identity Systems • Direct-Response Art Direction',
-    channels: 'Brand Identity • Ad Creative Kits • Packaging',
+    category: 'Identity & Ad Creative Kits',
+    channels: ['Brand Systems', 'Motion Ads', 'Packaging'],
     tagline:
-      'Distinctive visual identities and conversion-focused ad creative systems that command premium positioning and outperform template ads.',
-    problem:
-      'Looking indistinguishable from competitors, fragmented visual assets across channels, and creative that collects likes without driving sales.',
-    solution:
-      'Complete brand identity systems paired with direct-response creative kits tested weekly against cost per lead and cost per acquisition.',
+      'Distinctive visual identities and conversion-tested ad creative kits built to command premium trust.',
+    problem: 'Blending into competitors with disconnected visuals that fail to convert.',
+    solution: 'Cohesive brand guidelines + weekly direct-response creative testing.',
     deliverables: [
-      'Brand Positioning, Visual Identity & Typography Guidelines',
-      'Static & Motion Ad Creative Master Kits (Meta, Google, LinkedIn)',
-      'Pitch Decks, Sales Collateral & Product Art Direction',
-      'High-Converting E-Commerce Packaging & Visual Merchandising',
-      'Social Media Grid Systems & Creator Brief Templates',
-      'Creative Performance Audits & Hook Iteration Matrix',
+      'Visual Identity & Guidelines',
+      'Static & Motion Ad Kits',
+      'Pitch Decks & Sales Assets',
+      'Packaging & Art Direction',
     ],
-    businessValue:
-      'Stronger pricing power, instant market trust, and higher click-through and conversion rates across every paid and organic channel.',
+    outcome: 'Higher ad click-through rates and stronger pricing power.',
     metric: '100% Bespoke',
-    metricLabel: 'Conversion-Tested Creative',
+    metricLabel: 'Conversion Creative',
+    cadence: 'Weekly Hook Matrix',
     image: '/images/work_ecommerce.jpg',
     icon: Sparkles,
     accent: '#071B70',
@@ -297,8 +287,16 @@ const ROI_TIERS: Record<string, { leads: string; roas: string; time: string; boo
   },
 };
 
+const FILTER_TABS: { id: ServiceGroup; label: string }[] = [
+  { id: 'all', label: 'All Practices (8)' },
+  { id: 'acquisition', label: 'Paid & Marketplaces' },
+  { id: 'search', label: 'Search, AI & Content' },
+  { id: 'creative', label: 'Web, Social & Brand' },
+];
+
 export default function ServicesPage() {
   const [selectedServiceId, setSelectedServiceId] = useState(UNIFIED_SERVICES[0].id);
+  const [activeGroup, setActiveGroup] = useState<ServiceGroup>('all');
   const [activeChannelForSim, setActiveChannelForSim] = useState('Performance Marketing');
   const [spendTier, setSpendTier] = useState('₹1,00,000 – ₹2,50,000 / mo');
 
@@ -306,13 +304,17 @@ export default function ServicesPage() {
     UNIFIED_SERVICES.find((s) => s.id === selectedServiceId) || UNIFIED_SERVICES[0];
   const ActiveIcon = activeService.icon;
   const simData = ROI_TIERS[activeChannelForSim] || ROI_TIERS['Performance Marketing'];
+  const filteredServices =
+    activeGroup === 'all'
+      ? UNIFIED_SERVICES
+      : UNIFIED_SERVICES.filter((s) => s.group === activeGroup);
 
   return (
     <div className="flex flex-col w-full overflow-x-hidden bg-white text-[#111827]">
       {/* ═══════════════════════════════════════════════════════════
-          HERO SECTION + ALL-IN-ONE CAPABILITY INDEX
+          HERO SECTION + COMPACT PILL QUICK-JUMP
          ═══════════════════════════════════════════════════════════ */}
-      <section className="relative pt-8 pb-14 lg:pt-12 lg:pb-18 bg-hero-mesh border-b border-slate-200/80 overflow-hidden">
+      <section className="relative pt-8 pb-10 lg:pt-12 lg:pb-14 bg-hero-mesh border-b border-slate-200/80 overflow-hidden">
         <div className="absolute inset-0 bg-grid-subtle opacity-60 pointer-events-none" />
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
@@ -326,27 +328,30 @@ export default function ServicesPage() {
                 </div>
               </ScrollReveal>
 
-              <ScrollReveal delay={80}>
+              <ScrollReveal delay={70}>
                 <h1 className="font-display font-black text-3xl sm:text-5xl lg:text-[3.4rem] text-[#071B70] tracking-tight leading-[1.06]">
                   Six Core Services.{' '}
-                  <span className="text-[#087CCB]">One Team Running Everything.</span>
+                  <span className="bg-linear-to-r from-[#071B70] via-[#087CCB] to-[#00BCEB] bg-clip-text text-transparent">
+                    One Team Running Them.
+                  </span>
                 </h1>
               </ScrollReveal>
 
-              <ScrollReveal delay={140}>
+              <ScrollReveal delay={130}>
                 <p className="text-sm sm:text-lg text-slate-600 leading-relaxed max-w-xl">
-                  Explore everything NovaSpark provides in one place—paid acquisition, search &amp; AI visibility, social reels, buyer content, sub-second websites, Amazon PPC, local maps, and creative direction.
+                  Ads, search, AI visibility, social reels, content, and sub-second websites—unified under one revenue-accountable plan.
                 </p>
               </ScrollReveal>
 
-              <ScrollReveal delay={200}>
+              <ScrollReveal delay={180}>
                 <div className="flex flex-wrap items-center gap-3 pt-1">
                   <Link href="/contact" className="btn-primary group">
                     <span>Get Your Growth Plan</span>
                     <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
                   </Link>
-                  <a href="#capability-explorer" className="btn-secondary">
-                    <span>Explore All 8 Services</span>
+                  <a href="#capability-explorer" className="btn-secondary group">
+                    <span>Explore Scope</span>
+                    <ArrowDown className="w-4 h-4 text-[#087CCB] transition-transform group-hover:translate-y-0.5" />
                   </a>
                 </div>
               </ScrollReveal>
@@ -354,7 +359,7 @@ export default function ServicesPage() {
 
             {/* Clean Studio Image (Zero Overlays) */}
             <div className="lg:col-span-6">
-              <ScrollReveal delay={120} direction="left" className="w-full">
+              <ScrollReveal delay={110} direction="left" className="w-full">
                 <div className="relative w-full aspect-4/3 rounded-3xl border border-slate-200/90 bg-white p-2 shadow-[0_28px_64px_-18px_rgba(7,27,112,0.16)]">
                   <div className="relative w-full h-full rounded-2xl overflow-hidden bg-slate-100">
                     <Image
@@ -371,181 +376,238 @@ export default function ServicesPage() {
             </div>
           </div>
 
-          {/* Quick-Jump Index Strip to Every Service Section on This Page */}
-          <ScrollReveal delay={240}>
-            <div className="mt-10 sm:mt-12 pt-7 border-t border-slate-200/80">
-              <div className="flex items-center justify-between gap-4 mb-3.5">
-                <span className="font-mono-tag text-[10.5px] font-bold uppercase tracking-widest text-slate-500">
-                  Jump Directly To Any Service Below
+          {/* Compact Pill Jump Bar */}
+          <div className="mt-8 sm:mt-10 pt-6 border-t border-slate-200/80 flex flex-wrap items-center gap-2">
+            <span className="font-mono-tag text-[10px] font-bold uppercase tracking-widest text-slate-400 mr-2">
+              Quick Jump:
+            </span>
+            {UNIFIED_SERVICES.map((srv) => (
+              <a
+                key={srv.id}
+                href={`#${srv.id}`}
+                onClick={() => setSelectedServiceId(srv.id)}
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white hover:bg-[#071B70] text-xs font-semibold text-[#071B70] hover:text-white border border-slate-200/90 hover:border-[#071B70] transition-all shadow-2xs"
+              >
+                <span className="font-mono-tag text-[10px] text-[#087CCB] font-bold">
+                  {srv.num}
                 </span>
-                <span className="font-mono-tag text-[10.5px] font-bold text-[#087CCB]">
-                  8 Integrated Practices
-                </span>
-              </div>
-              <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-8 gap-2.5">
-                {UNIFIED_SERVICES.map((srv) => (
-                  <a
-                    key={srv.id}
-                    href={`#${srv.id}`}
-                    className="group rounded-2xl bg-white/90 hover:bg-white border border-slate-200/80 hover:border-[#087CCB]/50 p-3 transition-all shadow-2xs hover:shadow-sm"
-                  >
-                    <span className="font-mono-tag text-[10px] font-bold text-[#087CCB] block">
-                      {srv.num}
-                    </span>
-                    <span className="text-xs font-bold text-[#071B70] group-hover:text-[#087CCB] block leading-snug mt-0.5 line-clamp-2">
-                      {srv.title}
-                    </span>
-                  </a>
-                ))}
-              </div>
-            </div>
-          </ScrollReveal>
+                <span>{srv.shortTitle}</span>
+              </a>
+            ))}
+          </div>
         </div>
       </section>
 
       {/* ═══════════════════════════════════════════════════════════
-          INTERACTIVE MASTER-DETAIL CAPABILITY EXPLORER
+          UNIFIED INTERACTIVE SERVICE SCOPE CONSOLE
          ═══════════════════════════════════════════════════════════ */}
-      <section id="capability-explorer" className="py-12 sm:py-16 lg:py-20 bg-[#F7F9FC] border-b border-slate-200 scroll-mt-20">
+      <section
+        id="capability-explorer"
+        className="py-10 sm:py-14 bg-[#F7F9FC] border-b border-slate-200 scroll-mt-20"
+      >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
-            <div className="space-y-2 max-w-2xl">
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-7">
+            <div className="space-y-1.5">
               <span className="inline-flex items-center gap-2 font-mono-tag text-xs font-semibold uppercase tracking-widest text-[#087CCB]">
                 <span className="w-5 h-[2px] bg-[#087CCB]" />
                 Interactive Service Scope
               </span>
               <h2 className="font-display font-extrabold text-2xl sm:text-4xl text-[#071B70] tracking-tight">
-                Compare Deliverables &amp; Expected Impact.
+                Inspect Scope, Deliverables &amp; Impact.
               </h2>
             </div>
-            <p className="text-slate-600 text-sm sm:text-base max-w-md">
-              Select any practice on the left to inspect its exact scope, deliverables, and measured ROI benchmark.
+            <p className="text-slate-600 text-sm max-w-sm">
+              Pick any discipline to preview what we fix, what we ship, and the timeline to signal.
             </p>
           </div>
 
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-            {/* Left 4 Cols: Clean Tab List */}
-            <div className="lg:col-span-4 rounded-2xl bg-white border border-slate-200/90 p-2 space-y-1 shadow-xs">
-              {UNIFIED_SERVICES.map((service) => {
-                const IconComp = service.icon;
-                const isSelected = service.id === selectedServiceId;
-                return (
-                  <button
-                    key={service.id}
-                    type="button"
-                    onClick={() => setSelectedServiceId(service.id)}
-                    onMouseEnter={() => setSelectedServiceId(service.id)}
-                    className={`w-full flex items-center justify-between gap-3 px-3.5 py-3 rounded-xl text-left transition-all cursor-pointer ${
-                      isSelected
-                        ? 'bg-linear-to-r from-[#071B70] to-[#0B2A9E] text-white shadow-sm'
-                        : 'text-[#071B70] hover:bg-slate-50'
-                    }`}
-                  >
-                    <div className="flex items-center gap-3 min-w-0">
-                      <div
-                        className={`w-8 h-8 rounded-lg flex items-center justify-center shrink-0 ${
-                          isSelected ? 'bg-white/15 text-[#FFC400]' : 'bg-[#EDF5FD] text-[#087CCB]'
-                        }`}
-                      >
-                        <IconComp className="w-4 h-4" />
-                      </div>
-                      <div className="min-w-0">
-                        <div className="font-display font-bold text-xs sm:text-sm truncate">
-                          {service.title}
-                        </div>
-                        <div
-                          className={`text-[10px] truncate ${
-                            isSelected ? 'text-slate-300' : 'text-slate-500'
-                          }`}
-                        >
-                          {service.channels}
-                        </div>
-                      </div>
-                    </div>
-                    <span
-                      className={`font-mono-tag text-[10px] font-bold shrink-0 tabular-nums ${
-                        isSelected ? 'text-[#FFC400]' : 'text-slate-400'
+          <div className="rounded-3xl overflow-hidden border border-slate-200/90 shadow-[0_30px_68px_-18px_rgba(7,27,112,0.18)] grid grid-cols-1 lg:grid-cols-12 items-stretch bg-white">
+            {/* Left 4 Cols: Dark Royal Navy Rail + Live Visual */}
+            <div className="lg:col-span-4 bg-linear-to-b from-[#071B70] via-[#06165A] to-[#040D36] text-white p-4 sm:p-5 flex flex-col justify-between gap-4 relative overflow-hidden">
+              <div className="absolute inset-0 bg-grid-dark opacity-30 pointer-events-none" />
+
+              <div className="relative z-10 space-y-1">
+                {UNIFIED_SERVICES.map((service) => {
+                  const IconComp = service.icon;
+                  const isSelected = service.id === selectedServiceId;
+                  return (
+                    <button
+                      key={service.id}
+                      type="button"
+                      onClick={() => setSelectedServiceId(service.id)}
+                      onMouseEnter={() => setSelectedServiceId(service.id)}
+                      className={`relative w-full flex items-center justify-between gap-2.5 px-3 py-2.5 rounded-xl text-left transition-all cursor-pointer ${
+                        isSelected
+                          ? 'bg-white/[0.15] text-white ring-1 ring-[#FFC400]/60 shadow-sm'
+                          : 'text-slate-300 hover:bg-white/[0.07] hover:text-white'
                       }`}
                     >
-                      {service.num}
-                    </span>
-                  </button>
-                );
-              })}
+                      {isSelected && (
+                        <span className="absolute left-0 top-2 bottom-2 w-[3px] rounded-r-full bg-[#FFC400]" />
+                      )}
+                      <div className="flex items-center gap-2.5 min-w-0 pl-1">
+                        <div
+                          className={`w-7 h-7 rounded-lg flex items-center justify-center shrink-0 transition-colors ${
+                            isSelected ? 'bg-[#FFC400] text-[#071B70]' : 'bg-white/[0.08] text-[#00BCEB]'
+                          }`}
+                        >
+                          <IconComp className="w-3.5 h-3.5" />
+                        </div>
+                        <span className="font-display font-bold text-xs sm:text-[13px] truncate">
+                          {service.title}
+                        </span>
+                      </div>
+                      <span
+                        className={`font-mono-tag text-[10px] font-bold shrink-0 tabular-nums ${
+                          isSelected ? 'text-[#FFC400]' : 'text-slate-500'
+                        }`}
+                      >
+                        {service.num}
+                      </span>
+                    </button>
+                  );
+                })}
+              </div>
+
+              {/* Clean Live Preview Thumbnail */}
+              <div className="relative z-10 hidden lg:block pt-3 border-t border-white/10 space-y-2">
+                <div className="relative aspect-16/9 w-full rounded-xl overflow-hidden border border-white/15 bg-[#040D36]">
+                  <Image
+                    src={activeService.image}
+                    alt={activeService.title}
+                    fill
+                    sizes="340px"
+                    className="object-cover"
+                  />
+                </div>
+                <div className="flex items-center justify-between text-[11px] font-mono-tag px-0.5">
+                  <span className="text-slate-300">{activeService.metricLabel}</span>
+                  <span className="text-[#FFC400] font-bold">{activeService.metric}</span>
+                </div>
+              </div>
             </div>
 
-            {/* Right 8 Cols: Active Service Deep Detail Panel */}
-            <div className="lg:col-span-8 card-tactile p-5 sm:p-8 space-y-6 bg-white">
-              <div className="flex flex-wrap items-start justify-between gap-4 pb-5 border-b border-slate-100">
-                <div className="flex items-center gap-3.5">
-                  <div className="w-12 h-12 rounded-2xl bg-[#071B70] text-[#FFC400] flex items-center justify-center shrink-0">
-                    <ActiveIcon className="w-5 h-5" />
+            {/* Right 8 Cols: Crisp Executive Stage */}
+            <div className="lg:col-span-8 p-5 sm:p-8 lg:p-9 flex flex-col justify-between gap-6 bg-white">
+              <div className="space-y-5">
+                {/* Header + Channel Chips */}
+                <div className="space-y-3 pb-4 border-b border-slate-100">
+                  <div className="flex flex-wrap items-start justify-between gap-3">
+                    <div className="flex items-center gap-3.5">
+                      <div className="w-11 h-11 rounded-2xl bg-[#EDF5FD] border border-[#087CCB]/20 flex items-center justify-center shrink-0">
+                        <ActiveIcon className="w-5 h-5 text-[#087CCB]" />
+                      </div>
+                      <div>
+                        <span className="font-mono-tag text-[10.5px] font-bold uppercase tracking-wider text-[#087CCB]">
+                          {activeService.num} · {activeService.category}
+                        </span>
+                        <h3 className="font-display font-extrabold text-2xl sm:text-3xl text-[#071B70] leading-tight">
+                          {activeService.title}
+                        </h3>
+                      </div>
+                    </div>
+                    <div className="flex flex-wrap gap-1.5">
+                      {activeService.channels.map((ch) => (
+                        <span
+                          key={ch}
+                          className="font-mono-tag text-[10px] font-semibold px-2.5 py-1 rounded-full bg-slate-100 text-slate-600"
+                        >
+                          {ch}
+                        </span>
+                      ))}
+                    </div>
                   </div>
-                  <div>
-                    <span className="font-mono-tag text-[10.5px] font-bold uppercase tracking-wider text-[#087CCB]">
-                      {activeService.category}
-                    </span>
-                    <h3 className="font-display font-extrabold text-xl sm:text-2xl text-[#071B70]">
-                      {activeService.title}
-                    </h3>
-                  </div>
-                </div>
-                <span className="font-mono-tag text-xs font-bold text-[#071B70] bg-[#FFC400]/30 border border-[#FFC400]/50 px-3 py-1 rounded-full tabular-nums">
-                  {activeService.metric}
-                </span>
-              </div>
 
-              <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
-                {activeService.tagline}
-              </p>
-
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                <div className="p-4 rounded-2xl bg-slate-50 border border-slate-200/80 space-y-1.5">
-                  <div className="font-mono-tag text-[10px] font-bold uppercase tracking-wider text-slate-500">
-                    The Problem It Solves
-                  </div>
-                  <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
-                    {activeService.problem}
+                  <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
+                    {activeService.tagline}
                   </p>
                 </div>
-                <div className="p-4 rounded-2xl bg-[#EDF5FD]/70 border border-[#087CCB]/25 space-y-1.5">
-                  <div className="font-mono-tag text-[10px] font-bold uppercase tracking-wider text-[#087CCB]">
-                    How NovaSpark Executes It
-                  </div>
-                  <p className="text-xs sm:text-sm text-[#071B70] font-medium leading-relaxed">
-                    {activeService.solution}
-                  </p>
-                </div>
-              </div>
 
-              <div className="space-y-3">
-                <div className="font-mono-tag text-[10.5px] font-bold uppercase tracking-wider text-[#071B70]">
-                  Included Deliverables
+                {/* 3-Column Hairline Proof Bar */}
+                <div className="grid grid-cols-3 divide-x divide-slate-200 border-y border-slate-200/80 py-3">
+                  <div className="pr-3">
+                    <div className="font-mono-tag text-[9.5px] uppercase tracking-wider text-slate-400">
+                      {activeService.metricLabel}
+                    </div>
+                    <div className="font-display font-extrabold text-base sm:text-xl text-[#071B70] tabular-nums mt-0.5">
+                      {activeService.metric}
+                    </div>
+                  </div>
+                  <div className="px-3">
+                    <div className="font-mono-tag text-[9.5px] uppercase tracking-wider text-slate-400">
+                      Cadence / Signal
+                    </div>
+                    <div className="font-display font-extrabold text-base sm:text-xl text-[#087CCB] tabular-nums mt-0.5">
+                      {activeService.cadence}
+                    </div>
+                  </div>
+                  <div className="pl-3">
+                    <div className="font-mono-tag text-[9.5px] uppercase tracking-wider text-slate-400">
+                      Reporting
+                    </div>
+                    <div className="font-display font-extrabold text-base sm:text-xl text-[#071B70] mt-0.5">
+                      Weekly + Live
+                    </div>
+                  </div>
                 </div>
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+
+                {/* Crisp Problem vs Fix */}
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                  <div className="p-3.5 rounded-2xl bg-slate-50 border border-slate-200/80 space-y-1">
+                    <div className="flex items-center gap-1.5 font-mono-tag text-[10px] font-bold uppercase tracking-wider text-slate-500">
+                      <XCircle className="w-3.5 h-3.5 text-slate-400" />
+                      <span>Problem</span>
+                    </div>
+                    <p className="text-xs sm:text-[13px] text-slate-600 leading-relaxed">
+                      {activeService.problem}
+                    </p>
+                  </div>
+                  <div className="p-3.5 rounded-2xl bg-[#EDF5FD]/75 border border-[#087CCB]/25 space-y-1">
+                    <div className="flex items-center gap-1.5 font-mono-tag text-[10px] font-bold uppercase tracking-wider text-[#087CCB]">
+                      <CheckCircle2 className="w-3.5 h-3.5 text-[#087CCB]" />
+                      <span>Our Fix</span>
+                    </div>
+                    <p className="text-xs sm:text-[13px] text-[#071B70] font-medium leading-relaxed">
+                      {activeService.solution}
+                    </p>
+                  </div>
+                </div>
+
+                {/* 4 Clean Hairline Deliverables */}
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-2">
                   {activeService.deliverables.map((item) => (
                     <div
                       key={item}
-                      className="flex items-start gap-2.5 p-3 rounded-xl bg-[#F8FAFC] border border-slate-200/70 text-xs font-medium text-slate-700"
+                      className="flex items-center gap-2.5 py-2 border-b border-slate-100 text-xs sm:text-[13px] font-semibold text-[#071B70]"
                     >
-                      <CheckCircle2 className="w-4 h-4 text-[#087CCB] shrink-0 mt-0.5" />
+                      <CheckCircle2 className="w-4 h-4 text-[#087CCB] shrink-0" />
                       <span>{item}</span>
                     </div>
                   ))}
                 </div>
               </div>
 
-              <div className="pt-4 border-t border-slate-100 flex flex-wrap items-center justify-between gap-4">
-                <div className="text-xs text-slate-600 max-w-md">
-                  <strong className="text-[#071B70]">Outcome:</strong> {activeService.businessValue}
+              {/* Clean Outcome & Button Bar */}
+              <div className="pt-4 border-t border-slate-100 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                <p className="border-l-2 border-[#087CCB] pl-3 text-xs text-slate-600 leading-relaxed">
+                  <strong className="text-[#071B70]">Result:</strong> {activeService.outcome}
+                </p>
+                <div className="flex flex-wrap items-center gap-2.5 shrink-0">
+                  <a
+                    href={`#${activeService.id}`}
+                    className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-full border border-slate-200 hover:border-[#087CCB] text-xs font-bold text-[#071B70] transition-colors"
+                  >
+                    <span>Jump to Card</span>
+                    <ArrowDown className="w-3.5 h-3.5 text-[#087CCB]" />
+                  </a>
+                  <Link
+                    href={`/contact?service=${encodeURIComponent(activeService.title)}`}
+                    className="btn-primary group !min-h-[2.65rem] !px-5 !text-xs"
+                  >
+                    <span>Start {activeService.shortTitle}</span>
+                    <ArrowRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-1" />
+                  </Link>
                 </div>
-                <Link
-                  href={`/contact?service=${encodeURIComponent(activeService.title)}`}
-                  className="btn-primary group !min-h-[2.75rem] !px-5 !text-xs"
-                >
-                  <span>Discuss {activeService.title}</span>
-                  <ArrowRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-1" />
-                </Link>
               </div>
             </div>
           </div>
@@ -553,121 +615,117 @@ export default function ServicesPage() {
       </section>
 
       {/* ═══════════════════════════════════════════════════════════
-          COMPLETE 8-SERVICE BREAKDOWN (OPEN EDITORIAL CHAPTERS)
+          ALL 8 SERVICES — FILTERABLE VISUAL BENTO GRID
          ═══════════════════════════════════════════════════════════ */}
-      <section className="py-12 sm:py-16 lg:py-20 bg-white">
+      <section id="all-services-grid" className="py-10 sm:py-14 bg-white scroll-mt-20">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="max-w-3xl space-y-2 pb-10 border-b border-slate-200">
-            <span className="inline-flex items-center gap-2 font-mono-tag text-xs font-semibold uppercase tracking-widest text-[#087CCB]">
-              <span className="w-5 h-[2px] bg-[#087CCB]" />
-              Complete Capability Directory
-            </span>
-            <h2 className="font-display font-extrabold text-2xl sm:text-4xl text-[#071B70] tracking-tight">
-              Every Discipline We Deliver Under One Roof.
-            </h2>
-            <p className="text-slate-600 text-sm sm:text-base leading-relaxed">
-              Every service connects to the same revenue tracking, so paid ads, SEO, social, content, and web builds reinforce each other.
-            </p>
+          <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4 mb-8">
+            <div className="space-y-1.5">
+              <span className="inline-flex items-center gap-2 font-mono-tag text-xs font-semibold uppercase tracking-widest text-[#087CCB]">
+                <span className="w-5 h-[2px] bg-[#087CCB]" />
+                Everything We Provide
+              </span>
+              <h2 className="font-display font-extrabold text-2xl sm:text-4xl text-[#071B70] tracking-tight">
+                All Eight Growth Practices.
+              </h2>
+            </div>
+
+            {/* Clean Category Filter Pills */}
+            <div className="flex flex-wrap gap-2">
+              {FILTER_TABS.map((tab) => (
+                <button
+                  key={tab.id}
+                  type="button"
+                  onClick={() => setActiveGroup(tab.id)}
+                  className={`px-3.5 py-1.5 rounded-full text-xs font-semibold border transition-all cursor-pointer ${
+                    activeGroup === tab.id
+                      ? 'bg-[#071B70] text-white border-[#071B70] shadow-xs'
+                      : 'bg-[#F7F9FC] text-slate-600 border-slate-200/80 hover:border-[#087CCB]/50 hover:text-[#071B70]'
+                  }`}
+                >
+                  {tab.label}
+                </button>
+              ))}
+            </div>
           </div>
 
-          <div className="divide-y divide-slate-200/90">
-            {UNIFIED_SERVICES.map((service, index) => {
-              const isEven = index % 2 === 0;
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+            {filteredServices.map((service) => {
               const IconComp = service.icon;
               return (
-                <div
-                  key={service.id}
-                  id={service.id}
-                  className="py-12 sm:py-16 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center scroll-mt-24"
-                >
-                  {/* Text Column (7 Cols) */}
-                  <div className={`space-y-5 ${isEven ? 'lg:col-span-7' : 'lg:col-span-7 lg:order-2'}`}>
-                    <ScrollReveal>
-                      <div className="space-y-2.5">
-                        <div className="flex flex-wrap items-center justify-between gap-2">
-                          <div className="flex items-center gap-2.5">
-                            <span className="font-display font-black text-3xl text-[#087CCB]/25 tabular-nums leading-none">
-                              {service.num}
-                            </span>
-                            <span className="font-mono-tag text-[10.5px] font-bold uppercase tracking-widest text-[#087CCB]">
-                              {service.category}
-                            </span>
-                          </div>
-                          <span className="inline-flex items-center gap-1.5 font-mono-tag text-[11px] font-bold text-[#071B70] bg-[#EDF5FD] border border-[#087CCB]/20 px-3 py-1 rounded-full tabular-nums">
-                            <IconComp className="w-3.5 h-3.5 text-[#087CCB]" />
-                            {service.metric}
-                          </span>
-                        </div>
+                <ScrollReveal key={service.id}>
+                  <div
+                    id={service.id}
+                    className="card-tactile p-4 sm:p-6 flex flex-col justify-between gap-5 h-full scroll-mt-24 group relative overflow-hidden"
+                  >
+                    {/* Hover Accent Top Strip */}
+                    <div
+                      className="absolute inset-x-0 top-0 h-[3px] opacity-0 group-hover:opacity-100 transition-opacity duration-200"
+                      style={{ background: `linear-gradient(90deg, ${service.accent}, #00BCEB)` }}
+                    />
 
-                        <h3 className="font-display font-extrabold text-2xl sm:text-3xl text-[#071B70] tracking-tight">
+                    <div className="space-y-4">
+                      {/* Clean 16:9 Photo Frame (Zero Overlays) */}
+                      <div className="relative aspect-16/9 w-full rounded-2xl overflow-hidden bg-slate-100 border border-slate-200/80">
+                        <Image
+                          src={service.image}
+                          alt={service.title}
+                          fill
+                          className="object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+                          sizes="(max-width: 768px) 100vw, 560px"
+                        />
+                      </div>
+
+                      {/* Meta & Metric Row */}
+                      <div className="flex items-center justify-between gap-2">
+                        <span className="inline-flex items-center gap-1.5 font-mono-tag text-[10.5px] font-bold uppercase tracking-wider text-[#087CCB]">
+                          <IconComp className="w-3.5 h-3.5" />
+                          <span>{service.num} · {service.category}</span>
+                        </span>
+                        <span className="font-mono-tag text-[11px] font-bold text-[#071B70] bg-[#FFC400]/30 px-2.5 py-0.5 rounded-full tabular-nums shrink-0">
+                          {service.metric}
+                        </span>
+                      </div>
+
+                      {/* Concise Title + 1-Line Summary */}
+                      <div className="space-y-1.5">
+                        <h3 className="font-display font-extrabold text-xl sm:text-2xl text-[#071B70] group-hover:text-[#087CCB] transition-colors">
                           {service.title}
                         </h3>
-                        <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
+                        <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
                           {service.tagline}
                         </p>
                       </div>
-                    </ScrollReveal>
 
-                    <ScrollReveal delay={80}>
-                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                      {/* Clean 2x2 Hairline Deliverables */}
+                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-4 gap-y-1.5 pt-1">
                         {service.deliverables.map((item) => (
                           <div
                             key={item}
-                            className="flex items-start gap-2.5 p-3 rounded-xl bg-[#F8FAFC] border border-slate-200/80 text-xs font-medium text-slate-700"
+                            className="flex items-center gap-2 py-1 border-b border-slate-100 text-xs font-medium text-slate-700"
                           >
-                            <CheckCircle2 className="w-4 h-4 text-[#087CCB] shrink-0 mt-0.5" />
-                            <span>{item}</span>
+                            <CheckCircle2 className="w-3.5 h-3.5 text-[#087CCB] shrink-0" />
+                            <span className="truncate">{item}</span>
                           </div>
                         ))}
                       </div>
-                    </ScrollReveal>
+                    </div>
 
-                    <ScrollReveal delay={140}>
-                      <div className="flex flex-wrap items-center justify-between gap-4 pt-2">
-                        <div className="text-xs text-slate-500 font-mono-tag">
-                          <strong className="text-[#071B70]">Channels:</strong> {service.channels}
-                        </div>
-                        <Link
-                          href={`/contact?service=${encodeURIComponent(service.title)}`}
-                          className="btn-primary group !min-h-[2.65rem] !px-5 !text-xs"
-                        >
-                          <span>Start With {service.title}</span>
-                          <ArrowRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-1" />
-                        </Link>
-                      </div>
-                    </ScrollReveal>
+                    {/* Clean Button Placement at Card Footer */}
+                    <div className="pt-3 border-t border-slate-100 flex items-center justify-between gap-3">
+                      <span className="font-mono-tag text-[11px] text-slate-500 truncate">
+                        {service.channels.join(' • ')}
+                      </span>
+                      <Link
+                        href={`/contact?service=${encodeURIComponent(service.title)}`}
+                        className="btn-primary group/btn !min-h-[2.45rem] !px-4 !py-2 !text-xs shrink-0"
+                      >
+                        <span>Get Plan</span>
+                        <ArrowRight className="w-3.5 h-3.5 transition-transform group-hover/btn:translate-x-0.5" />
+                      </Link>
+                    </div>
                   </div>
-
-                  {/* Clean Visual Column (5 Cols — Zero Image Overlays) */}
-                  <div className={`${isEven ? 'lg:col-span-5' : 'lg:col-span-5 lg:order-1'}`}>
-                    <ScrollReveal delay={100}>
-                      <div className="rounded-3xl border border-slate-200/90 bg-white p-2 shadow-[0_22px_50px_-16px_rgba(7,27,112,0.14)]">
-                        <div className="relative aspect-4/3 w-full rounded-2xl overflow-hidden bg-slate-100">
-                          <Image
-                            src={service.image}
-                            alt={service.title}
-                            fill
-                            className="object-cover"
-                            sizes="(max-width: 1024px) 100vw, 480px"
-                          />
-                        </div>
-                        <div className="px-3.5 py-3 flex items-center justify-between gap-3">
-                          <div>
-                            <div className="font-mono-tag text-[10px] uppercase tracking-wider text-slate-400">
-                              {service.metricLabel}
-                            </div>
-                            <div className="font-display font-extrabold text-base text-[#071B70]">
-                              {service.metric}
-                            </div>
-                          </div>
-                          <span className="font-mono-tag text-[10px] font-bold text-[#087CCB] bg-[#EDF5FD] px-2.5 py-1 rounded-full">
-                            Audited KPI
-                          </span>
-                        </div>
-                      </div>
-                    </ScrollReveal>
-                  </div>
-                </div>
+                </ScrollReveal>
               );
             })}
           </div>
@@ -675,11 +733,11 @@ export default function ServicesPage() {
       </section>
 
       {/* ═══════════════════════════════════════════════════════════
-          INTERACTIVE GROWTH IMPACT ESTIMATOR
+          INTERACTIVE 90-DAY CHANNEL BENCHMARK ESTIMATOR
          ═══════════════════════════════════════════════════════════ */}
-      <section className="py-12 sm:py-16 lg:py-20 bg-[#F7F9FC] border-y border-slate-200">
+      <section className="py-10 sm:py-14 bg-[#F7F9FC] border-y border-slate-200">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="relative rounded-3xl bg-linear-to-br from-[#071B70] via-[#06165A] to-[#040D36] text-white p-6 sm:p-10 lg:p-12 shadow-[0_28px_64px_-16px_rgba(7,27,112,0.45)] border border-white/10 overflow-hidden">
+          <div className="relative rounded-3xl bg-linear-to-br from-[#071B70] via-[#06165A] to-[#040D36] text-white p-6 sm:p-10 shadow-[0_28px_64px_-16px_rgba(7,27,112,0.45)] border border-white/10 overflow-hidden">
             <div className="absolute inset-0 bg-grid-dark opacity-35 pointer-events-none" />
             <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
               <div className="lg:col-span-6 space-y-5">
@@ -688,93 +746,81 @@ export default function ServicesPage() {
                   <span>Channel Benchmark Estimator</span>
                 </span>
                 <h2 className="font-display font-extrabold text-2xl sm:text-3xl text-white tracking-tight">
-                  See What Each Growth Lever Delivers in 90 Days.
+                  Estimate Your 90-Day Growth Output.
                 </h2>
 
                 <div className="space-y-4">
-                  <div className="space-y-2">
-                    <div className="font-mono-tag text-[10px] uppercase tracking-wider text-slate-300">
-                      1. Select Growth Channel
-                    </div>
-                    <div className="flex flex-wrap gap-2">
-                      {Object.keys(ROI_TIERS).map((channel) => (
-                        <button
-                          key={channel}
-                          type="button"
-                          onClick={() => setActiveChannelForSim(channel)}
-                          className={`px-3 py-1.5 rounded-xl text-xs font-semibold border transition-all cursor-pointer ${
-                            activeChannelForSim === channel
-                              ? 'bg-[#FFC400] text-[#071B70] border-[#FFC400] font-bold'
-                              : 'bg-white/[0.06] border-white/15 text-slate-200 hover:bg-white/[0.12]'
-                          }`}
-                        >
-                          {channel}
-                        </button>
-                      ))}
-                    </div>
+                  <div className="flex flex-wrap gap-2">
+                    {Object.keys(ROI_TIERS).map((channel) => (
+                      <button
+                        key={channel}
+                        type="button"
+                        onClick={() => setActiveChannelForSim(channel)}
+                        className={`px-3 py-1.5 rounded-xl text-xs font-semibold border transition-all cursor-pointer ${
+                          activeChannelForSim === channel
+                            ? 'bg-[#FFC400] text-[#071B70] border-[#FFC400] font-bold'
+                            : 'bg-white/[0.06] border-white/15 text-slate-200 hover:bg-white/[0.12]'
+                        }`}
+                      >
+                        {channel}
+                      </button>
+                    ))}
                   </div>
 
-                  <div className="space-y-2">
-                    <div className="font-mono-tag text-[10px] uppercase tracking-wider text-slate-300">
-                      2. Monthly Growth Investment Tier
-                    </div>
-                    <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
-                      {[
-                        '₹1,00,000 – ₹2,50,000 / mo',
-                        '₹2,50,000 – ₹5,00,000 / mo',
-                        '₹5,00,000+ / mo',
-                      ].map((tier) => (
-                        <button
-                          key={tier}
-                          type="button"
-                          onClick={() => setSpendTier(tier)}
-                          className={`px-3 py-2 rounded-xl text-[11px] font-semibold border transition-all text-left cursor-pointer ${
-                            spendTier === tier
-                              ? 'bg-[#087CCB] text-white border-[#00BCEB] font-bold'
-                              : 'bg-white/[0.06] border-white/15 text-slate-300 hover:bg-white/[0.12]'
-                          }`}
-                        >
-                          {tier}
-                        </button>
-                      ))}
-                    </div>
+                  <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
+                    {[
+                      '₹1,00,000 – ₹2,50,000 / mo',
+                      '₹2,50,000 – ₹5,00,000 / mo',
+                      '₹5,00,000+ / mo',
+                    ].map((tier) => (
+                      <button
+                        key={tier}
+                        type="button"
+                        onClick={() => setSpendTier(tier)}
+                        className={`px-3 py-2 rounded-xl text-[11px] font-semibold border transition-all text-left cursor-pointer ${
+                          spendTier === tier
+                            ? 'bg-[#087CCB] text-white border-[#00BCEB] font-bold'
+                            : 'bg-white/[0.06] border-white/15 text-slate-300 hover:bg-white/[0.12]'
+                        }`}
+                      >
+                        {tier}
+                      </button>
+                    ))}
                   </div>
                 </div>
               </div>
 
               <div className="lg:col-span-6">
-                <div className="rounded-2xl bg-white/[0.08] border border-white/15 p-6 space-y-5 backdrop-blur-xs">
-                  <div className="flex items-center justify-between gap-2 pb-3 border-b border-white/10">
+                <div className="rounded-2xl bg-white/[0.08] border border-white/15 p-5 sm:p-6 space-y-4 backdrop-blur-xs">
+                  <div className="flex items-center justify-between gap-2 pb-2.5 border-b border-white/10">
                     <span className="font-mono-tag text-[11px] font-bold uppercase tracking-wider text-[#FFC400]">
-                      90-Day Benchmark Output
+                      90-Day Benchmark
                     </span>
-                    <span className="font-mono-tag text-[10px] text-slate-300">
-                      {spendTier}
-                    </span>
+                    <span className="font-mono-tag text-[10px] text-slate-300">{spendTier}</span>
                   </div>
 
-                  <div className="grid grid-cols-2 gap-4 tabular-nums">
-                    <div className="p-3.5 rounded-xl bg-white/[0.05] border border-white/10">
-                      <div className="text-[10px] text-slate-300 uppercase">Expected Volume</div>
-                      <div className="font-display font-extrabold text-xl sm:text-2xl text-white mt-1">
+                  <div className="grid grid-cols-2 gap-3 tabular-nums">
+                    <div className="p-3 rounded-xl bg-white/[0.05] border border-white/10">
+                      <div className="text-[10px] text-slate-300 uppercase">Volume</div>
+                      <div className="font-display font-extrabold text-xl text-white mt-0.5">
                         {simData.leads}
                       </div>
                     </div>
-                    <div className="p-3.5 rounded-xl bg-white/[0.05] border border-white/10">
-                      <div className="text-[10px] text-slate-300 uppercase">Target Return</div>
-                      <div className="font-display font-extrabold text-xl sm:text-2xl text-[#00BCEB] mt-1">
+                    <div className="p-3 rounded-xl bg-white/[0.05] border border-white/10">
+                      <div className="text-[10px] text-slate-300 uppercase">Return</div>
+                      <div className="font-display font-extrabold text-xl text-[#00BCEB] mt-0.5">
                         {simData.roas}
                       </div>
                     </div>
-                    <div className="p-3.5 rounded-xl bg-white/[0.05] border border-white/10">
-                      <div className="text-[10px] text-slate-300 uppercase">Time to Signal</div>
-                      <div className="font-display font-bold text-base text-white mt-1">
+                    <div className="p-3 rounded-xl bg-white/[0.05] border border-white/10">
+                      <div className="text-[10px] text-slate-300 uppercase">Signal Time</div>
+                      <div className="font-display font-bold text-sm text-white mt-0.5">
                         {simData.time}
                       </div>
                     </div>
-                    <div className="p-3.5 rounded-xl bg-white/[0.05] border border-white/10">
-                      <div className="text-[10px] text-slate-300 uppercase">Primary Advantage</div>
-                      <div className="font-display font-bold text-base text-[#FFC400] mt-1">
+                    <div className="p-3 rounded-xl bg-white/[0.05] border border-white/10">
+                      <div className="text-[10px] text-slate-300 uppercase">Key Advantage</div>
+                      <div className="font-display font-bold text-sm text-[#FFC400] mt-0.5">
                         {simData.boost}
                       </div>
                     </div>
@@ -784,7 +830,7 @@ export default function ServicesPage() {
                     href={`/contact?service=${encodeURIComponent(activeChannelForSim)}`}
                     className="btn-gold group w-full justify-center"
                   >
-                    <span>Get Custom Roadmap for {activeChannelForSim}</span>
+                    <span>Get Roadmap for {activeChannelForSim}</span>
                     <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
                   </Link>
                 </div>
@@ -797,19 +843,19 @@ export default function ServicesPage() {
       {/* ═══════════════════════════════════════════════════════════
           FINAL CTA BANNER
          ═══════════════════════════════════════════════════════════ */}
-      <section className="py-12 sm:py-16 bg-white">
+      <section className="py-10 sm:py-14 bg-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="relative rounded-3xl bg-linear-to-br from-white via-[#F7F9FC] to-[#EDF4FC] p-7 sm:p-12 border border-slate-200/90 shadow-[0_24px_54px_-16px_rgba(7,27,112,0.12)] flex flex-col lg:flex-row lg:items-center justify-between gap-7">
-            <div className="space-y-3 max-w-2xl">
+            <div className="space-y-2.5 max-w-2xl">
               <span className="font-mono-tag text-xs font-semibold uppercase tracking-widest text-[#087CCB] inline-flex items-center gap-2">
                 <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
-                <span>Ready for Measurable Growth?</span>
+                <span>Free Strategy Audit</span>
               </span>
               <h2 className="font-display font-black text-2xl sm:text-4xl text-[#071B70] tracking-tight leading-tight">
                 Not Sure Which Channels to Prioritize?
               </h2>
               <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
-                Book a free strategy audit. We&apos;ll inspect your ad accounts, search rankings, and website speed, then show you the exact plan before you spend a rupee.
+                We&apos;ll audit your ads, search rankings, and website speed—then share a clear roadmap before you spend a rupee.
               </p>
             </div>
 
