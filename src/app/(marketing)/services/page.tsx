@@ -31,10 +31,12 @@ interface UnifiedService {
   category: string;
   channels: string[];
   tagline: string;
+  cardDesc: string;
   problem: string;
   solution: string;
   deliverables: string[];
   outcome: string;
+  ctaLabel: string;
   metric: string;
   metricLabel: string;
   cadence: string;
@@ -53,16 +55,22 @@ const UNIFIED_SERVICES: UnifiedService[] = [
     category: 'Paid Search • Social • B2B',
     channels: ['Google Ads', 'Meta Ads', 'LinkedIn Ads'],
     tagline:
-      'Paid ads tracked with your own customer data, lowering cost per sale while scaling winning campaigns.',
-    problem: 'Wasted ad spend and broken pixel tracking hiding real purchase ROI.',
-    solution: 'Google PMax + Meta CAPI server tracking tuned weekly to real revenue.',
+      'Paid ads tracked with your own sales data, so you pay less for each sale and put more money behind the campaigns that work.',
+    cardDesc:
+      'Google, Meta and LinkedIn ads tracked to real sales, so your budget moves toward the campaigns that pay back.',
+    problem:
+      'Ad money goes to waste, and broken tracking hides which ads actually bring in sales.',
+    solution:
+      'We set up Google Performance Max and send sales data straight from your website to Meta (Meta CAPI). Then we tune campaigns every week against real revenue.',
     deliverables: [
-      'Google Search & PMax',
-      'Meta Ads & Dynamic Catalogs',
-      'LinkedIn B2B Lead Gen',
-      'First-Party CAPI Tracking',
+      'Google Search & Performance Max',
+      'Meta Ads & Catalog Ads',
+      'LinkedIn B2B Lead Generation',
+      'Sales Tracking From Your Website (CAPI)',
     ],
-    outcome: 'Lower cost per acquisition with live revenue attribution.',
+    outcome:
+      'You pay less for each new customer and can trace revenue back to the ad that brought it in.',
+    ctaLabel: 'Start Performance Ads',
     metric: '3.8X – 4.8X ROAS',
     metricLabel: 'Verified Return',
     cadence: '7–14 Days to Signal',
@@ -79,16 +87,22 @@ const UNIFIED_SERVICES: UnifiedService[] = [
     category: 'Search & AI Answer Visibility',
     channels: ['Google Search', 'AI Overviews', 'ChatGPT', 'Perplexity'],
     tagline:
-      'Rank on Google and get quoted inside AI answers on Google AI Overviews, ChatGPT, and Perplexity.',
-    problem: 'Rising ad CPCs while competitors capture organic and AI-cited demand.',
-    solution: 'Technical SEO, semantic topic hubs, and entity schema for Google & LLMs.',
+      'Rank on Google and get your brand quoted in AI answers on Google AI Overviews, ChatGPT, and Perplexity.',
+    cardDesc:
+      "Show up on Google and get named when buyers ask ChatGPT, Perplexity, or Google's AI for a recommendation. AEO and GEO mean shaping your content so AI tools quote your brand.",
+    problem:
+      'Your site sits on page two or three, and when buyers ask an AI tool for a recommendation, it names your competitors.',
+    solution:
+      'We fix the technical issues holding your site back and build pages around the searches buyers make before they pay. Then we shape that content so AI tools can quote it.',
     deliverables: [
-      'Technical SEO & Speed Audits',
-      'AEO & GEO AI Citation Structuring',
-      'Commercial Topic Clusters',
-      'Authority PR & Schema Markup',
+      'Technical SEO & Speed Audit',
+      'Content Shaped for AI Answers',
+      'Topic Clusters Around Buying Searches',
+      'Digital PR & Schema Markup',
     ],
-    outcome: 'Compounding non-branded traffic without paying for every click.',
+    outcome:
+      "More of the right people find you on Google and in AI answers, and you don't pay for each click.",
+    ctaLabel: 'Start Ranking Higher',
     metric: '+180% Organic Lift',
     metricLabel: 'Search Growth',
     cadence: '60–90 Days Compounding',
@@ -103,18 +117,23 @@ const UNIFIED_SERVICES: UnifiedService[] = [
     shortTitle: 'Social Media',
     title: 'Social Media Marketing',
     category: 'Short-Form Video & DM Funnels',
-    channels: ['Instagram Reels', 'YouTube Shorts', 'Creator UGC'],
+    channels: ['Instagram Reels', 'YouTube Shorts', 'Creator Content'],
     tagline:
-      'Build an audience that buys through high-tempo Reels, creator collabs, and Instagram DM funnels.',
-    problem: 'Generic posts that collect passive views without driving real enquiries.',
-    solution: 'Vertical video storytelling paired with automated DM and WhatsApp capture.',
+      'Build an audience that buys, with regular Reels, creator collaborations, and Instagram DM funnels that turn followers into enquiries.',
+    cardDesc:
+      'Reels, creator collabs, and Instagram DM funnels that turn the people who follow you into people who buy from you.',
+    problem:
+      'Your posts get likes, but few sales, and nobody can say which content brings in buyers.',
+    solution:
+      'We plan Reels around the questions your buyers ask and partner with creators your audience already follows. Auto-replies in Instagram DMs then move people from a comment to an enquiry.',
     deliverables: [
       'Reels & YouTube Shorts Production',
       'Creator & Influencer Seeding',
       'Instagram DM Lead Funnels',
-      'Visual Grid & Community Growth',
+      'Profile Grid & Community Growth',
     ],
-    outcome: 'Direct enquiry volume and lower paid CAC from organic proof.',
+    outcome: 'Followers who message you, ask for prices, and buy.',
+    ctaLabel: 'Start Social Growth',
     metric: '+410% Reach',
     metricLabel: 'Short-Form Lift',
     cadence: 'Weekly Content Drops',
@@ -131,16 +150,21 @@ const UNIFIED_SERVICES: UnifiedService[] = [
     category: 'Buyer Enablement & BOFU',
     channels: ['Buying Guides', 'Comparison Pages', 'Whitepapers'],
     tagline:
-      'Buying guides, comparison pages, and whitepapers that answer buyer questions and bring in leads.',
-    problem: 'Generic articles that fail to rank or persuade high-intent buyers.',
-    solution: 'Bottom-of-funnel comparison pages, proof case studies, and email nurture.',
+      "Buying guides, comparison pages, and whitepapers that answer your buyers' questions and keep bringing in leads.",
+    cardDesc:
+      'Guides, comparison pages, and whitepapers your buyers read before they decide, with email follow-ups that bring them back.',
+    problem:
+      'Your blog gets visitors, but they read and leave without asking for a quote.',
+    solution:
+      'We write the pages buyers read right before they decide, like comparisons and pricing guides. Email follow-ups then bring those readers back.',
     deliverables: [
-      'BOFU Comparison & Guide Pages',
+      'Comparison & Buying Guide Pages',
       'Whitepapers & Case Studies',
-      'Topic Pillar Architecture',
-      'Automated Email Nurture',
+      'Pillar Pages That Link Your Topics',
+      'Automated Email Follow-Ups',
     ],
-    outcome: 'Shorter sales cycles and evergreen inbound lead velocity.',
+    outcome: 'Content that turns readers into sales conversations you can count every month.',
+    ctaLabel: 'Start My Content Plan',
     metric: '3.2X Pipeline',
     metricLabel: 'Inbound Velocity',
     cadence: 'Evergreen Monthly Assets',
@@ -155,18 +179,23 @@ const UNIFIED_SERVICES: UnifiedService[] = [
     shortTitle: 'Web & UI/UX',
     title: 'Web Design & Development',
     category: 'Next.js • Figma • CRO',
-    channels: ['Figma', 'Next.js 15', 'Headless CMS'],
+    channels: ['Figma', 'Next.js', 'Easy-Edit CMS'],
     tagline:
-      'Sub-second websites designed in Figma and engineered around one job: turning visitors into enquiries.',
-    problem: 'Slow template sites that waste ad clicks and fail mobile Core Vitals.',
-    solution: 'Bespoke Figma UI/UX + sub-second Next.js builds wired to your CRM.',
+      'Websites that load in under a second, designed in Figma and built around one job: turning visitors into enquiries.',
+    cardDesc:
+      'Sites designed in Figma and built in Next.js that load in under a second and turn visitors into enquiries.',
+    problem:
+      'A slow, dated site loses visitors before the page loads, and the ones who stay struggle to find how to contact you.',
+    solution:
+      'We design every page in Figma first, then build it in Next.js, a modern way of building sites that keeps pages fast on mobile. Every form goes straight to your CRM and WhatsApp.',
     deliverables: [
-      'Custom Figma UI/UX Systems',
-      'Sub-Second Next.js Builds',
-      'Dedicated Ad Landing Pages',
-      'CRM, WhatsApp & Analytics Sync',
+      'Custom Design in Figma',
+      'Fast Next.js Build',
+      'Landing Pages for Your Ads',
+      'Forms Linked to CRM, WhatsApp & Analytics',
     ],
-    outcome: '2X–3X higher conversion rates and lower ad CPCs.',
+    outcome: 'A site that loads fast on any phone and sends every enquiry straight to your team.',
+    ctaLabel: 'Start My Website',
     metric: '99+ Core Vitals',
     metricLabel: '<0.9s Load SLA',
     cadence: '3–5 Weeks Launch',
@@ -183,16 +212,21 @@ const UNIFIED_SERVICES: UnifiedService[] = [
     category: 'Marketplace & Storefronts',
     channels: ['Sponsored Ads', 'Amazon DSP', 'A+ Content'],
     tagline:
-      'Smart-bid Amazon ads paired with A+ content and brand storefronts that win the sale at lower ACoS.',
-    problem: 'Runaway ad spend eroding marketplace margins and Buy Box share.',
-    solution: 'Algorithmic bid harvesting, negative ASIN isolation, and A+ storefront CRO.',
+      'Amazon ads with smart bidding, plus A+ content and brand storefronts that win the sale at a lower ACoS. ACoS is the share of sales you spend on ads, so lower is better.',
+    cardDesc:
+      'Smarter Amazon bidding, A+ content and brand storefronts that win the sale while you spend less on ads.',
+    problem:
+      'Your ad costs keep climbing while competitors take the top spots when shoppers search for your own products.',
+    solution:
+      "We rebuild your Sponsored Products and Sponsored Brands campaigns and upgrade your listings with A+ content. Amazon DSP ads then follow up with shoppers who looked but didn't buy.",
     deliverables: [
-      'Sponsored Products & Brands',
+      'Sponsored Products & Sponsored Brands',
       'Amazon DSP Retargeting',
-      'A+ Content & Brand Storefronts',
-      'Catalog SEO & TACoS Control',
+      'A+ Content & Brand Storefront',
+      'Listing SEO & Total Ad Cost Control (TACoS)',
     ],
-    outcome: 'Lower ACoS and stronger organic Best Seller Rank.',
+    outcome: 'More Amazon sales for every rupee you put into ads.',
+    ctaLabel: 'Start Amazon Growth',
     metric: '-32% ACoS',
     metricLabel: 'Cost Compression',
     cadence: '14–21 Days Tuning',
@@ -207,18 +241,23 @@ const UNIFIED_SERVICES: UnifiedService[] = [
     shortTitle: 'Local Maps',
     title: 'Local SEO & Google Maps',
     category: 'Google 3-Pack & Footfall',
-    channels: ['Google Business Profile', 'Maps 3-Pack', 'Reviews'],
+    channels: ['Google Business Profile', 'Maps Top 3', 'Reviews'],
     tagline:
-      'Rank Top-3 on Google Maps for nearby searches so local shoppers call ahead and walk in.',
-    problem: 'Competitors capturing nearby map searches while reviews stay stagnant.',
-    solution: 'Multi-store GBP optimization, citation cleanup, and QR review velocity.',
+      'Rank in the top 3 on Google Maps for nearby searches, so local shoppers call ahead and walk in.',
+    cardDesc:
+      'Top-3 spots on Google Maps for nearby searches, so more shoppers call, ask for directions, and visit your store.',
+    problem:
+      'People nearby search for what you sell and find the shop down the road first.',
+    solution:
+      'We set up and clean up your Google Business Profile and list you correctly on 60+ local directories. Automatic review requests keep fresh reviews coming in.',
     deliverables: [
       'Google Business Profile Setup',
-      'Local 3-Pack Signal Tuning',
-      '60+ Directory Citation Sync',
-      'Automated Customer Reviews',
+      'Local Ranking Fixes for the Top 3',
+      '60+ Directory Listings Kept in Sync',
+      'Automatic Review Requests',
     ],
-    outcome: 'More phone calls, direction clicks, and store walk-ins.',
+    outcome: 'More calls, direction requests, and walk-ins from people close by.',
+    ctaLabel: 'Start Local SEO',
     metric: '+74% Footfall',
     metricLabel: 'Visits & Calls',
     cadence: '14–30 Days Lift',
@@ -233,18 +272,23 @@ const UNIFIED_SERVICES: UnifiedService[] = [
     shortTitle: 'Brand & Creative',
     title: 'Branding & Creative Design',
     category: 'Identity & Ad Creative Kits',
-    channels: ['Brand Systems', 'Motion Ads', 'Packaging'],
+    channels: ['Brand Identity', 'Motion Ads', 'Packaging'],
     tagline:
-      'Distinctive visual identities and conversion-tested ad creative kits built to command premium trust.',
-    problem: 'Blending into competitors with disconnected visuals that fail to convert.',
-    solution: 'Cohesive brand guidelines + weekly direct-response creative testing.',
+      'A brand look people remember, plus ad creative tested for sales, so customers trust you at a premium price.',
+    cardDesc:
+      "Logos, brand guidelines, and ad creative kits made for your brand alone and tested for sales, so you can charge what you're worth.",
+    problem:
+      'Your brand looks like everyone else in your category, so buyers compare you on price alone.',
+    solution:
+      'We build a clear visual identity and a library of static and motion ads. Then we test the ads to see which ones sell.',
     deliverables: [
-      'Visual Identity & Guidelines',
+      'Visual Identity & Brand Guidelines',
       'Static & Motion Ad Kits',
-      'Pitch Decks & Sales Assets',
+      'Pitch Decks & Sales Material',
       'Packaging & Art Direction',
     ],
-    outcome: 'Higher ad click-through rates and stronger pricing power.',
+    outcome: 'A brand that looks worth the price across your ads, packaging, and pitch decks.',
+    ctaLabel: 'Start My Brand Project',
     metric: '100% Bespoke',
     metricLabel: 'Conversion Creative',
     cadence: 'Weekly Hook Matrix',
@@ -330,7 +374,7 @@ export default function ServicesPage() {
 
               <ScrollReveal delay={70}>
                 <h1 className="font-display font-black text-3xl sm:text-5xl lg:text-[3.4rem] text-[#071B70] tracking-tight leading-[1.06]">
-                  Six Core Services.{' '}
+                  Eight Core Services.{' '}
                   <span className="bg-linear-to-r from-[#071B70] via-[#087CCB] to-[#00BCEB] bg-clip-text text-transparent">
                     One Team Running Them.
                   </span>
@@ -339,7 +383,7 @@ export default function ServicesPage() {
 
               <ScrollReveal delay={130}>
                 <p className="text-sm sm:text-lg text-slate-600 leading-relaxed max-w-xl">
-                  Ads, search, AI visibility, social reels, content, and sub-second websites—unified under one revenue-accountable plan.
+                  NovaSpark&apos;s digital marketing services in India cover ads, search, AI answers, social Reels, content, and websites that load in under a second. One team runs them as one plan, and every channel answers to your revenue.
                 </p>
               </ScrollReveal>
 
@@ -350,7 +394,7 @@ export default function ServicesPage() {
                     <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
                   </Link>
                   <a href="#capability-explorer" className="btn-secondary group">
-                    <span>Explore Scope</span>
+                    <span>See What&apos;s Included</span>
                     <ArrowDown className="w-4 h-4 text-[#087CCB] transition-transform group-hover:translate-y-0.5" />
                   </a>
                 </div>
@@ -410,14 +454,14 @@ export default function ServicesPage() {
             <div className="space-y-1.5">
               <span className="inline-flex items-center gap-2 font-mono-tag text-xs font-semibold uppercase tracking-widest text-[#087CCB]">
                 <span className="w-5 h-[2px] bg-[#087CCB]" />
-                Interactive Service Scope
+                Service scope
               </span>
               <h2 className="font-display font-extrabold text-2xl sm:text-4xl text-[#071B70] tracking-tight">
-                Inspect Scope, Deliverables &amp; Impact.
+                See What We Fix, Build and Deliver.
               </h2>
             </div>
-            <p className="text-slate-600 text-sm max-w-sm">
-              Pick any discipline to preview what we fix, what we ship, and the timeline to signal.
+            <p className="text-slate-600 text-sm max-w-md">
+              Pick a service to see the problem we usually find, how we fix it, what you get, and how soon early numbers show up.
             </p>
           </div>
 
@@ -551,7 +595,7 @@ export default function ServicesPage() {
                   </div>
                 </div>
 
-                {/* Crisp Problem vs Fix */}
+                {/* Crisp Problem vs Our Fix */}
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
                   <div className="p-3.5 rounded-2xl bg-slate-50 border border-slate-200/80 space-y-1">
                     <div className="flex items-center gap-1.5 font-mono-tag text-[10px] font-bold uppercase tracking-wider text-slate-500">
@@ -565,7 +609,7 @@ export default function ServicesPage() {
                   <div className="p-3.5 rounded-2xl bg-[#EDF5FD]/75 border border-[#087CCB]/25 space-y-1">
                     <div className="flex items-center gap-1.5 font-mono-tag text-[10px] font-bold uppercase tracking-wider text-[#087CCB]">
                       <CheckCircle2 className="w-3.5 h-3.5 text-[#087CCB]" />
-                      <span>Our Fix</span>
+                      <span>Our fix</span>
                     </div>
                     <p className="text-xs sm:text-[13px] text-[#071B70] font-medium leading-relaxed">
                       {activeService.solution}
@@ -573,21 +617,26 @@ export default function ServicesPage() {
                   </div>
                 </div>
 
-                {/* 4 Clean Hairline Deliverables */}
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-2">
-                  {activeService.deliverables.map((item) => (
-                    <div
-                      key={item}
-                      className="flex items-center gap-2.5 py-2 border-b border-slate-100 text-xs sm:text-[13px] font-semibold text-[#071B70]"
-                    >
-                      <CheckCircle2 className="w-4 h-4 text-[#087CCB] shrink-0" />
-                      <span>{item}</span>
-                    </div>
-                  ))}
+                {/* What you get */}
+                <div className="space-y-2">
+                  <div className="font-mono-tag text-[10px] font-bold uppercase tracking-wider text-slate-400">
+                    What you get
+                  </div>
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-2">
+                    {activeService.deliverables.map((item) => (
+                      <div
+                        key={item}
+                        className="flex items-center gap-2.5 py-2 border-b border-slate-100 text-xs sm:text-[13px] font-semibold text-[#071B70]"
+                      >
+                        <CheckCircle2 className="w-4 h-4 text-[#087CCB] shrink-0" />
+                        <span>{item}</span>
+                      </div>
+                    ))}
+                  </div>
                 </div>
               </div>
 
-              {/* Clean Outcome & Button Bar */}
+              {/* Clean Result & Button Bar */}
               <div className="pt-4 border-t border-slate-100 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                 <p className="border-l-2 border-[#087CCB] pl-3 text-xs text-slate-600 leading-relaxed">
                   <strong className="text-[#071B70]">Result:</strong> {activeService.outcome}
@@ -597,14 +646,14 @@ export default function ServicesPage() {
                     href={`#${activeService.id}`}
                     className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-full border border-slate-200 hover:border-[#087CCB] text-xs font-bold text-[#071B70] transition-colors"
                   >
-                    <span>Jump to Card</span>
+                    <span>See Full Card</span>
                     <ArrowDown className="w-3.5 h-3.5 text-[#087CCB]" />
                   </a>
                   <Link
                     href={`/contact?service=${encodeURIComponent(activeService.title)}`}
                     className="btn-primary group !min-h-[2.65rem] !px-5 !text-xs"
                   >
-                    <span>Start {activeService.shortTitle}</span>
+                    <span>{activeService.ctaLabel}</span>
                     <ArrowRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-1" />
                   </Link>
                 </div>
@@ -620,18 +669,21 @@ export default function ServicesPage() {
       <section id="all-services-grid" className="py-10 sm:py-14 bg-white scroll-mt-20">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4 mb-8">
-            <div className="space-y-1.5">
+            <div className="space-y-1.5 max-w-2xl">
               <span className="inline-flex items-center gap-2 font-mono-tag text-xs font-semibold uppercase tracking-widest text-[#087CCB]">
                 <span className="w-5 h-[2px] bg-[#087CCB]" />
-                Everything We Provide
+                Everything we offer
               </span>
               <h2 className="font-display font-extrabold text-2xl sm:text-4xl text-[#071B70] tracking-tight">
                 All Eight Growth Practices.
               </h2>
+              <p className="text-slate-600 text-xs sm:text-sm leading-relaxed">
+                NovaSpark is a digital marketing agency in India for growing brands that want ads, search, social and their website run by one accountable team. Best for D2C and e-commerce brands, local businesses, B2B companies and Amazon sellers.
+              </p>
             </div>
 
             {/* Clean Category Filter Pills */}
-            <div className="flex flex-wrap gap-2">
+            <div className="flex flex-wrap gap-2 shrink-0">
               {FILTER_TABS.map((tab) => (
                 <button
                   key={tab.id}
@@ -687,13 +739,13 @@ export default function ServicesPage() {
                         </span>
                       </div>
 
-                      {/* Concise Title + 1-Line Summary */}
+                      {/* Concise Title + Card Description */}
                       <div className="space-y-1.5">
                         <h3 className="font-display font-extrabold text-xl sm:text-2xl text-[#071B70] group-hover:text-[#087CCB] transition-colors">
                           {service.title}
                         </h3>
                         <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
-                          {service.tagline}
+                          {service.cardDesc}
                         </p>
                       </div>
 
@@ -849,19 +901,19 @@ export default function ServicesPage() {
             <div className="space-y-2.5 max-w-2xl">
               <span className="font-mono-tag text-xs font-semibold uppercase tracking-widest text-[#087CCB] inline-flex items-center gap-2">
                 <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
-                <span>Free Strategy Audit</span>
+                <span>Free strategy audit</span>
               </span>
               <h2 className="font-display font-black text-2xl sm:text-4xl text-[#071B70] tracking-tight leading-tight">
-                Not Sure Which Channels to Prioritize?
+                Not Sure Which Channels to Start With?
               </h2>
               <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
-                We&apos;ll audit your ads, search rankings, and website speed—then share a clear roadmap before you spend a rupee.
+                We&apos;ll check your ads, search rankings, and website speed, then hand you a clear roadmap before you spend a rupee with us.
               </p>
             </div>
 
             <div className="flex flex-col sm:flex-row lg:flex-col gap-3 shrink-0">
               <Link href="/contact" className="btn-primary group justify-center">
-                <span>Request Free Strategy Audit</span>
+                <span>Request My Free Audit</span>
                 <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
               </Link>
               <a
@@ -870,7 +922,7 @@ export default function ServicesPage() {
                 rel="noopener noreferrer"
                 className="btn-secondary justify-center"
               >
-                <span>Direct WhatsApp Chat</span>
+                <span>Chat With Us on WhatsApp</span>
               </a>
             </div>
           </div>
