@@ -24,42 +24,42 @@ const TIMELINE = [
   {
     year: '2021',
     chapter: 'The Genesis',
-    title: 'A Rejection of Traditional Agency Bloat',
-    desc: 'Founded in Bhubaneswar by senior digital practitioners who refused to accept the broken agency model: massive retainer fees, junior account managers, and vanity metrics that never reflected in client bank deposits.',
+    title: 'Starting Without the Agency Bloat',
+    desc: 'NovaSpark started in Bhubaneswar, founded by senior digital marketers who were done with the usual agency setup: big retainers, junior account managers, and reports that never matched what clients saw in their bank accounts.',
     stat: 'First 10 D2C Brands',
-    takeaway: 'Zero junior handoffs. Every campaign managed by senior founders.',
+    takeaway: 'No junior handoffs. Senior people ran every campaign.',
   },
   {
     year: '2022',
     chapter: 'The Testing Lab',
-    title: 'The Algorithmic Creative Matrix',
-    desc: 'Pioneered custom high-velocity creative testing matrices across Google Ads and Meta Ads, scaling regional retail and e-commerce clients to multi-crore annual runs with disciplined unit economics.',
+    title: 'A Better Way to Test Creative',
+    desc: 'We built a system for testing many ad creatives at once on Google and Meta, and used it to grow regional retail and e-commerce clients to multi-crore yearly sales without letting costs run away.',
     stat: '₹5Cr+ Revenue Generated',
-    takeaway: 'Creativity without financial purpose is just expensive art.',
+    takeaway: "Creative that doesn't sell is just expensive art.",
   },
   {
     year: '2023',
     chapter: 'Technical Hegemony',
-    title: 'Next.js & Digital Engineering Mastery',
-    desc: 'Expanded into modern headless web development and technical SEO, replacing slow WordPress stacks with sub-second Next.js e-commerce architectures to multiply ad conversion rates.',
+    title: 'Websites and Technical SEO In-House',
+    desc: 'We added web development and technical SEO, moving clients off slow WordPress sites to Next.js stores that load in under a second. The ads we were already running started converting better.',
     stat: '99+ Lighthouse Speeds',
-    takeaway: 'Speed is the ultimate conversion multiplier.',
+    takeaway: 'A faster site makes every ad rupee work harder.',
   },
   {
     year: '2024',
     chapter: 'National Expansion',
-    title: '75+ Category Leaders Nationwide',
-    desc: 'Crossed 75+ active brand partnerships across Eastern, Northern, and Western India, expanding across luxury lifestyle, healthcare, hospitality, and residential infrastructure.',
+    title: '75+ Brands Across India',
+    desc: 'We passed 75 active clients across Eastern, Northern and Western India, in luxury lifestyle, healthcare, hospitality and real estate.',
     stat: '3.8X Average ROAS',
-    takeaway: 'Category exclusivity. We never represent direct local rivals.',
+    takeaway: 'One brand per category in each city. We never work for your direct local rival.',
   },
   {
     year: '2026',
     chapter: 'The New Standard',
-    title: 'Enterprise Growth & First-Party Attribution',
-    desc: 'Leading the post-cookie revolution with proprietary server-side Meta CAPI setups and Google Enhanced Conversions, delivering audited compounding growth for market leaders.',
+    title: 'Bigger Brands and First-Party Tracking',
+    desc: 'We now set up server-side Meta CAPI and Google Enhanced Conversions, so ad platforms keep seeing real sales even as browsers block cookies. Larger brands trust us with growth we report from audited numbers.',
     stat: 'Audited Real Growth',
-    takeaway: 'Complete client ownership of all data, pixels, and accounts.',
+    takeaway: 'You own all your data, pixels, and ad accounts.',
   },
 ];
 
@@ -67,42 +67,42 @@ const PRINCIPLES = [
   {
     num: '01',
     title: 'Strategy Before Execution',
-    desc: 'We never spend a single rupee on ads or launch a campaign without first auditing unit economics, buyer psychology, and competitive whitespace.',
+    desc: "We don't spend a rupee on ads or launch a campaign until we've checked your margins, how your buyers decide, and where your competitors leave gaps.",
     icon: Compass,
     accent: '#087CCB',
   },
   {
     num: '02',
-    title: 'Creativity With Commercial Purpose',
-    desc: 'Design is not cosmetic decoration. Every graphic, hook, and layout is engineered to command attention, overcome objections, and drive action.',
+    title: 'Creativity With a Sales Goal',
+    desc: "Design here isn't decoration. Every graphic, hook and layout has a job: grab attention, answer doubts and get the click.",
     icon: Sparkles,
     accent: '#FF7900',
   },
   {
     num: '03',
-    title: 'Radical Attribution Transparency',
-    desc: 'No vanity metrics or disguised reporting. We measure success on actual bank deposits, qualified sales leads, and audited customer acquisition costs.',
+    title: 'Honest Reporting',
+    desc: 'No vanity numbers and no dressed-up reports. We measure success by money in the bank, qualified sales leads and checked cost per customer.',
     icon: ShieldCheck,
     accent: '#00BCEB',
   },
   {
     num: '04',
-    title: 'Senior Practitioners Only',
-    desc: 'Your account is directed and executed by senior growth strategists with over a decade of domain expertise. We never hand off work to junior interns.',
+    title: 'Senior People Only',
+    desc: 'Your account is planned and run by strategists with more than ten years in the field. We never pass your work to interns.',
     icon: Users,
     accent: '#071B70',
   },
   {
     num: '05',
-    title: 'First-Party Tracking Fidelity',
-    desc: 'We implement server-side tracking pipelines that bypass third-party cookie restrictions, providing clean data signals back to bidding algorithms.',
+    title: 'Tracking You Can Trust',
+    desc: 'We set up server-side tracking that keeps working when browsers block third-party cookies, so ad platforms get clean sales data to learn from.',
     icon: Cpu,
     accent: '#FFC400',
   },
   {
     num: '06',
-    title: 'Skin in the Game Retainers',
-    desc: 'We reject 12-month lock-in contracts. Our 98.4% client retention rate is earned every 30 days through audited performance and continuous optimization.',
+    title: 'No Lock-In Contracts',
+    desc: "We don't ask for 12-month contracts. Our 98.4% retention rate comes from earning every next month with results.",
     icon: Award,
     accent: '#087CCB',
   },
@@ -167,7 +167,7 @@ export default function AboutPage() {
 
               <ScrollReveal delay={140}>
                 <p className="text-base sm:text-lg text-slate-600 leading-relaxed max-w-xl">
-                  NovaSpark was born out of frustration with the traditional agency model. We replaced vanity metrics, junior account handoffs, and disconnected tactics with an integrated revenue engine trusted by ambitious businesses nationwide.
+                  NovaSpark started because we were tired of how most agencies work: reports full of clicks and likes, accounts handed to junior staff, and channels run by teams that never talk to each other. So we built a digital marketing agency in India where one senior team runs your ads, search, content, and website against the same revenue numbers.
                 </p>
               </ScrollReveal>
 
@@ -228,16 +228,16 @@ export default function AboutPage() {
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-14 items-center">
             <div className="lg:col-span-5 space-y-6">
               <span className="font-mono-tag text-xs font-semibold uppercase tracking-widest text-[#087CCB] block">
-                The Origin Story
+                Our story
               </span>
               <h2 className="font-display font-extrabold text-3xl sm:text-4xl text-[#071B70] tracking-tight leading-tight">
-                Why We Rejected The Traditional Agency Model.
+                Why We Walked Away From the Usual Agency Model.
               </h2>
 
               <div className="card-tactile p-6 border-l-4 border-l-[#FFC400] space-y-3">
                 <Quote className="w-6 h-6 text-[#087CCB]/50" />
                 <p className="text-sm sm:text-base italic text-slate-700 leading-relaxed">
-                  &ldquo;Most agencies treat client ad budgets like play money, hiding behind impressions and click-through rates. We treat every rupee of client capital as if our own firm&apos;s survival depended on the return.&rdquo;
+                  &ldquo;Most agencies spend a client&apos;s ad budget like it isn&apos;t real money, then hide behind impressions and click-through rates. We spend every rupee as if our own business depended on what it brings back.&rdquo;
                 </p>
                 <div className="text-xs font-mono-tag font-bold uppercase tracking-wider text-slate-500">
                   — Founding Thesis, NovaSpark 2021
@@ -248,10 +248,10 @@ export default function AboutPage() {
             <div className="lg:col-span-7 space-y-6">
               <div className="space-y-4 text-slate-600 leading-relaxed text-base">
                 <p>
-                  <strong className="text-[#071B70]">&ldquo;Your Business, Our Strategy&rdquo;</strong> is not a slogan—it is the operating philosophy governing every campaign we run. Traditional agencies are broken: designers work in isolation without understanding CAC, while media buyers run ads without understanding conversion architecture.
+                  <strong className="text-[#071B70]">&ldquo;Your Business, Our Strategy&rdquo;</strong> is how we run every campaign, not a line we put on the website. At most agencies, designers make ads without knowing what it costs to win a customer, and media buyers spend budget without knowing what happens after the click. Each team does its part, and nobody owns the result.
                 </p>
                 <p>
-                  At NovaSpark, we united these disciplines into one accountable system. From scaling regional luxury lifestyle brands like <em>Medallion House</em> into nationwide multi-crore enterprises to helping multi-store retailers capture local Google 3-Pack dominance, we turn marketing into your most dependable growth asset.
+                  At NovaSpark, strategy, creative, tech and ads sit with one team that answers for revenue. That&apos;s how we took <em>Medallion House</em> from a regional luxury label to multi-crore sales across India, and how we help multi-store retailers reach Google&apos;s local top 3 in the cities they serve.
                 </p>
               </div>
 
@@ -304,10 +304,10 @@ export default function AboutPage() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="max-w-2xl mb-12 space-y-2">
             <span className="font-mono-tag text-xs font-semibold uppercase tracking-widest text-[#087CCB] block">
-              Agency North Star
+              What drives us
             </span>
             <h2 className="font-display font-extrabold text-3xl sm:text-4xl text-[#071B70] tracking-tight">
-              Our Mission &amp; Strategic Vision
+              Our Mission and Vision.
             </h2>
           </div>
 
@@ -331,18 +331,18 @@ export default function AboutPage() {
                   <Target className="w-6 h-6 text-[#087CCB]" />
                 </div>
                 <span className="font-mono-tag text-xs font-bold uppercase tracking-wider text-[#087CCB] block">
-                  Our Core Mission
+                  Our mission
                 </span>
                 <h3 className="font-display font-extrabold text-2xl text-[#071B70] leading-snug">
-                  To transform latent brand potential into measurable, compounding market dominance.
+                  To turn a brand&apos;s untapped potential into growth it can measure, month after month.
                 </h3>
                 <p className="text-slate-600 text-sm sm:text-base leading-relaxed">
-                  We demystify digital marketing through technical engineering precision, transparent first-party attribution, and bold creative storytelling that consistently drives net top-line revenue.
+                  We make digital marketing easy to follow: a clean tech setup, tracking that shows where every sale came from, and bold creative that sells. All of it is judged by the revenue it brings in.
                 </p>
               </div>
               <div className="pt-4 border-t border-slate-100 flex items-center gap-2 text-xs font-semibold text-[#071B70] relative z-10">
                 <CheckCircle className="w-4 h-4 text-[#087CCB]" />
-                <span>Disciplined Execution Across Every Campaign</span>
+                <span>Careful execution on every campaign</span>
               </div>
             </div>
 
@@ -365,18 +365,18 @@ export default function AboutPage() {
                   <Eye className="w-6 h-6 text-[#FF7900]" />
                 </div>
                 <span className="font-mono-tag text-xs font-bold uppercase tracking-wider text-[#FF7900] block">
-                  Our Strategic Vision
+                  Our vision
                 </span>
                 <h3 className="font-display font-extrabold text-2xl text-[#071B70] leading-snug">
-                  To be the gold standard in intelligent, creative performance marketing across India.
+                  To be India&apos;s most trusted name for creative, performance-led marketing.
                 </h3>
                 <p className="text-slate-600 text-sm sm:text-base leading-relaxed">
-                  Where engineering, human psychology, and artistic excellence merge into future-proof growth systems that thrive through algorithm shifts and rising ad costs.
+                  We build growth systems that mix solid engineering, a real understanding of how people buy, and creative people remember, so our clients keep growing when algorithms change and ad costs climb.
                 </p>
               </div>
               <div className="pt-4 border-t border-slate-100 flex items-center gap-2 text-xs font-semibold text-[#071B70] relative z-10">
                 <CheckCircle className="w-4 h-4 text-[#FF7900]" />
-                <span>Future-Proof Marketing Intelligence Systems</span>
+                <span>Marketing systems built to last</span>
               </div>
             </div>
           </div>
@@ -393,7 +393,7 @@ export default function AboutPage() {
               Creativity + Technology + Strategy = Performance.
             </h2>
             <p className="text-slate-600 text-base sm:text-lg">
-              Four interconnected forces operating as one compounding growth engine.
+              Four parts of one growth plan, each one making the others work harder.
             </p>
           </div>
 
@@ -403,10 +403,10 @@ export default function AboutPage() {
                 id: 'creativity',
                 title: 'Creativity',
                 tag: 'The Hook',
-                desc: 'Captivating visual storytelling, emotional resonance, and bold messaging that breaks through ad fatigue.',
+                desc: 'Stories, visuals, and messages that still get noticed when people are tired of seeing ads.',
                 color: 'text-[#FF7900]',
                 bgTint: 'bg-[#FFF8E1]',
-                details: 'High-velocity video hooks, scroll-stopping UGC assets, and editorial brand design.',
+                details: 'Short video hooks, UGC-style ads and editorial brand design.',
                 graphic: (
                   <svg className="w-full h-14 text-[#FF7900]" viewBox="0 0 200 50" fill="none" aria-hidden="true">
                     <path d="M5 35 C 35 10, 55 45, 90 20 S 145 5, 195 25" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" />
@@ -419,10 +419,10 @@ export default function AboutPage() {
                 id: 'technology',
                 title: 'Technology',
                 tag: 'The Engine',
-                desc: 'Ultra-fast Next.js web platforms, server-side tracking, and automated CRM funnels that never leak leads.',
+                desc: 'Fast Next.js websites, server-side tracking, and CRM funnels that never lose a lead.',
                 color: 'text-[#087CCB]',
                 bgTint: 'bg-[#EDF5FD]',
-                details: 'Sub-second page speeds (99+ PageSpeed), Meta CAPI pipelines, and automated lead routing.',
+                details: 'Pages that load in under a second (99+ PageSpeed), Meta CAPI setups and automatic lead routing.',
                 graphic: (
                   <svg className="w-full h-14 text-[#087CCB]" viewBox="0 0 200 50" fill="none" aria-hidden="true">
                     <line x1="20" y1="25" x2="180" y2="25" stroke="currentColor" strokeWidth="1.5" strokeDasharray="3 3" />
@@ -436,10 +436,10 @@ export default function AboutPage() {
                 id: 'strategy',
                 title: 'Strategy',
                 tag: 'The Blueprint',
-                desc: 'In-depth market research, customer journey mapping, and conversion optimization backed by unit economics.',
+                desc: 'Market research, customer journey mapping and conversion fixes, all checked against your margins.',
                 color: 'text-[#071B70]',
                 bgTint: 'bg-slate-100',
-                details: 'Competitor whitespace teardowns, unit economics audits, and CAC reduction roadmaps.',
+                details: 'Competitor gap reviews, unit economics audits and plans to lower your cost per customer.',
                 graphic: (
                   <svg className="w-full h-14 text-[#071B70]" viewBox="0 0 200 50" fill="none" aria-hidden="true">
                     <circle cx="40" cy="25" r="14" stroke="currentColor" strokeWidth="1.5" strokeOpacity="0.4" />
@@ -453,7 +453,7 @@ export default function AboutPage() {
                 id: 'performance',
                 title: 'Performance',
                 tag: 'The Proof',
-                desc: 'Relentless experimentation, data-driven decisions, and measurable revenue growth tracked to the rupee.',
+                desc: 'Constant testing, decisions made on data, and revenue growth tracked down to the rupee.',
                 color: 'text-emerald-600',
                 bgTint: 'bg-emerald-50',
                 details: '3.8X average client ROAS, ₹25Cr+ revenue lift, and live attribution dashboards.',
@@ -502,13 +502,13 @@ export default function AboutPage() {
             <div className="lg:col-span-5 lg:sticky lg:top-28 space-y-6">
               <div className="space-y-3">
                 <span className="font-mono-tag text-xs font-semibold uppercase tracking-widest text-[#087CCB] block">
-                  The Evolution Timeline
+                  Our journey
                 </span>
                 <h2 className="font-display font-black text-3xl sm:text-5xl text-[#071B70] tracking-tight">
-                  Five Years of Compounding Growth.
+                  Five Years of Steady Growth.
                 </h2>
                 <p className="text-slate-600 text-base leading-relaxed">
-                  From our first 10 boutique partnerships to managing multi-crore national campaigns.
+                  From our first 10 clients to multi-crore campaigns across India.
                 </p>
               </div>
 
@@ -632,10 +632,10 @@ export default function AboutPage() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="max-w-3xl mb-12 space-y-2">
             <span className="font-mono-tag text-xs font-semibold uppercase tracking-widest text-[#087CCB] block">
-              Working Principles
+              How we work
             </span>
             <h2 className="font-display font-black text-3xl sm:text-4xl text-[#071B70] tracking-tight">
-              Six Principles That Guide Every Decision.
+              Six Principles Behind Every Decision.
             </h2>
           </div>
 
@@ -674,10 +674,10 @@ export default function AboutPage() {
               Leadership
             </span>
             <h2 className="font-display font-black text-3xl sm:text-4xl text-[#071B70] tracking-tight">
-              Meet The Leadership Team.
+              Meet the Leadership Team.
             </h2>
             <p className="text-slate-600 text-base">
-              Senior practitioners with verified domain experience. No junior delegates.
+              Experienced people run this agency, and they stay on your account. Nothing gets handed to a junior.
             </p>
           </div>
 
@@ -723,13 +723,13 @@ export default function AboutPage() {
             <div className="relative z-10 flex flex-col lg:flex-row lg:items-center justify-between gap-8">
               <div className="space-y-4 max-w-2xl">
                 <span className="font-mono-tag text-xs font-semibold uppercase tracking-widest text-[#087CCB] block">
-                  Your Growth Journey
+                  Your growth journey
                 </span>
                 <h2 className="font-display font-black text-3xl sm:text-5xl text-[#071B70] tracking-tight leading-tight">
-                  Let&apos;s Create Something <span className="text-[#087CCB]">Enduring Together.</span>
+                  Let&apos;s Build Something <span className="text-[#087CCB]">That Lasts.</span>
                 </h2>
                 <p className="text-base sm:text-lg text-slate-600 leading-relaxed">
-                  Ready to partner with an agency that treats your revenue with the same urgency and strategic rigor as you do?
+                  Looking for a partner who cares about your revenue as much as you do? Tell us where you want to grow, and we&apos;ll show you how we&apos;d get there.
                 </p>
               </div>
 
@@ -739,7 +739,7 @@ export default function AboutPage() {
                   <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
                 </Link>
                 <Link href="/case-studies" className="btn-secondary">
-                  <span>Explore Verified Work</span>
+                  <span>See Our Results</span>
                 </Link>
               </div>
             </div>
