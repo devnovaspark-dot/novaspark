@@ -63,29 +63,29 @@ const TIMELINE_OPTIONS = [
 
 const FAQ_ITEMS = [
   {
-    question: 'How quickly can we launch after initiating contact?',
+    question: 'How quickly can we get started after we contact you?',
     answer:
-      'Following your initial consultation, we complete your comprehensive competitor and account forensics within 48 hours. Once strategic roadmaps and asset access are approved, campaigns typically go live within 7 to 10 business days.',
+      'We reply within 2 hours during working hours and share your 90-day growth plan within 48 hours. Once you approve it, most campaigns go live within one to two weeks, depending on how much setup your website and tracking need.',
   },
   {
-    question: 'Do we own our ad accounts, creative assets, and analytics data?',
+    question: 'Do we own our ad accounts, creative and analytics data?',
     answer:
-      '100% yes. Unlike legacy agencies that lock your assets inside proprietary agency accounts, all campaigns, pixel data, creative designs, and tracking properties are built directly inside your brand-owned accounts. You retain full ownership at all times.',
+      'Yes, always. Your ad accounts, pixels, creative files, and analytics setup are in your name from day one. If you ever stop working with us, you keep everything.',
   },
   {
-    question: 'Do you require long-term 12-month lock-in contracts?',
+    question: 'Do you require long-term 12-month contracts?',
     answer:
-      'No. We operate in high-accountability 90-day performance sprints. We believe agency partnerships should be earned continuously through verified ROI and compounding growth, not legal handcuffs.',
+      "No. We work on a monthly retainer with no long lock-in. We'd rather earn the next month with results, and you can scale services up or down as your needs change.",
   },
   {
-    question: 'Who actually works on our account on a day-to-day basis?',
+    question: 'Who works on our account day to day?',
     answer:
-      'NovaSpark operates on a strict Senior Practitioner model. Your account is directly engineered and managed by senior media buyers, SEO strategists, and creative directors with at least 5 years of verified experience. We never pass client work off to junior interns.',
+      "A senior strategist leads your account, supported by specialists for each channel. You'll know their names and can reach them directly on WhatsApp, email, or calls. Your account isn't handed to junior staff after you sign.",
   },
   {
     question: 'Do you work with competing brands in the same local market?',
     answer:
-      'Never. We enforce a strict Category Exclusivity clause. When we partner with a brand in a specific geographic sector or niche (e.g. Luxury Jewelry in Eastern India or Super-Specialty Healthcare), we reject inquiries from direct local competitors.',
+      'No. We take on one brand per category in each local market, so we never run campaigns for your direct competitor.',
   },
 ];
 
@@ -209,7 +209,7 @@ export default function ContactPage() {
                   <span className="relative inline-flex rounded-full h-2 w-2 bg-[#087CCB]" />
                 </span>
                 <span className="font-mono-tag text-[10px] sm:text-[11px] font-semibold uppercase tracking-widest text-[#071B70]">
-                  Start a Conversation
+                  Start a conversation
                 </span>
               </div>
             </ScrollReveal>
@@ -225,7 +225,7 @@ export default function ContactPage() {
 
             <ScrollReveal delay={200}>
               <p className="text-sm sm:text-lg text-slate-600 leading-relaxed max-w-2xl mx-auto">
-                No junior account managers. No generic pitch decks. Tell us your revenue ambitions and where you want your brand to be in 90 days.
+                You&apos;ll speak to a senior strategist, not a junior account manager reading from a pitch deck. Tell us what revenue you&apos;re aiming for and where you want your brand to be in 90 days.
               </p>
             </ScrollReveal>
 
@@ -706,14 +706,14 @@ export default function ContactPage() {
             <div className="space-y-1.5 max-w-2xl">
               <span className="font-mono-tag text-xs font-semibold uppercase tracking-widest text-[#087CCB] inline-flex items-center gap-2">
                 <span className="w-5 h-[2px] bg-[#087CCB]" />
-                <span>48-Hour Onboarding Process</span>
+                <span>Our 48-hour process</span>
               </span>
               <h2 className="font-display font-black text-2xl sm:text-4xl text-[#071B70] tracking-tight">
-                What Happens After You Inquire.
+                What Happens After You Get in Touch.
               </h2>
             </div>
             <p className="text-xs sm:text-sm text-slate-600 max-w-md leading-relaxed">
-              No 3-week corporate sales pitch cycle. Here is how your engagement unfolds from submission to strategy briefing.
+              You won&apos;t sit through weeks of sales calls. Here&apos;s what happens between the moment you send your details and your strategy session.
             </p>
           </div>
 
@@ -722,12 +722,12 @@ export default function ContactPage() {
             <div className="hidden lg:block absolute top-11 left-[12%] right-[12%] h-[2px] bg-slate-200/80 z-0 pointer-events-none" />
 
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5 relative z-10">
-              {/* Step 01: Senior Director Intake */}
+              {/* Step 01: A Senior Strategist Reviews Your Inquiry */}
               <div className="card-tactile p-4 sm:p-5 bg-white flex flex-col justify-between space-y-3">
                 <div className="space-y-3">
                   <div className="flex items-center justify-between">
                     <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-[#EDF5FD] text-[#087CCB] border border-[#087CCB]/20 text-[10.5px] font-mono-tag font-bold uppercase">
-                      Hour 0 – 2
+                      Hour 0 to 2
                     </span>
                     <span className="text-xs font-mono-tag font-bold text-slate-300 tabular-nums">01</span>
                   </div>
@@ -756,10 +756,10 @@ export default function ContactPage() {
 
                   <div>
                     <h3 className="font-display font-bold text-sm sm:text-base text-[#071B70]">
-                      Senior Director Intake
+                      A Senior Strategist Reviews Your Inquiry
                     </h3>
                     <p className="text-xs text-slate-600 leading-relaxed mt-1">
-                      Personally reviewed by lead strategists. We verify tracking pixels, site speed, and category exclusivity.
+                      A senior strategist reads your inquiry personally. We check your tracking setup and site speed, and make sure we don&apos;t already work with a direct competitor of yours.
                     </p>
                   </div>
                 </div>
@@ -769,12 +769,12 @@ export default function ContactPage() {
                 </div>
               </div>
 
-              {/* Step 02: Forensic Competitor Audit */}
+              {/* Step 02: Competitor Audit */}
               <div className="card-tactile p-4 sm:p-5 bg-white flex flex-col justify-between space-y-3">
                 <div className="space-y-3">
                   <div className="flex items-center justify-between">
                     <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-[#EDF5FD] text-[#087CCB] border border-[#087CCB]/20 text-[10.5px] font-mono-tag font-bold uppercase">
-                      Hour 2 – 12
+                      Hour 2 to 12
                     </span>
                     <span className="text-xs font-mono-tag font-bold text-slate-300 tabular-nums">02</span>
                   </div>
@@ -805,10 +805,10 @@ export default function ContactPage() {
 
                   <div>
                     <h3 className="font-display font-bold text-sm sm:text-base text-[#071B70]">
-                      Forensic Competitor Audit
+                      Competitor Audit
                     </h3>
                     <p className="text-xs text-slate-600 leading-relaxed mt-1">
-                      Our intelligence team audits competitor keywords, ad creatives, and landing funnels to spot leakage.
+                      Our team looks at your competitors&apos; keywords, ads, and landing pages to find where you&apos;re losing customers to them.
                     </p>
                   </div>
                 </div>
@@ -818,7 +818,7 @@ export default function ContactPage() {
                 </div>
               </div>
 
-              {/* Step 03: Custom 90-Day Blueprint */}
+              {/* Step 03: Your 90-Day Growth Plan */}
               <div className="card-tactile p-4 sm:p-5 bg-white flex flex-col justify-between space-y-3">
                 <div className="space-y-3">
                   <div className="flex items-center justify-between">
@@ -863,10 +863,10 @@ export default function ContactPage() {
 
                   <div>
                     <h3 className="font-display font-bold text-sm sm:text-base text-[#071B70]">
-                      Custom 90-Day Blueprint
+                      Your 90-Day Growth Plan
                     </h3>
                     <p className="text-xs text-slate-600 leading-relaxed mt-1">
-                      Findings synthesized into a bespoke growth model with projected ROAS, CAC targets, and budget split.
+                      We turn what we found into a growth plan for your business, with expected ROAS, a target cost per customer, and a suggested budget split.
                     </p>
                   </div>
                 </div>
@@ -876,7 +876,7 @@ export default function ContactPage() {
                 </div>
               </div>
 
-              {/* Step 04: Strategy Briefing Session */}
+              {/* Step 04: Strategy Session */}
               <div className="card-tactile p-4 sm:p-5 bg-white flex flex-col justify-between space-y-3">
                 <div className="space-y-3">
                   <div className="flex items-center justify-between">
@@ -914,10 +914,10 @@ export default function ContactPage() {
 
                   <div>
                     <h3 className="font-display font-bold text-sm sm:text-base text-[#071B70]">
-                      Strategy Briefing Session
+                      Strategy Session
                     </h3>
                     <p className="text-xs text-slate-600 leading-relaxed mt-1">
-                      A candid 30-minute private screen-share with our directors. Zero pressure—pure actionable insight.
+                      A 30-minute screen-share with our directors where we walk you through the plan. No pressure to sign, just clear next steps you can use.
                     </p>
                   </div>
                 </div>
@@ -940,40 +940,40 @@ export default function ContactPage() {
             <div className="space-y-1.5">
               <span className="font-mono-tag text-xs font-semibold uppercase tracking-widest text-[#087CCB] inline-flex items-center gap-2">
                 <span className="w-5 h-[2px] bg-[#087CCB]" />
-                <span>Our Agency Philosophy</span>
+                <span>What we promise</span>
               </span>
               <h2 className="font-display font-black text-2xl sm:text-4xl text-[#071B70] tracking-tight">
-                The NovaSpark Client Charter
+                The NovaSpark Client Charter.
               </h2>
             </div>
             <p className="text-xs sm:text-sm text-slate-600 max-w-md leading-relaxed">
-              Four foundational commitments governing every client partnership.
+              Four promises we make to every client.
             </p>
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5 sm:gap-5">
             {[
               {
-                title: '100% Asset Ownership',
-                desc: 'You own every ad account, tracking pixel, creative file, and analytics container—always.',
+                title: 'You Own Everything',
+                desc: 'Every ad account, tracking pixel, creative file, and analytics setup belongs to you, during our work together and after it ends.',
                 icon: Lock,
                 accent: '#087CCB',
               },
               {
-                title: 'Senior Practitioners Only',
-                desc: 'No junior coordinators or outsourced contractors. Managed directly by certified directors.',
+                title: 'Senior People Only',
+                desc: 'No junior coordinators and no outsourced freelancers. Experienced strategists run your account directly.',
                 icon: Award,
                 accent: '#FF7900',
               },
               {
-                title: 'Live Attribution Dashboards',
-                desc: '24/7 access to live Looker Studio dashboards tracking every rupee spent and returned.',
+                title: 'Live Results Dashboards',
+                desc: 'See a live Looker Studio dashboard any time, showing every rupee spent and what it brought back.',
                 icon: Activity,
                 accent: '#00BCEB',
               },
               {
-                title: 'Category Exclusivity',
-                desc: 'We never represent direct local competitors simultaneously—we protect your territory.',
+                title: 'One Brand Per Category',
+                desc: 'We never work with two direct competitors in the same local market, so your strategy stays yours.',
                 icon: ShieldCheck,
                 accent: '#071B70',
               },
@@ -1004,10 +1004,10 @@ export default function ContactPage() {
           <div className="text-center space-y-1.5 mb-6 sm:mb-8">
             <span className="font-mono-tag text-xs font-semibold uppercase tracking-widest text-[#087CCB] inline-flex items-center gap-1.5">
               <HelpCircle className="w-3.5 h-3.5" />
-              <span>Questions &amp; Direct Answers</span>
+              <span>Questions and answers</span>
             </span>
             <h2 className="font-display font-black text-2xl sm:text-4xl text-[#071B70] tracking-tight">
-              Frequently Asked Questions
+              Frequently Asked Questions.
             </h2>
           </div>
 
@@ -1075,13 +1075,13 @@ export default function ContactPage() {
               <div className="space-y-3 max-w-2xl">
                 <div className="inline-flex items-center gap-2 font-mono-tag text-[10px] sm:text-[11px] uppercase tracking-widest text-[#00BCEB] bg-white/[0.08] px-3.5 py-1.5 rounded-full border border-white/15">
                   <span className="w-2 h-2 rounded-full bg-[#FFC400]" />
-                  <span>Direct Access • Zero Middlemen</span>
+                  <span>Talk to us directly</span>
                 </div>
                 <h2 className="font-display font-black text-2xl sm:text-4xl lg:text-5xl text-white tracking-tight leading-[1.08]">
                   Stop Guessing Your Growth Numbers.
                 </h2>
                 <p className="text-sm sm:text-lg text-slate-300 leading-relaxed">
-                  Let&apos;s build an audited marketing system that transforms digital attention into compounding monthly revenue.
+                  Let&apos;s build a marketing system that turns online attention into revenue you can track, month after month.
                 </p>
               </div>
               <div className="flex flex-col sm:flex-row lg:flex-col gap-3 shrink-0">
@@ -1090,7 +1090,7 @@ export default function ContactPage() {
                   onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
                   className="btn-gold group justify-center"
                 >
-                  <span>Start Your Strategy Review</span>
+                  <span>Get Your Strategy Review</span>
                   <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
                 </a>
                 <a
@@ -1099,7 +1099,7 @@ export default function ContactPage() {
                   rel="noopener noreferrer"
                   className="inline-flex items-center justify-center gap-2 min-h-[3.125rem] px-7 py-3 rounded-full border border-white/25 bg-white/[0.06] hover:bg-white/[0.14] text-white font-display text-sm font-semibold transition-colors"
                 >
-                  <span>Instant WhatsApp Chat</span>
+                  <span>Chat on WhatsApp</span>
                   <ArrowRight className="w-4 h-4 text-[#00BCEB]" />
                 </a>
               </div>

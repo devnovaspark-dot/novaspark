@@ -29,12 +29,12 @@ const SPOTLIGHT_STORIES = [
     heroMetric: '+240% Revenue',
     roas: '4.2X Blended ROAS',
     before: {
-      budget: 'Fragmented Meta Spend',
-      friction: 'Ad fatigue at 1.8X ROAS, unsegmented prospecting campaigns, and high cart drop-off across mobile checkout.',
+      budget: 'Ad Spend Without a Plan',
+      friction: 'Meta ads had gone stale at 1.8X ROAS. Campaigns targeted everyone the same way, and many shoppers dropped off at the mobile checkout.',
     },
     after: {
       growth: '+240% Verified Scale',
-      outcome: 'Full-funnel Google Search + Performance Max and high-AOV product bundling lifting blended return to 4.2X ROAS.',
+      outcome: 'We moved budget into Google Search and Performance Max, built product bundles that raised order value, and lifted blended ROAS to 4.2X.',
     },
     quote: 'NovaSpark transformed our artisanal luxury decor brand from modest monthly ad spend into a multi-crore national business.',
     author: 'Rohan Verma, Co-Founder',
@@ -42,17 +42,17 @@ const SPOTLIGHT_STORIES = [
     slug: 'medallion-house',
   },
   {
-    client: 'Ekatraa Organics',
+    client: 'Ekatraa',
     industry: 'Sustainable Living & Organic D2C',
     heroMetric: '180+ #1 Rankings',
     roas: '54% Organic Revenue',
     before: {
-      budget: 'Zero Commercial Visibility',
-      friction: 'Reliant on paid marketplace commissions with minimal non-branded first-page rankings for high-intent searches.',
+      budget: 'Invisible on Google',
+      friction: "Ekatraa didn't rank for any of the searches its customers were making, so almost every booking depended on paid ads.",
     },
     after: {
       growth: '+380% Organic Traffic',
-      outcome: 'Semantic topic clusters and technical Core Web Vitals propelled 180+ commercial terms onto Page 1, generating 54% of revenue.',
+      outcome: "We fixed the site's technical SEO and built content around what event planners search for. Organic traffic grew 380%, and qualified leads grew 410%.",
     },
     quote: 'Dominating 180+ commercial keywords on Google changed our entire profit margin. Organic search now generates 54% of total revenue.',
     author: 'Ananya Mohapatra, Founder',
@@ -65,12 +65,12 @@ const SPOTLIGHT_STORIES = [
     heroMetric: '3,200+ Bookings',
     roas: '-48% Cost Per Booking',
     before: {
-      budget: 'High Lead Drop-Off',
-      friction: 'Static generic photo ads generated low-intent form fills and heavy pre-deposit cancellations.',
+      budget: 'Costly Bookings in Peak Season',
+      friction: "Tour ads cost more each season, and people who showed interest weren't followed up with, so many never booked.",
     },
     after: {
       growth: '+215% Peak Bookings',
-      outcome: 'Short-form traveler UGC reels paired with instant WhatsApp qualification cut acquisition cost by nearly half.',
+      outcome: 'We tested short video ads, set up Meta CAPI tracking and retargeted interested travellers until they booked. Cost per booking fell by 48%.',
     },
     quote: 'NovaSpark’s video creative testing matrix cut our booking acquisition cost in half and delivered over 3,200 tour bookings.',
     author: 'Prateek Mishra, Director',
@@ -106,7 +106,7 @@ export default function CaseStudiesPage() {
                   <span className="relative inline-flex rounded-full h-2 w-2 bg-[#087CCB]" />
                 </span>
                 <span className="font-mono-tag text-[10px] sm:text-[11px] font-semibold uppercase tracking-widest text-[#071B70]">
-                  Verified Client Portfolio
+                  Client results
                 </span>
               </div>
             </ScrollReveal>
@@ -122,7 +122,7 @@ export default function CaseStudiesPage() {
 
             <ScrollReveal delay={140}>
               <p className="text-sm sm:text-lg text-slate-600 leading-relaxed max-w-2xl mx-auto">
-                Explore how strategy, creative direction, and performance engineering compound measurable revenue across ambitious brands.
+                See how the right plan, strong creative, and fast, well-tracked websites helped growing brands across India add revenue they can measure.
               </p>
             </ScrollReveal>
 
@@ -160,10 +160,10 @@ export default function CaseStudiesPage() {
             <div>
               <span className="inline-flex items-center gap-2 font-mono-tag text-xs font-semibold uppercase tracking-widest text-[#087CCB] mb-1.5">
                 <span className="w-5 h-[2px] bg-[#087CCB]" />
-                Before vs. After
+                Before vs. after
               </span>
               <h2 className="font-display font-extrabold text-2xl sm:text-3xl lg:text-4xl text-[#071B70] tracking-tight">
-                The Mechanics of Scale.
+                What Changed When They Worked With Us.
               </h2>
             </div>
 
@@ -263,7 +263,7 @@ export default function CaseStudiesPage() {
                     href={`/case-studies/${currentSpotlight.slug}`}
                     className="btn-primary group"
                   >
-                    <span>Read Strategy Deep-Dive</span>
+                    <span>Read the Full Story</span>
                     <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
                   </Link>
                 </div>
@@ -412,7 +412,7 @@ export default function CaseStudiesPage() {
                             href={`/case-studies/${project.slug}`}
                             className="btn-primary group/btn"
                           >
-                            <span>Read Case Study</span>
+                            <span>Read the Case Study</span>
                             <ArrowRight className="w-4 h-4 transition-transform group-hover/btn:translate-x-1" />
                           </Link>
                         </div>
@@ -492,7 +492,7 @@ export default function CaseStudiesPage() {
                           href={`/case-studies/${project.slug}`}
                           className="inline-flex items-center gap-1.5 text-xs font-bold text-[#071B70] hover:text-[#087CCB] shrink-0 group/link"
                         >
-                          <span>Read Study</span>
+                          <span>Read the Case Study</span>
                           <ArrowUpRight className="w-3.5 h-3.5 transition-transform group-hover/link:translate-x-0.5 group-hover/link:-translate-y-0.5" />
                         </Link>
                       </div>
@@ -519,13 +519,13 @@ export default function CaseStudiesPage() {
               <div className="space-y-3 max-w-2xl">
                 <div className="inline-flex items-center gap-2 font-mono-tag text-[10px] sm:text-[11px] uppercase tracking-widest text-[#00BCEB] bg-white/[0.08] px-3.5 py-1.5 rounded-full border border-white/15">
                   <span className="w-2 h-2 rounded-full bg-[#FFC400]" />
-                  <span>Your Turn to Scale</span>
+                  <span>Your turn to grow</span>
                 </div>
                 <h2 className="font-display font-black text-2xl sm:text-4xl lg:text-5xl text-white tracking-tight leading-[1.08]">
-                  Ready to Achieve Similar Results?
+                  Want Results Like These?
                 </h2>
                 <p className="text-sm sm:text-lg text-slate-300 leading-relaxed">
-                  Tell us your current bottlenecks. We will audit your growth channels and map a clear revenue roadmap with zero obligations.
+                  Tell us what&apos;s holding your growth back. We&apos;ll audit your marketing channels and give you a clear revenue plan, with no obligation to sign.
                 </p>
               </div>
 
@@ -540,7 +540,7 @@ export default function CaseStudiesPage() {
                   rel="noopener noreferrer"
                   className="inline-flex items-center justify-center gap-2 min-h-[3.125rem] px-7 py-3 rounded-full border border-white/25 bg-white/[0.06] hover:bg-white/[0.14] text-white font-display text-sm font-semibold transition-colors"
                 >
-                  <span>Direct WhatsApp Chat</span>
+                  <span>Chat on WhatsApp</span>
                   <ArrowRight className="w-4 h-4 text-[#00BCEB]" />
                 </a>
               </div>

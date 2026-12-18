@@ -276,13 +276,13 @@ export const AGENCY_CASE_STUDIES: AgencyCaseStudy[] = [
   },
   {
     slug: 'weekend-bhraman',
-    title: 'Turnaround Paid Social Campaign for Experiential Travel',
+    title: 'Turning Around Paid Social for a Travel Brand',
     client: 'Weekend Bhraman',
     category: 'Meta Ads',
     industry: 'Experiential Tourism & Hospitality',
     image: '/images/Weekend Bhraman Tour Planner.jpg',
     logo: '/images/clients/weekend-bhraman.png',
-    summary: 'Transforming high-season tour bookings with dynamic video creative testing and full-funnel Meta Ads remarketing funnels.',
+    summary: 'We grew peak-season tour bookings by testing short video ads and following up interested travellers with Meta retargeting until they booked.',
     challenge: 'Previous agency ran generic static photo ads yielding empty leads and high cancellation rates prior to payment.',
     strategy: 'We transitioned to experiential video storytelling, UGC itinerary walkthroughs, and instant WhatsApp booking qualification funnels.',
     execution: [
@@ -302,13 +302,13 @@ export const AGENCY_CASE_STUDIES: AgencyCaseStudy[] = [
   },
   {
     slug: 'praveen-electronics',
-    title: 'High-Converting Next.js Web Platform & Omnichannel Lead Generation',
+    title: 'A Fast Next.js Website That Brings In Leads From Every Branch',
     client: 'Praveen Electronics',
     category: 'Website Development',
     industry: 'Consumer Tech & Commercial Retail',
     image: '/images/work_realestate.jpg',
     logo: '/images/clients/praveen-electronics.png',
-    summary: 'Designing and engineering an ultra-fast custom web platform that unified multi-branch product catalogs with automated WhatsApp quotation funnels.',
+    summary: "We designed and built a website that loads in under a second, brings every branch's products into one catalog and sends price requests straight to WhatsApp.",
     challenge: 'Slow legacy WordPress site took 6.2 seconds to load on mobile and had a bounce rate above 68%, losing high-ticket commercial inquiries.',
     strategy: 'Engineered a modern bespoke Next.js web application with instant search, headless catalog management, and direct sales team routing.',
     execution: [
